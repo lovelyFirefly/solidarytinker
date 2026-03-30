@@ -10,31 +10,31 @@ import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
-import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 public class FluxWeapon extends FluxBattleModifier {
+
     @Override
     public float staticdamage(IToolStackView tool, int level, ToolAttackContext context, LivingEntity attacker, LivingEntity livingTarget, float baseDamage, float damage) {
-        float need = tool.getStats().get(ToolStats.ATTACK_DAMAGE);
-        if (FluxStorage.getEnergyStored(tool) >= need * 0.4F * 400 * level) {
-            FluxStorage.removeEnergy(tool, (int) (400 * need), false, false);
-            return damage + need * (0.4f * level);
+        float oneP= FluxStorage.getMaxEnergyStored(tool) * 0.002f;
+        if (FluxStorage.getEnergyStored(tool) > oneP *20 * level) {
+            FluxStorage.removeEnergy(tool, (int) (oneP * level) * 20, false, false);
+            return damage + oneP * level;
         }
         return damage;
     }
 
     @Override
     public void onTinkerArrowShoot(IToolStackView tool, int level, LivingEntity shooter, Projectile projectile, AbstractArrow arrow, NamespacedNBT namespacedNBT, boolean primary) {
-        float need = tool.getStats().get(ToolStats.PROJECTILE_DAMAGE);
-        if (FluxStorage.getEnergyStored(tool) >= need * 400 * level) {
-            FluxStorage.removeEnergy(tool, (int) (400 * need), false, false);
-            arrow.setBaseDamage(arrow.getBaseDamage() + need * (0.3f * level));
+        float oneP= FluxStorage.getMaxEnergyStored(tool) * 0.001f;
+        if (FluxStorage.getEnergyStored(tool) > oneP * 20 * level) {
+            FluxStorage.removeEnergy(tool, (int) (oneP * level) * 20, false, false);
+            arrow.setBaseDamage(arrow.getBaseDamage() + oneP * level);
         }
     }
 
     @Override
     public int getPriority() {
-        return 800;
+        return 98;
     }
 
     @Override

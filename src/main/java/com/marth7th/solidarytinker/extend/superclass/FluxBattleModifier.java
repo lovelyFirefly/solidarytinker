@@ -52,7 +52,7 @@ public class FluxBattleModifier extends BattleModifier implements VolatileDataMo
     }
 
     public void addVolatileData(IToolContext context, ModifierEntry modifier, ModDataNBT volatileData) {
-        volatileData.addSlots(solidarytinkerSlots.FLUX, 5);
+        volatileData.addSlots(solidarytinkerSlots.FLUX, 7);
         if (volatileData.contains(FluxStorage.MAX_ENERGY, 3)) {
             volatileData.putInt(FluxStorage.MAX_ENERGY, volatileData.getInt(FluxStorage.MAX_ENERGY) + this.getCapacity(context, modifier, volatileData) * modifier.getLevel());
         } else {

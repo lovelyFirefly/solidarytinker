@@ -15,6 +15,8 @@ import com.marth7th.solidarytinker.Modifiers.battle.hidden.Release;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.nos;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.test;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.variety;
+import com.marth7th.solidarytinker.Modifiers.battle.mme.Detective;
+import com.marth7th.solidarytinker.Modifiers.battle.mme.MagicShield;
 import com.marth7th.solidarytinker.Modifiers.battle.mme.MikaStar;
 import com.marth7th.solidarytinker.Modifiers.battle.technology.*;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
@@ -66,7 +68,6 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Loyal> LOYAL_STATIC_MODIFIER = MODIFIERS.register("loyal", Loyal::new);   //忠诚
     public static final StaticModifier<Lightningbolt> LIGHTNINGBOLT_STATIC_MODIFIER = MODIFIERS.register("lightningbolt", Lightningbolt::new);   //引雷
     public static final StaticModifier<test> TEST_STATIC_MODIFIER = MODIFIERS.register("test", test::new);   //测试
-    public static final StaticModifier<SlimeCuring> SlimeCuring = MODIFIERS.register("slimecuring", SlimeCuring::new);   //测试
     public static final StaticModifier<Swift> Swift = MODIFIERS.register("swift", Swift::new);   //迅捷
     public static final StaticModifier<HighCa> HighCa = MODIFIERS.register("highca", HighCa::new);   //迅捷
     public static final StaticModifier<Pilgrimage> pilgrimage = MODIFIERS.register("pilgrimage", Pilgrimage::new);
@@ -91,6 +92,10 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<AnymoreMode> ANYMORE_MODE_STATIC_MODIFIER = MODIFIERS.register("anymoremode", AnymoreMode::new);
     public static final StaticModifier<OverloadBurn> OVERLOAD_BURN_STATIC_MODIFIER = MODIFIERS.register("overloadburn", OverloadBurn::new);
     public static final StaticModifier<ExtraBurn> EXTRA_BURN_STATIC_MODIFIER = MODIFIERS.register("extraburn", ExtraBurn::new);
+
+    public static final StaticModifier<Detective> DETECTIVE_STATIC_MODIFIER = MODIFIERS.register("detective", Detective::new);
+    public static final StaticModifier<MagicShield> MAGIC_SHIELD_STATIC_MODIFIER = MODIFIERS.register("magicshield", MagicShield::new);
+
     public static final StaticModifier<MikaStar> MIKA_STAR_STATIC_MODIFIER = MODIFIERS.register("mikastar", MikaStar::new);
 
 

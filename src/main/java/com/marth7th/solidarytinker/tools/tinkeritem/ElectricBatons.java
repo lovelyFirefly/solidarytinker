@@ -54,7 +54,7 @@ public class ElectricBatons extends ModifiableItem {
         super(properties, toolDefinition);
     }
 
-    private static ResourceLocation COOLING = solidarytinker.getResource("electric_baton_cooling");
+    public static ResourceLocation COOLING = solidarytinker.getResource("electric_baton_cooling");
 
     @Override
     public @NotNull List<Component> getStatInformation(@NotNull IToolStackView tool, @Nullable Player player, @NotNull List<Component> tooltips, @NotNull TooltipKey key, @NotNull TooltipFlag tooltipFlag) {

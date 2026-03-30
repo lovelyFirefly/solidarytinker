@@ -47,6 +47,7 @@ public class solidarytinker {
         solidarytinkerFluid.FLUIDS.register(eventBus);
         solidarytinkerBlock.BLOCK.register(eventBus);
         solidarytinkerEffects.EFFECT.register(eventBus);
+        SolidarytinkerParticle.register(eventBus);
         solidarytinkerSlots.init();
         SolidarytinkerSound.register(eventBus);
         //config

@@ -2,6 +2,7 @@ package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
+import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -26,6 +27,7 @@ public class Crushing extends BattleModifier {
         if (entity instanceof Player player) {
             if (target != null && player.getMaxHealth() > target.getHealth()) {
                 if (SolidarytinkerConfig.damascus_steel.get()) {
+                    if(target instanceof TargetDummyEntity )return;
                     target.die(DamageSource.playerAttack(player));
                     target.discard();
                 } else target.hurt(DamageSource.playerAttack(player), 1000);
@@ -39,6 +41,7 @@ public class Crushing extends BattleModifier {
             if (attacker.getMaxHealth() > target.getHealth()) {
                 target.invulnerableTime = 0;
                 if (SolidarytinkerConfig.damascus_steel.get()) {
+                    if(target instanceof TargetDummyEntity )return;
                     target.die(DamageSource.playerAttack(player));
                     target.discard();
                 } else target.hurt(DamageSource.playerAttack(player), 1000);

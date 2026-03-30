@@ -36,19 +36,20 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
     @Override
     public int getPriority() {
-        return 8;
+        return 100;
     }
 
 
     @Override
     public float getMeleeDamage(@NotNull IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        int tmpTick = getTemperatureRiseTick(tool);
+        var attackSpeed=Math.min (22.5f,tool.getStats().get(ToolStats.ATTACK_SPEED));
+        if (!SoulgeHelper.isSingleMode(tool)) return damage * attackSpeed;
 
         if (!(context.getLivingTarget() instanceof Mob mob)) return damage;
         if (!(context.getAttacker() instanceof Player player)) return damage;
-        var attackSpeed= tool.getStats().get(ToolStats.ATTACK_SPEED);
 
-        if (!SoulgeHelper.isSingleMode(tool)) return damage * attackSpeed;
+
+        int tmpTick = getTemperatureRiseTick(tool);
 
         var fluidStack = ToolTankHelper.TANK_HELPER.getFluid(tool);
         var fluid = fluidStack.getFluid();

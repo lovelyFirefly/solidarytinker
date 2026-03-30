@@ -53,8 +53,8 @@ public class SolidarytinkerConfig {
     public static final ForgeConfigSpec.DoubleValue ExperienceSteelArmorBlockBypassArmor = MaterialBuilder.comment("经验钢护甲每级格挡穿甲的伤害，默认0.04")
             .defineInRange("ExperienceSteelArmorBlockBypassArmor", 0.04, 0, Float.MAX_VALUE);
     //极寒彩钢
-    public static final ForgeConfigSpec.DoubleValue FluxArmorBlock = MaterialBuilder.comment("极寒彩钢免伤比例，默认92.5%")
-            .defineInRange("FluxArmorBlock", 0.925, 0, 1);
+    public static final ForgeConfigSpec.DoubleValue FluxArmorBlock = MaterialBuilder.comment("极寒彩钢免伤比例，默认96%")
+            .defineInRange("FluxArmorBlockPer", 0.96, 0, 1);
     public static final ForgeConfigSpec.IntValue FluxArmorCost = MaterialBuilder.comment("极寒彩钢每点伤害的电力消耗，默认200")
             .defineInRange("FluxArmorBlock", 200, 0, Integer.MAX_VALUE);
     //大马士革钢是否为强制即死

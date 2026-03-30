@@ -16,7 +16,9 @@
     "leadamalgamation": "#95838c",
     "cheese_alloy": "#ffedd7",
     "heavy_armor_steel": "#c3c3c3",
-    "elysia": "#eabeff"
+    "elysia": "#eabeff",
+    "lochi_mari": "#ffaa7f",
+    "llk": "#ce6cff"
   },
   "modifier.solidarytinker": {
     "_白矮星_": null,
@@ -27,8 +29,8 @@
     "_星野_": null,
     "neverend": "#ffaa7f",
     "reliable": "#ffacf0",
-    "sandbless": "#50b9ff",
-    "sandstrom": "#ffaa7f",
+    "sandbless": "#ffaa7f",
+    "sandstrom": "#50b9ff",
     "absolutejustice": "#ffacf0",
     "tacticsprotect": "#50b9ff",
     "bha": "#ffaa7f",
@@ -109,7 +111,10 @@
     "anymoremode": "#4f5fba",
     "extraburn": "#be0000",
     "overloadburn": "#97f2ff",
-    "overloadcurio": "#97f2ff"
+    "overloadcurio": "#97f2ff",
+
+    "detective": "#ce6cff",
+    "magicshield": "#ce6cff"
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff"

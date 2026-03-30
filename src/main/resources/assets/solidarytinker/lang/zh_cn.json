@@ -1,4 +1,5 @@
 {
+  "jei.solidarytinker.soulge_fuel": "魂戈单头模式燃料",
   "block.solidarytinker.dwarf_block": "白矮星物质块",
   "death.attack.mercurypoisoning": "%1$s 汞中毒而死",
   "death.attack.tinker": "%1$s 被死了",
@@ -129,7 +130,7 @@
   "modifier.solidarytinker.angelprotect.flavor": "啊呜啊呜",
 
   "modifier.solidarytinker.brittle": "脆质化",
-  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其最大生命12%的伤害",
+  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其当前生命7%的伤害",
   "modifier.solidarytinker.brittle.flavor": "优雅冻人",
   "modifier.solidarytinker.clean": "至洁之守护",
   "modifier.solidarytinker.clean.description": "免疫一切负面和中性药水效果，同时保护你身上的正面效果免受移除.身上每有一种药水效果,就获得6%全伤害免伤，至高60%",
@@ -138,8 +139,8 @@
   "modifier.solidarytinker.cleancurio.description": "今天也要元气满满",
   "modifier.solidarytinker.cleancurio.flavor": "免疫除正面效果以外的所有效果的施加,同时身上每有一种正面效果,受到伤害降低6%,至高降低60%",
   "modifier.solidarytinker.coldfetters": "弗雷尔卓德血脉",
-  "modifier.solidarytinker.coldfetters.description": "",
-  "modifier.solidarytinker.coldfetters.flavor": "大东百是我滴家乡",
+  "modifier.solidarytinker.coldfetters.description": "你周围有怪物时候，部分怪物在你跳一跳3下后有概率会选择和你组队，但是有78%几率会背刺你\n你每隔3秒会获得一面寒霜护盾，当伤害高于自身生命20%时候会破碎并且抵消这次伤害的90%，如果低于则免疫",
+  "modifier.solidarytinker.coldfetters.flavor": "那还说啥了兄弟",
 
 
   "modifier.solidarytinker.collapse": "焱御",
@@ -208,7 +209,7 @@
   "modifier.solidarytinker.fluxshot.description": "每次消耗100Fe来代替消耗箭矢",
   "modifier.solidarytinker.fluxshot.flavor": "化能源为箭矢",
   "modifier.solidarytinker.fluxweapon": "通量镀层",
-  "modifier.solidarytinker.fluxweapon.description": "仅仅在主手时候生效\n攻击会提升40%x面板x词条等级的伤害。每点伤害提升额外消耗400x词条等级x面板x40%的能量，当能量不足时无法触发这个增伤\n远程则基于箭矢伤害去提升,同时倍率降低到30%",
+  "modifier.solidarytinker.fluxweapon.description": "仅仅在主手时候生效\n攻击会提升0.1% * 当前最大电量的伤害，同时消耗20 * 实际增伤点数的电量,当能量不足时无法触发这个增伤\n远程则基于箭矢伤害去提升,同时倍率降低到30%",
   "modifier.solidarytinker.fluxweapon.flavor": "滋滋...",
   "modifier.solidarytinker.highca": "高钙",
   "modifier.solidarytinker.highca.description": "偏爱",
@@ -237,11 +238,11 @@
   "modifier.solidarytinker.neverend.flavor": "现在正是反击的时刻",
 
   "modifier.solidarytinker.reliable": "统御",
-  "modifier.solidarytinker.reliable.description": "[被动效果]被攻击的目标周围4格内没有其他怪物时,你对这个目标造成的伤害提升至688%,如果目标周围4格内有其他生物,其他生物会均摊主目标受到的188%工具伤害(不触发词条),至多溅射20个怪物,此伤害穿透护甲和魔法抗性",
+  "modifier.solidarytinker.reliable.description": "[被动效果]被攻击的目标周围4格内没有其他怪物时,你对这个目标造成的伤害提升至488%\n攻击无视护甲,当你身上有星野部件的护甲时候则额外穿透目标魔抗,如果还有星野戒指则额外再穿透目标附魔",
   "modifier.solidarytinker.reliable.flavor": "冲锋陷阵,百战当先",
 
   "modifier.solidarytinker.sandstrom": "诸武精通",
-  "modifier.solidarytinker.sandstrom.description": "你工具造成的伤害不再对目标造成无敌帧和击退,每3次攻击的下一次攻击会额外使用你末影箱里面第一个匠魂工具进行一次额外攻击,如为电棍则会触发使用效果",
+  "modifier.solidarytinker.sandstrom.description": "你工具造成的伤害不再对目标造成无敌帧和击退,每3次攻击的下一次攻击会使用你末影箱里面第一个电棍使用,当电棍电量不满时电量会从你主手的工具中转移到电棍上.",
   "modifier.solidarytinker.sandstrom.flavor": "我会永远注视着你",
 
   "modifier.solidarytinker.sandbless": "沙海赐福",
@@ -250,11 +251,11 @@
 
   "modifier.solidarytinker.absolutejustice": "绝对正义",
   "modifier.solidarytinker.absolutejustice.description": "无源伤害对你造成的实际伤害降低99%,受伤跌入20%血/受到致命伤害会进入持续20秒的凝滞状态,期间不会损失血量也不会恢复血量,凝滞状态结束时会恢复满血量。凝滞cd为369秒",
-  "modifier.solidarytinker.absolutejustice.flavor": "公平决斗",
+  "modifier.solidarytinker.absolutejustice.flavor": "还有第二关",
 
   "modifier.solidarytinker.tacticsprotect": "战术防御",
   "modifier.solidarytinker.tacticsprotect.description": "获得额外等同于该词条等级数量的升级槽,能力槽和防御槽。护甲不再损失耐久.获得可叠加的单级至多20次的次数盾,次数盾每隔10秒可恢复1格,次数盾可以完全免疫受到的单次伤害,次数盾在伤害吸收之后结算,小于1点的伤害不会触发次数盾",
-  "modifier.solidarytinker.tacticsprotect.flavor": "对勇者的嘉奖",
+  "modifier.solidarytinker.tacticsprotect.flavor": "还有第三关",
 
   "modifier.solidarytinker.watery": "水着",
   "modifier.solidarytinker.watery.description": "大幅缩减你所有物品栏的工具的原版冷却速度(4倍),对于一些工具有额外加成",
@@ -287,9 +288,6 @@
   "modifier.solidarytinker.seabless": "海神赐福",
   "modifier.solidarytinker.seabless.description": "在水中或者下雨耐久消耗降低50%",
   "modifier.solidarytinker.seabless.flavor": "不是海王",
-  "modifier.solidarytinker.slimecuring": "黏液固化",
-  "modifier.solidarytinker.slimecuring.description": "武器/盔甲的黏液覆层上限+300，每50点黏液覆层提供1%的伤害提升/1%的物理和爆炸抗性。当你受到你生命值50%以上的物理伤害时，消耗最大值25%的粘液覆层抵消90%伤害",
-  "modifier.solidarytinker.slimecuring.flavor": "它变硬了",
   "modifier.solidarytinker.superblazing": "炽焰",
   "modifier.solidarytinker.superblazing.description": "攻击会对目标造成不可自然熄灭的火焰,对处于水中生物则直接附加1.5倍外加等级*0.1倍的伤害.蹲下时攻击会把半径40格内所有除玩家生物全部抓取至身边，并且附着上21亿tick的火焰时长",
   "modifier.solidarytinker.superblazing.flavor": "白矮星其实是一具滚烫的恒星尸体",
@@ -416,6 +414,38 @@
   "tooltip.mekatool.lowmode": "切换到低速模式",
   "tooltip.soulge.configscreen.close": "关闭",
 
+  "item.solidarytinker.lochi_mari_ingot": "玛丽锭",
+  "item.solidarytinker.molten_lochi_mari_bucket": "熔融玛丽桶",
+  "fluid.solidarytinker.molten_lochi_mari": "熔融玛丽",
+
+  "modifier.solidarytinker.healhalo": "治愈光环",
+  "modifier.solidarytinker.healhalo.flavor": "队友呢队友呢",
+  "modifier.solidarytinker.healhalo.description":"每隔3秒会范围性治愈周围所有友好生物和玩家8%最大生命，并且周围其他玩家受到的该治疗效果为自身的双倍.",
+
+  "modifier.solidarytinker.heallight": "治愈光辉",
+  "modifier.solidarytinker.heallight.flavor": "我去，闪死我了",
+  "modifier.solidarytinker.heallight.description":"玩家本体受到所有治疗效果为1.5倍,诅咒层和诅咒对你无影响",
+
+  "modifier.solidarytinker.liberation": "超度者",
+  "modifier.solidarytinker.liberation.flavor": "请输入文本",
+  "modifier.solidarytinker.liberation.description":"你对部分亡灵生物有必杀效果",
+
+  "item.solidarytinker.llk_ingot": "露露卡锭",
+  "item.solidarytinker.molten_llk_bucket": "熔融露露卡桶",
+  "fluid.solidarytinker.molten_llk": "熔融露露卡",
+
+  "material.solidarytinker.llk": "露露卡",
+  "material.solidarytinker.llk.flavor": "？？",
+  "material.solidarytinker.llk.encyclopedia": "...",
+
+  "modifier.solidarytinker.detective": "侦探",
+  "modifier.solidarytinker.detective.flavor": "我看到你了小耗子",
+  "modifier.solidarytinker.detective.description":"手持时为周围7格内怪物施加发光效果，对带有发光效果的敌人伤害提升30% * 词条等级。\n完整的蓄力攻击也会附带40% * 词条等级最大生命的魔法伤害",
+
+  "modifier.solidarytinker.magicshield": "奥秘天使影",
+  "modifier.solidarytinker.magicshield.flavor": "何意味",
+  "modifier.solidarytinker.magicshield.description":"吸收90%受到的伤害,受到的伤害会累计，当受到的伤害达到最大生命120%时,护盾会破裂,护盾在10秒后未受到伤害则会重置,不会吸收穿魔伤害",
+
 
   "item.solidarytinker.elysia_ingot": "爱莉希雅锭",
   "item.solidarytinker.molten_elysia_bucket": "熔融爱莉希雅桶",
@@ -423,7 +453,7 @@
 
   "material.solidarytinker.elysia": "爱莉希雅",
   "material.solidarytinker.elysia.flavor": "嗨~想我了吗♪",
-  "material.solidarytinker.elysia.encyclopedia": "材料描述",
+  "material.solidarytinker.elysia.encyclopedia": "请输入文本",
 
   "modifier.solidarytinker.elysiamagic": "是魔法哦~",
   "modifier.solidarytinker.elysiamagic.flavor": "美少女的魔法，很神奇吧♪",

@@ -3,6 +3,8 @@ package com.marth7th.solidarytinker.util.method;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -45,6 +47,17 @@ public class SearchTools {
             Fluid result = ForgeRegistries.FLUIDS.getValue(location);
         if (result == null) {
             return Fluids.EMPTY;
+        }
+        return result;
+    }
+    public static Block findBlock(String registryNameString){
+        if (registryNameString == null || !registryNameString.contains(":")) {
+            return Blocks.AIR;
+        }
+        ResourceLocation location = new ResourceLocation(registryNameString);
+        Block result = ForgeRegistries.BLOCKS.getValue(location);
+        if (result == null) {
+            return Blocks.AIR;
         }
         return result;
     }

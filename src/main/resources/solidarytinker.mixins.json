@@ -6,6 +6,7 @@
   "refmap": "solidarytinker.refmap.json",
   "mixins": [
     "LivingEntityMixin",
+    "ToolAttackUtilMixin",
     "WolfMixin"
   ],
   "client": [

@@ -119,6 +119,7 @@ public class tinkertrident extends AbstractArrow {
         float i = (float) Mth.clamp((double) f * this.baseDamage, 0.0D, Float.MAX_VALUE);
         Entity entity1 = this.getOwner();
         boolean IsBypassMagic = SolidarytinkerConfig.TridentbypassMagic.get();
+        IsBypassMagic=true;
         this.dealtDamage = true;
         SoundEvent soundevent = SoundEvents.TRIDENT_HIT;
         DamageSource damagesource;

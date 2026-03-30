@@ -37,6 +37,7 @@ public class BattleModifier extends Modifier implements AboutAttack, AboutBuilde
         super.registerHooks(builder);
     }
 
+
     public void LivingDamageEvent(LivingDamageEvent event) {
     }
 

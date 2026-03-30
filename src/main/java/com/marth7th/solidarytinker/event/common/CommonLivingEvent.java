@@ -18,6 +18,7 @@ import com.marth7th.solidarytinker.solidarytinker;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -187,6 +188,27 @@ public class CommonLivingEvent {
             event.getSource().bypassArmor();
         }
     }
+    @SubscribeEvent
+    public static void hoshinoExtraAttack(LivingAttackEvent event) {
+        var entity = event.getSource().getEntity();
+        if(entity instanceof Player player){
+            int extra=0;
+            if(ModifierLevel.getEachHandsTotalModifierlevel(player,solidarytinkerModifiers.RELIABLE_STATIC_MODIFIER.getId())>0){
+                extra=extra+1;
+            }
+            if(ModifierLevel.getTotalArmorModifierlevel(player,solidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId())>0){
+                extra=extra+1;
+            }
+            if(ModifierLevel.curioModifierLevel(player,TinkerCuriosModifier.BHA_STATIC_MODIFIER.getId())>0){
+                extra=extra+1;
+            }
+            switch (extra){
+                case 1-> event.getSource().bypassArmor();
+                case 2->event.getSource().bypassArmor().bypassMagic();
+                case 3->event.getSource().bypassArmor().bypassMagic().bypassInvul();
+            }
+        }
+    }
 
     @SubscribeEvent
     public static void corrodeExtraHurt(LivingDamageEvent event) {
@@ -346,7 +368,7 @@ public class CommonLivingEvent {
                 var box=living.getBoundingBox().inflate(4);
                 var mobLists=attacker.level.getEntitiesOfClass(Mob.class,box);
                 if(mobLists.size()<2){
-                    event.setAmount(event.getAmount() * 2f);
+                    event.setAmount(event.getAmount() * 6.88f);
                 }
             }
         }

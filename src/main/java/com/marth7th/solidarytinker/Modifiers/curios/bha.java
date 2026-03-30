@@ -42,11 +42,9 @@ public class bha extends XICModifier implements LootingModifierHook {
                     if (time < 7) {
                         player.getPersistentData().putInt("ammobha", time + 1);
                     } else if (time == 7) {
-                        level.playSound(null, posA, SoundEvents.BOTTLE_FILL_DRAGONBREATH, SoundSource.PLAYERS, 1F, 1F);
                         player.getPersistentData().putInt("ammobha", time + 1);
                     } else if (time == 8) {
                         event.setAmount(event.getAmount() * 4 * ModifierLevel);
-                        level.playSound(null, posA, SoundEvents.ENDER_DRAGON_HURT, SoundSource.PLAYERS, 1F, 1F);
                         player.getPersistentData().putInt("ammobha", 0);
                     }
                 }

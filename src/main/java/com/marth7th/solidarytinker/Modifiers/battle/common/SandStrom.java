@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.solidarytinker;
 import com.marth7th.solidarytinker.tools.tinkeritem.ElectricBatons;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
@@ -18,6 +19,7 @@ import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 public class SandStrom extends NoLevelsModifier implements MeleeDamageModifierHook , MeleeHitModifierHook {
     public static ResourceLocation EXTRA_HIT_NUMBER = solidarytinker.getResource("hoshino_extra_hit");
@@ -37,6 +39,7 @@ public class SandStrom extends NoLevelsModifier implements MeleeDamageModifierHo
         var player=context.getPlayerAttacker();
         var target=context.getLivingTarget();
         if(player==null||target==null)return damage;
+        target.invulnerableTime=0;
         int number=getExtraLa(tool);
         if(number==2){
             player.level.playSound(null,player.getOnPos(), SoundEvents.PUFFER_FISH_BLOW_UP, SoundSource.NEUTRAL,1,1);
@@ -50,15 +53,24 @@ public class SandStrom extends NoLevelsModifier implements MeleeDamageModifierHo
             if(ModifierUtil.getModifierLevel(stack,this.getId())>0)return damage;
 
             if(stack.getItem() instanceof ElectricBatons electricBatons){
+                var view= ToolStack.from(stack);
+                view.getPersistentData().remove(ElectricBatons.COOLING);
+                var energyNeed= FluxStorage.getMaxEnergyStored(view)-FluxStorage.getEnergyStored(view);
+                var currentEnergy=FluxStorage.getEnergyStored(tool);
+                if(energyNeed>0){
+                    if(currentEnergy>energyNeed){
+                        FluxStorage.removeEnergy(tool,energyNeed,false,false);
+                        FluxStorage.receiveEnergy(view,energyNeed,false);
+                    }
+                    else {
+                        FluxStorage.removeEnergy(tool,energyNeed,false,true);
+                        FluxStorage.receiveEnergy(view,currentEnergy,false);
+                    }
+                }
                 electricBatons.interactLivingEntity(stack,player,target, InteractionHand.MAIN_HAND);
             }
             else ToolAttackUtil.attackEntity(stack,player,target);
         }
         return damage;
-    }
-
-    @Override
-    public float beforeMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damage, float baseKnockback, float knockback) {
-        return 0;
     }
 }

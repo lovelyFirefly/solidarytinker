@@ -16,13 +16,15 @@ public class Brittle extends BattleModifier {
     public float staticdamage(IToolStackView tool, int level, ToolAttackContext context, LivingEntity attacker, LivingEntity livingTarget, float baseDamage, float damage) {
         if (livingTarget != null) {
             if (livingTarget.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                int timeleft = livingTarget.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getDuration();
-                if (timeleft < 400) {
-                    return damage * 0.8f;
-                } else if (timeleft > 400 && timeleft < 800) {
-                    return damage * 1.2f;
-                } else if (timeleft > 1200) {
-                    return damage * 1.2f + livingTarget.getMaxHealth() * 0.12f;
+                if(context.isFullyCharged()){
+                    int timeleft = livingTarget.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getDuration();
+                    if (timeleft < 400) {
+                        return damage * 0.8f;
+                    } else if (timeleft > 400 && timeleft < 800) {
+                        return damage * 1.2f;
+                    } else if (timeleft > 1200) {
+                        return damage * 1.2f + livingTarget.getHealth() * 0.07f;
+                    }
                 }
             }
         }
@@ -39,7 +41,7 @@ public class Brittle extends BattleModifier {
                 } else if (timeleft > 400 && timeleft < 800) {
                     arrow.setBaseDamage(arrow.getBaseDamage() * 1.2f);
                 } else if (timeleft > 1200) {
-                    arrow.setBaseDamage(arrow.getBaseDamage() * 1.2f + target.getMaxHealth() * 0.12f);
+                    arrow.setBaseDamage(arrow.getBaseDamage() * 1.2f + target.getMaxHealth() * 0.02f);
                 }
             }
         }

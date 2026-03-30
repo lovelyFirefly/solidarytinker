@@ -34,20 +34,21 @@ public class FluxStorage implements IEnergyStorage, ToolCapabilityProvider.ITool
 
     public static int receiveEnergy(IToolStackView tool, int maxReceive, boolean simulate) {
         int energyStored = getEnergyStored(tool);
-        int tran = checkTransport(tool);
-        int energyReceived = Math.min(getMaxEnergyStored(tool) - energyStored, Math.min(tran, maxReceive));
-        int sss = Math.min(getMaxEnergyStored(tool) - energyStored, energyReceived);
-        if (!simulate) {
-            ModDataNBT persistentData = tool.getPersistentData();
-            persistentData.putInt(STORED_ENERGY, energyStored + sss);
+        int capacity = getMaxEnergyStored(tool);
+        int transferRate = checkTransport(tool);
+
+        int toReceive = Math.min(capacity - energyStored, Math.min(transferRate, maxReceive));
+
+        if (!simulate && toReceive > 0) {
+            tool.getPersistentData().putInt(STORED_ENERGY, energyStored + toReceive);
         }
-        return sss;
+        return toReceive;
     }
     public static int checkTransport(IToolStackView tool){
         int level= tool.getModifierLevel(solidarytinkerModifierMekEtsh.energytransport.getId());
         if(tool.getItem().equals(solidarytinkerItem.ElectricBatons.get())){
             return (100000 + level * 30000);
-        } else return 2000+level* 3000;
+        } else return 2000+level* 30000;
     }
 
     public static void removeEnergy(IToolStackView tool, int energyRemoved, boolean simulate, boolean drain) {

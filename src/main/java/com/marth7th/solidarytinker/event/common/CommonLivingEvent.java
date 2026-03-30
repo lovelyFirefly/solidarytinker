@@ -4,6 +4,7 @@ import com.marth7th.solidarytinker.Modifiers.armor.AbsoluteJustice;
 import com.marth7th.solidarytinker.Modifiers.armor.Collapse;
 import com.marth7th.solidarytinker.Modifiers.armor.NumberBlockModifier;
 import com.marth7th.solidarytinker.Modifiers.armor.TacticsProtect;
+import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
 import com.marth7th.solidarytinker.register.TinkerCuriosModifier;
@@ -38,7 +39,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -48,6 +51,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 import static com.marth7th.solidarytinker.solidarytinker.TI;
@@ -481,5 +485,14 @@ public class CommonLivingEvent {
                 STChannel.sendToClient(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer)));
             }
         }
+    }
+    @SubscribeEvent
+    public static void onEntityLeave(EntityLeaveLevelEvent event) {
+        MikaStarRegistry.stopAndClear(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        MikaStarRegistry.CLIENT_RENDER_MAP.clear();
     }
 }

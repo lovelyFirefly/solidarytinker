@@ -4,6 +4,7 @@ import com.marth7th.solidarytinker.shelf.Network.Packet.*;
 import com.marth7th.solidarytinker.solidarytinker;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
@@ -67,6 +68,11 @@ public class STChannel {
                 .encoder(SoulgeConfigPacket::toBytes)
                 .consumerMainThread(SoulgeConfigPacket::handle)
                 .add();
+        net.messageBuilder(MikaSwordSyncPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(MikaSwordSyncPacket::new)
+                .encoder(MikaSwordSyncPacket::ToByte)
+                .consumerMainThread(MikaSwordSyncPacket::handle)
+                .add();
         INSTANCE = net;
     }
 
@@ -84,6 +90,9 @@ public class STChannel {
 
     public static <MSG> void sendToTrackingAndSelf(MSG msg, ServerPlayer player) {
         INSTANCE.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), msg);
+    }
+    public static <MSG> void sendToTracking(MSG msg, Entity entity) {
+        INSTANCE.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity), msg);
     }
 
     public STChannel() {

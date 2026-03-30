@@ -373,10 +373,14 @@
   "modifier.solidarytinker.natsuhalo": "光环-柚鸟夏",
   "modifier.solidarytinker.natsuhalo.description": "获得夏的光环样式",
   "modifier.solidarytinker.natsuhalo.flavor": "...",
+
   "subtitles.solidarytinker.electric_hit": "电流连锁",
   "subtitles.solidarytinker.electric_not_full": "电棍:不行",
   "subtitles.solidarytinker.electric_cooldown": "电棍:冷却中",
   "subtitles.solidarytinker.beam_up": "升档",
+
+  "subtitles.solidarytinker.mika_star_explosion": "未花流星-爆炸",
+  "subtitles.solidarytinker.mika_gather": "未花流星-蓄力",
   "item.solidarytinker.core_battery": "核心电池",
   "item.solidarytinker.first_add_item": "车载急救包",
   "item.solidarytinker.electric_batons": "电棍",

@@ -11,13 +11,13 @@ import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+@Getter
 public class MikaStarExplosionParticle extends TextureSheetParticle {
     private final Vec3 origin;
     private final float maxRadius;
     private final float growthSpeed;
 
-    public MikaStarExplosionParticle(ClientLevel pLevel, double pX, double pY, double pZ,
-                                     float speed, float size, float maxRadius, Vec3 origin) {
+    public MikaStarExplosionParticle(ClientLevel pLevel, double pX, double pY, double pZ, float speed, float size, float maxRadius, Vec3 origin) {
         super(pLevel, pX, pY, pZ);
         this.origin = origin;
         this.maxRadius = maxRadius;
@@ -35,7 +35,6 @@ public class MikaStarExplosionParticle extends TextureSheetParticle {
         this.setColor(1.0f, 1.0f, 1.0f);
         this.alpha = 1.0f;
     }
-
     @Override
     public void tick() {
         this.xo = this.x;
@@ -44,16 +43,38 @@ public class MikaStarExplosionParticle extends TextureSheetParticle {
 
         if (this.age++ >= this.lifetime) {
             this.remove();
+            return;
+        }
+
+        // ================= [ 局部调参区域 ] =================
+        int burstTicks = 9;             // 爆发期持续时长
+        float burstSpeed = 0.44f;        // 一阶段：每 tick 增加的半径 (4.0 / 18 ≈ 0.22)
+        float slowSpeed = 0.08f;         // 二阶段：每 tick 增加的半径 (直接数值控制)
+        // ===================================================
+
+        if (this.age <= burstTicks) {
+            // --- 第一阶段：快速扩散 ---
+            this.quadSize += burstSpeed;
+
+            // 爆发期保持完全不透明
+            this.alpha = 1.0f;
         } else {
+            // --- 第二阶段：缓速扩散并淡化 ---
+            this.quadSize += slowSpeed;
 
-            this.quadSize += this.growthSpeed;
+            // 计算淡化进度 (从爆发结束点到寿命终点)
+            float fadeProgress = (float) (this.age - burstTicks) / (this.lifetime - burstTicks);
+            this.alpha = 1.0f - fadeProgress;
 
+            // 触碰最大半径保护
             if (this.quadSize > this.maxRadius) {
                 this.alpha *= 0.5f;
-                if(this.alpha < 0.01f) this.remove();
-            } else {
-                this.alpha = 1.0f - ((float)this.age / (float)this.lifetime);
             }
+        }
+
+        // 彻底透明后安全移除
+        if (this.alpha < 0.001f) {
+            this.remove();
         }
     }
 

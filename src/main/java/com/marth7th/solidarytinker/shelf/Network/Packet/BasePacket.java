@@ -20,13 +20,19 @@ public class BasePacket {
     public boolean handle(Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context context = supplier.get();
         context.enqueueWork(() -> {
-            ServerPlayer player = context.getSender();
-            if (player != null) {
-                ServerLevel level = player.getLevel();
-                this.PacketHandler(supplier, context, player, level);
+            if (context.getDirection().getReceptionSide().isClient()) {
+                this.ClientPacketHandler(supplier, context);
+            } else {
+                ServerPlayer player = context.getSender();
+                if (player != null) {
+                    ServerLevel level = player.getLevel();
+                    this.PacketHandler(supplier, context, player, level);
+                }
             }
         });
         return true;
+    }
+    public void ClientPacketHandler(Supplier<NetworkEvent.Context> supplier, NetworkEvent.Context context) {
     }
 
     public void PacketHandler(Supplier<NetworkEvent.Context> supplier, NetworkEvent.Context context, ServerPlayer player, ServerLevel level) {

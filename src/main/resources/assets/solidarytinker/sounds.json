@@ -38,5 +38,25 @@
         "stream": "true"
       }
     ]
+  },
+  "mika_star_explosion": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.mika_star_explosion",
+    "sounds": [
+      {
+        "name": "solidarytinker:mika_star_explosion",
+        "stream": "true"
+      }
+    ]
+  },
+  "mika_gather": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.mika_gather",
+    "sounds": [
+      {
+        "name": "solidarytinker:mika_gather",
+        "stream": "true"
+      }
+    ]
   }
 }

@@ -1,11 +1,14 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
-import com.marth7th.solidarytinker.client.Particle.ParticleType.MikastarExplosionParticleType;
-import net.minecraft.server.level.ServerPlayer;
+import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
+import com.marth7th.solidarytinker.register.SolidarytinkerSound;
+import com.marth7th.solidarytinker.shelf.Network.Packet.MikaSwordSyncPacket;
+import com.marth7th.solidarytinker.shelf.Network.STChannel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
-import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
@@ -22,9 +25,13 @@ public class MikaStar extends Modifier implements MeleeHitModifierHook {
         var attacker=context.getPlayerAttacker();
         var target=context.getLivingTarget();
         if(attacker==null||target==null)return;
-        if(!(attacker instanceof ServerPlayer serverPlayer))return;
-        var position=target.position();
-        var particle = new MikastarExplosionParticleType(0.1f, 0.5f, 10.0f, position);
-        serverPlayer.getLevel().sendParticles(particle, position.x(), position.y() + 0.05,position.z(), 1, 0, 0, 0, 0.25);
+        spawnFallingSword(target);
+
+    }
+    public static void spawnFallingSword(LivingEntity target) {
+        if (target.level.isClientSide) return;
+        MikaStarRegistry.SERVER_TICK_MAP.put(target.getUUID(), 20);
+        STChannel.sendToTracking(new MikaSwordSyncPacket(target.getId(), target.level.getGameTime()), target);
+        target.level.playSound(null, target.getX(), target.getY(), target.getZ(), SolidarytinkerSound.mika_gather.get(), SoundSource.AMBIENT, 1.0F, 1.0F);
     }
 }

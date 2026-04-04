@@ -1,0 +1,24 @@
+{
+  "perStat": {
+    "tconstruct:melee_harvest": [
+      {
+        "name": "solidarytinker:liberation",
+        "level": 1
+      }
+    ],
+    "tconstruct:armor": [
+      {
+        "name": "solidarytinker:littlecat",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:heallight",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:lightshield",
+        "level": 1
+      }
+    ]
+  }
+}

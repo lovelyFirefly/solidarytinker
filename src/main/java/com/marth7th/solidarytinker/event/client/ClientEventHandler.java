@@ -34,8 +34,6 @@ import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
-import java.util.Map;
-
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 
 
@@ -53,7 +51,6 @@ public class ClientEventHandler {
         float partialTick = event.getPartialTick();
         float elapsed = (float)(currentTime - startTime) + partialTick;
 
-        // 30 tick 后清理
         if (elapsed > 30.0F) {
             MikaStarRegistry.CLIENT_RENDER_MAP.remove(entityId);
             return;
@@ -65,28 +62,21 @@ public class ClientEventHandler {
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
 
-        // --- 1. 位置计算 ---
         float startH = 12.0F;
         float endH = entity.getBbHeight() + 0.5F;
         float currentH = Mth.lerp(progress * progress, startH, endH);
         poseStack.translate(0, currentH, 0);
 
-        // --- 2. 旋转逻辑 (融合你原来的正确角度 + 摄像机对齐) ---
-
-        // 获取摄像机偏航角，让剑的“正面”始终对着屏幕
         float cameraYaw = Minecraft.getInstance().getEntityRenderDispatcher().camera.getYRot();
         poseStack.mulPose(Vector3f.YP.rotationDegrees(-cameraYaw + 180F));
 
-        // 使用你之前测试成功的“垂直下插”角度组合
-        // 注意：这里去掉了 -entity.getYRot()，改用上面的 cameraYaw 统一驱动
+        float spinSpeed = 20.0F;
+        poseStack.mulPose(Vector3f.YP.rotationDegrees(elapsed * spinSpeed));
         poseStack.mulPose(Vector3f.XP.rotationDegrees(90F));
         poseStack.mulPose(Vector3f.YP.rotationDegrees(225F));
         poseStack.mulPose(Vector3f.XP.rotationDegrees(-90F));
-
-        // --- 3. 缩放与渲染 ---
         poseStack.scale(2.5F, 2.5F, 2.5F);
 
-        // 强制全亮，确保视觉效果
         int packedLight = 15728880;
         ItemStack swordStack = new ItemStack(Items.IRON_SWORD);
 

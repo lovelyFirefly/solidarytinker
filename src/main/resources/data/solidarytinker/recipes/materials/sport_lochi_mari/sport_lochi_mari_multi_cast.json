@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "cast_consumed": false,
+  "fluid": {
+    "name": "solidarytinker:molten_sport_lochi_mari",
+    "amount": 90
+  },
+  "result": "solidarytinker:sport_lochi_mari_ingot",
+  "cooling_time": 200
+}

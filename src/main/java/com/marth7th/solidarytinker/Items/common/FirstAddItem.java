@@ -19,8 +19,8 @@ import java.util.List;
 
 public class FirstAddItem extends Item {
 
-    public FirstAddItem(Properties pProperties) {
-        super(pProperties.durability(3250));
+    public FirstAddItem() {
+        super(new Properties().durability(3250));
     }
     @Override
     public @NotNull UseAnim getUseAnimation(ItemStack pStack) {

@@ -4,6 +4,7 @@ import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.shelf.Network.Packet.MikaSwordSyncPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
+import com.marth7th.solidarytinker.util.MikaSwordContext;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -25,12 +26,12 @@ public class MikaStar extends Modifier implements MeleeHitModifierHook {
         var attacker=context.getPlayerAttacker();
         var target=context.getLivingTarget();
         if(attacker==null||target==null)return;
-        spawnFallingSword(target);
+        spawnFallingSword(target,attacker);
 
     }
-    public static void spawnFallingSword(LivingEntity target) {
+    public static void spawnFallingSword(LivingEntity target,LivingEntity attacker) {
         if (target.level.isClientSide) return;
-        MikaStarRegistry.SERVER_TICK_MAP.put(target.getUUID(), 20);
+        MikaStarRegistry.SERVER_TICK_MAP.put(target.getUUID(), new MikaSwordContext(attacker.getUUID(), 20));
         STChannel.sendToTracking(new MikaSwordSyncPacket(target.getId(), target.level.getGameTime()), target);
         target.level.playSound(null, target.getX(), target.getY(), target.getZ(), SolidarytinkerSound.mika_gather.get(), SoundSource.AMBIENT, 1.0F, 1.0F);
     }

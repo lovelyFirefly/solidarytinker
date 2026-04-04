@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "solidarytinker:sport_lochi_mari_ingot"
+  },
+  "result": {
+    "fluid": "solidarytinker:molten_sport_lochi_mari",
+    "amount": 90
+  },
+  "temperature": 1900,
+  "time": 20
+}

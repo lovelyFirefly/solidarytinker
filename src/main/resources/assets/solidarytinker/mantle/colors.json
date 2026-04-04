@@ -18,6 +18,7 @@
     "heavy_armor_steel": "#c3c3c3",
     "elysia": "#eabeff",
     "lochi_mari": "#ffaa7f",
+    "sport_lochi_mari": "#ffaa7f",
     "llk": "#ce6cff"
   },
   "modifier.solidarytinker": {
@@ -114,7 +115,14 @@
     "overloadcurio": "#97f2ff",
 
     "detective": "#ce6cff",
-    "magicshield": "#ce6cff"
+    "magicshield": "#ce6cff",
+
+    "littlecat": "#ffaa7f",
+    "healhalo": "#ffaa7f",
+    "heallight": "#ffaa7f",
+    "overloadheal": "#ffaa7f",
+    "liberation": "#ffaa7f",
+    "lightshield": "#ffaa7f"
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff"

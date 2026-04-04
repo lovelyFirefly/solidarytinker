@@ -7,7 +7,9 @@
   "mixins": [
     "LivingEntityMixin",
     "ToolAttackUtilMixin",
-    "WolfMixin"
+    "WolfMixin",
+    "CatMixin",
+    "CreeperGoalMixin"
   ],
   "client": [
   ],

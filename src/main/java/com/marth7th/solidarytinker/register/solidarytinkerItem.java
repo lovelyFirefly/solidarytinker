@@ -66,7 +66,7 @@ public class solidarytinkerItem {
     public static final RegistryObject<Item> extremelycoldsteel_ingot = ITEMS.register("extremelycoldsteel_ingot", () -> new Item(INGOT));
     public static final RegistryObject<BlockItem> dwarf_block = ITEMS.register("dwarf_block", () -> new BlockItem(solidarytinkerBlock.dwarf_block.get(), INGOT));
     public static final RegistryObject<Item> cold_chroma_alloy_ingot = ITEMS.register("cold_chroma_alloy_ingot", () -> new Item(INGOT));
-    public static final RegistryObject<Item> first_add_item = ITEMS.register("first_add_item", () -> new FirstAddItem(INGOT));
+    public static final RegistryObject<Item> first_add_item = ITEMS.register("first_add_item", FirstAddItem::new);
     public static final RegistryObject<Item> blast_burner = ITEMS.register("blast_burner", () -> new Item(INGOT) {
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
@@ -84,25 +84,32 @@ public class solidarytinkerItem {
             pTooltipComponents.add(DynamicComponentUtil.scrollColorfulText.getColorfulText("素手挽清风", null, new int[]{0xffd0f8, 0xffaaff, 0xed8eff}, 20, 20, false));
         }
     });
-    public static final RegistryObject<ToolTipedIngot> lochi_mari_ingot = ITEMS.register("lochi_mari_ingot", () -> new ToolTipedIngot(INGOT, 0xffaa7f,
-            List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
-                    Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
-            List.of(Component.literal("如你所见,这是一只橘猫,莱特兰的生命精华和生命块似乎有某种奇特的能力可以提取灵魂").withStyle(style -> style.withColor(0xffc89b)),
-                    Component.literal("你或许需要像信标摆放一样燃尽一只猫儿").withStyle(style -> style.withColor(0xffc89b))),
-            List.of(Component.literal("其实这只猫只是短暂虚弱一会,才不是草帽小子,别瞎想！").withStyle(style -> style.withColor(0xcafbff))
-            )));
-    public static final RegistryObject<ToolTipedIngot> sport_lochi_mari_ingot = ITEMS.register("sport_lochi_mari_ingot", () -> new ToolTipedIngot(INGOT, 0xffaa7f,
-            List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
-                    Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
-            List.of(Component.literal("有些时候或许你需要逆向思维").withStyle(style -> style.withColor(0xffc89b))),
-            List.of(Component.literal("嗯？你在期待些什么").withStyle(style -> style.withColor(0xcafbff))
-            )));
-    public static final RegistryObject<ToolTipedIngot> llk_ingot = ITEMS.register("llk_ingot", () -> new ToolTipedIngot(INGOT, 0xcb63ff,
-            List.of(Component.literal("由 苏茶茶 绘制").withStyle(style -> style.withColor(0xcb63ff)),
-                    Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
-            List.of(),
-            List.of(Component.literal("露露卡还只是个孩子").withStyle(style -> style.withColor(0xcb63ff))
-            )));
+    public static final RegistryObject<Item> lochi_mari_ingot = ITEMS.register("lochi_mari_ingot", () -> new Item(INGOT
+//            List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
+//                    Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
+//            List.of(Component.literal("如你所见,这是一只橘猫,莱特兰的生命精华和生命块似乎有某种奇特的能力可以提取灵魂").withStyle(style -> style.withColor(0xffc89b)),
+//                    Component.literal("你或许需要像信标摆放一样燃尽一只猫儿").withStyle(style -> style.withColor(0xffc89b))),
+//            List.of(Component.literal("其实这只猫只是短暂虚弱一会,才不是草帽小子,别瞎想！").withStyle(style -> style.withColor(0xcafbff))
+    ));
+    public static final RegistryObject<Item> sport_lochi_mari_ingot = ITEMS.register("sport_lochi_mari_ingot", () -> new Item(INGOT
+//            List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
+//                    Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
+//            List.of(Component.literal("有些时候或许你需要逆向思维").withStyle(style -> style.withColor(0xffc89b))),
+//            List.of(Component.literal("嗯？你在期待些什么").withStyle(style -> style.withColor(0xcafbff))
+            ));
+//    public static final RegistryObject<Item> llk_ingot = ITEMS.register("llk_ingot", () -> new ToolTipedIngot(INGOT, 0xcb63ff,
+//            List.of(Component.literal("由 苏茶茶 绘制").withStyle(style -> style.withColor(0xcb63ff)),
+//                    Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
+//            List.of(),
+//            List.of(Component.literal("露露卡还只是个孩子").withStyle(style -> style.withColor(0xcb63ff))
+//            )));
+//
+//    public static final RegistryObject<Item> mika_ingot = ITEMS.register("mika_ingot", () -> new ToolTipedIngot(INGOT, 0xcb63ff,
+//            List.of(Component.literal("由 苏茶茶 绘制").withStyle(style -> style.withColor(0xcb63ff)),
+//                    Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
+//            List.of(),
+//            List.of(Component.literal("未花").withStyle(style -> style.withColor(0xcb63ff))
+//            )));
 
     public solidarytinkerItem() {
     }

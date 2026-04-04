@@ -2,7 +2,6 @@ package com.marth7th.solidarytinker.event.common;
 
 import com.marth7th.solidarytinker.Modifiers.armor.AbsoluteJustice;
 import com.marth7th.solidarytinker.Modifiers.armor.Collapse;
-import com.marth7th.solidarytinker.Modifiers.armor.NumberBlockModifier;
 import com.marth7th.solidarytinker.Modifiers.armor.TacticsProtect;
 import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
@@ -18,9 +17,6 @@ import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.solidarytinker;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,6 +39,7 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.*;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -51,7 +48,6 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 import static com.marth7th.solidarytinker.solidarytinker.TI;
@@ -77,12 +73,13 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
-    public static void onInJuredRun(LivingHurtEvent event){
+    public static void onInJuredRun(LivingHurtEvent event) {
         if (event.getEntity() != null) {
             if (event.getEntity().hasEffect(solidarytinkerEffects.seriously_injured.get())) {
                 int level = event.getEntity().getEffect(solidarytinkerEffects.seriously_injured.get()).getAmplifier() + 1;
-                event.setAmount(event.getAmount() * 1+ (level *0.15f));
+                event.setAmount(event.getAmount() * 1 + (level * 0.15f));
             }
         }
     }
@@ -156,7 +153,7 @@ public class CommonLivingEvent {
         if (entityData.contains("ready_to_die")) {
             entityData.putInt("ready_to_die", dieTick - 1);
             switch (dieTick) {
-                case 0,1 -> applyDamage(livingEntity, attacker, true);
+                case 0, 1 -> applyDamage(livingEntity, attacker, true);
                 case 2, 3, 4 -> applyDamage(livingEntity, attacker, livingEntity.isOnGround());
                 case 5 -> livingEntity.setDeltaMovement(new Vec3(0, -2.5, 0));
             }
@@ -192,24 +189,25 @@ public class CommonLivingEvent {
             event.getSource().bypassArmor();
         }
     }
+
     @SubscribeEvent
     public static void hoshinoExtraAttack(LivingAttackEvent event) {
         var entity = event.getSource().getEntity();
-        if(entity instanceof Player player){
-            int extra=0;
-            if(ModifierLevel.getEachHandsTotalModifierlevel(player,solidarytinkerModifiers.RELIABLE_STATIC_MODIFIER.getId())>0){
-                extra=extra+1;
+        if (entity instanceof Player player) {
+            int extra = 0;
+            if (ModifierLevel.getEachHandsTotalModifierlevel(player, solidarytinkerModifiers.RELIABLE_STATIC_MODIFIER.getId()) > 0) {
+                extra = extra + 1;
             }
-            if(ModifierLevel.getTotalArmorModifierlevel(player,solidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId())>0){
-                extra=extra+1;
+            if (ModifierLevel.getTotalArmorModifierlevel(player, solidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId()) > 0) {
+                extra = extra + 1;
             }
-            if(ModifierLevel.curioModifierLevel(player,TinkerCuriosModifier.BHA_STATIC_MODIFIER.getId())>0){
-                extra=extra+1;
+            if (ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.BHA_STATIC_MODIFIER.getId()) > 0) {
+                extra = extra + 1;
             }
-            switch (extra){
-                case 1-> event.getSource().bypassArmor();
-                case 2->event.getSource().bypassArmor().bypassMagic();
-                case 3->event.getSource().bypassArmor().bypassMagic().bypassInvul();
+            switch (extra) {
+                case 1 -> event.getSource().bypassArmor();
+                case 2 -> event.getSource().bypassArmor().bypassMagic();
+                case 3 -> event.getSource().bypassArmor().bypassMagic().bypassInvul();
             }
         }
     }
@@ -337,18 +335,19 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
     public static void runDwarfSpecialBlock(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        int level=ModifierLevel.getTotalArmorModifierlevel(player,solidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId());
-        if (level> 0) {
+        int level = ModifierLevel.getTotalArmorModifierlevel(player, solidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId());
+        if (level > 0) {
             int blockNumber = Collapse.getTotalBlockNumber(player);
-            int max=level *5;
-            int per=blockNumber/max;
+            int max = level * 5;
+            int per = blockNumber / max;
             if (blockNumber > 0 && event.getAmount() >= player.getMaxHealth() * 0.2f) {
                 event.setAmount(event.getAmount() * 0.05f);
-                if(player.level.isClientSide){
-                    player.level.playSound(null,player.getOnPos(),SoundEvents.FIREWORK_ROCKET_BLAST,SoundSource.AMBIENT,1,per);
+                if (player.level.isClientSide) {
+                    player.level.playSound(null, player.getOnPos(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.AMBIENT, 1, per);
                 }
                 var armorList = player.getInventory().armor;
                 for (ItemStack armor : armorList) {
@@ -362,16 +361,17 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
-    public static void hoshinoAttackSingle(LivingDamageEvent event){
-        var living=event.getEntity();
-        var attacker=event.getSource().getEntity();
-        if(attacker instanceof Player player){
-            int level=ModifierLevel.getEachHandsTotalModifierlevel(player,solidarytinkerModifiers.RELIABLE_STATIC_MODIFIER.getId());
-            if(level>0){
-                var box=living.getBoundingBox().inflate(4);
-                var mobLists=attacker.level.getEntitiesOfClass(Mob.class,box);
-                if(mobLists.size()<2){
+    public static void hoshinoAttackSingle(LivingDamageEvent event) {
+        var living = event.getEntity();
+        var attacker = event.getSource().getEntity();
+        if (attacker instanceof Player player) {
+            int level = ModifierLevel.getEachHandsTotalModifierlevel(player, solidarytinkerModifiers.RELIABLE_STATIC_MODIFIER.getId());
+            if (level > 0) {
+                var box = living.getBoundingBox().inflate(4);
+                var mobLists = attacker.level.getEntitiesOfClass(Mob.class, box);
+                if (mobLists.size() < 2) {
                     event.setAmount(event.getAmount() * 6.88f);
                 }
             }
@@ -398,6 +398,7 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
     public static void runPlayerDwarfShieldRecover(TickEvent.PlayerTickEvent event) {
         var player = event.player;
@@ -418,9 +419,10 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
     public static void OverloadKillHeal(LivingDeathEvent event) {
-        if(TI){
+        if (TI) {
             var killer = event.getSource().getEntity();
             if (killer instanceof Player player) {
                 int level = ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.OVER_LOAD_CURIO_STATIC_MODIFIER.getId());
@@ -431,14 +433,15 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
     public static void OverloadPassHurt(LivingAttackEvent event) {
-        if(TI){
+        if (TI) {
             var suffer = event.getEntity();
             if (suffer instanceof Player player) {
                 int level = ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.OVER_LOAD_CURIO_STATIC_MODIFIER.getId());
-                var random=player.getRandom();
-                if(random.nextInt(100)>78&&level>0){
+                var random = player.getRandom();
+                if (random.nextInt(100) > 78 && level > 0) {
                     event.setCanceled(true);
                 }
             }
@@ -486,6 +489,7 @@ public class CommonLivingEvent {
             }
         }
     }
+
     @SubscribeEvent
     public static void onEntityLeave(EntityLeaveLevelEvent event) {
         MikaStarRegistry.stopAndClear(event.getEntity());
@@ -494,5 +498,17 @@ public class CommonLivingEvent {
     @SubscribeEvent
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         MikaStarRegistry.CLIENT_RENDER_MAP.clear();
+    }
+
+    @SubscribeEvent
+    public static void MobEffectEvent(MobEffectEvent.Applicable event) {
+        if (event.getEntity() != null && event.getEntity() instanceof LivingEntity) {
+            if (ModifierLevel.EquipHasModifierlevel(event.getEntity(), solidarytinkerModifiers.HEAL_LIGHT_STATIC_MODIFIER.getId())) {
+                MobEffect effect = event.getEffectInstance().getEffect();
+                if (effect == MobEffects.CONFUSION || effect == MobEffects.BLINDNESS || effect == MobEffects.LEVITATION || effect == MobEffects.MOVEMENT_SLOWDOWN) {
+                    event.setResult(Event.Result.DENY);
+                }
+            }
+        }
     }
 }

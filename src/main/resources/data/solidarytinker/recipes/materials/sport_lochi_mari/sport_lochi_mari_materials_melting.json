@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "solidarytinker:sport_lochi_mari",
+  "temperature": 1900,
+  "result": {
+    "fluid": "solidarytinker:molten_sport_lochi_mari",
+    "amount": 90
+  }
+}

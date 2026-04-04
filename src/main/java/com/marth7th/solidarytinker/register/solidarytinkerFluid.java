@@ -41,6 +41,8 @@ public class solidarytinkerFluid {
     public static final FluidObject<ForgeFlowingFluid> molten_leadamalgamation = registerHotBurning("molten_leadamalgamation", 860,15,3,3);//熔融铅汞齐
     public static final FluidObject<ForgeFlowingFluid> molten_elysia = registerHotBurning("molten_elysia", 860,15,3,3);
     public static final FluidObject<ForgeFlowingFluid> molten_llk = registerHotBurning("molten_llk", 860,15,3,3);
+    public static final FluidObject<ForgeFlowingFluid> molten_lochi_mari = registerHotBurning("molten_lochi_mari", 860,15,3,3);
+    public static final FluidObject<ForgeFlowingFluid> molten_sport_lochi_mari = registerHotBurning("molten_sport_lochi_mari", 860,15,3,3);
 
 
     private static FluidType.Properties hot(String name, int Temp) {

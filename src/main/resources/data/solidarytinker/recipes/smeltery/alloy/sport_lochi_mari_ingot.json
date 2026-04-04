@@ -1,0 +1,36 @@
+{
+  "type": "tconstruct:alloy",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "thermal"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "solidarytinker:molten_lochi_mari",
+      "amount": 90
+    },
+    {
+      "name": "tinkersinnovation:molten_totemic_gold",
+      "amount": 360
+    },
+    {
+      "name": "cti:extraterrestrial_essense",
+      "amount": 600
+    },
+    {
+      "name": "cherrytinker:molten_cherrygem",
+      "amount": 1000
+    },
+    {
+      "name": "cofh_core:honey",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "fluid": "solidarytinker:molten_sport_lochi_mari",
+    "amount": 90
+  },
+  "temperature": 3400
+}

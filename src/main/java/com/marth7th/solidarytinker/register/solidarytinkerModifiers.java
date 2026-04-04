@@ -16,6 +16,7 @@ import com.marth7th.solidarytinker.Modifiers.battle.hidden.nos;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.test;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.variety;
 import com.marth7th.solidarytinker.Modifiers.battle.mme.Detective;
+import com.marth7th.solidarytinker.Modifiers.battle.mme.Liberation;
 import com.marth7th.solidarytinker.Modifiers.battle.mme.MagicShield;
 import com.marth7th.solidarytinker.Modifiers.battle.mme.MikaStar;
 import com.marth7th.solidarytinker.Modifiers.battle.technology.*;
@@ -97,6 +98,13 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<MagicShield> MAGIC_SHIELD_STATIC_MODIFIER = MODIFIERS.register("magicshield", MagicShield::new);
 
     public static final StaticModifier<MikaStar> MIKA_STAR_STATIC_MODIFIER = MODIFIERS.register("mikastar", MikaStar::new);
+
+    public static final StaticModifier<HealHalo> HEAL_HALO_STATIC_MODIFIER = MODIFIERS.register("healhalo", HealHalo::new);
+    public static final StaticModifier<HealLight> HEAL_LIGHT_STATIC_MODIFIER = MODIFIERS.register("heallight", HealLight::new);
+    public static final StaticModifier<OverLoadHeal> OVER_LOAD_HEAL_STATIC_MODIFIER = MODIFIERS.register("overloadheal", OverLoadHeal::new);
+    public static final StaticModifier<Liberation> LIBERATION_STATIC_MODIFIER = MODIFIERS.register("liberation", Liberation::new);
+    public static final StaticModifier<LightShield> LIGHT_SHIELD_STATIC_MODIFIER = MODIFIERS.register("lightshield", LightShield::new);
+    public static final StaticModifier<LittleCat> LITTLE_CAT_STATIC_MODIFIER = MODIFIERS.register("littlecat", LittleCat::new);
 
 
 }

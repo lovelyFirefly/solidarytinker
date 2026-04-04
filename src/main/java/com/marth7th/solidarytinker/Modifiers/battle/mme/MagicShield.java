@@ -41,7 +41,7 @@ public class MagicShield extends Modifier implements ModifyDamageModifierHook, I
     }
 
     private boolean canProtect(IToolStackView view, LivingEntity living) {
-        return !(getDamageAB(view) >= living.getMaxHealth());
+        return !(getDamageAB(view) >= living.getMaxHealth() * 1.2f);
     }
 
     private int getCooldown(IToolStackView view) {

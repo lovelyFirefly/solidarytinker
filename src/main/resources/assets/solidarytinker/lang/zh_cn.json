@@ -418,21 +418,69 @@
   "tooltip.mekatool.lowmode": "切换到低速模式",
   "tooltip.soulge.configscreen.close": "关闭",
 
-  "item.solidarytinker.lochi_mari_ingot": "玛丽锭",
-  "item.solidarytinker.molten_lochi_mari_bucket": "熔融玛丽桶",
-  "fluid.solidarytinker.molten_lochi_mari": "熔融玛丽",
+  "item.solidarytinker.lochi_mari_ingot": "原生玛丽锭",
+  "item.solidarytinker.molten_lochi_mari_bucket": "熔融原生玛丽桶",
+  "fluid.solidarytinker.molten_lochi_mari": "熔融原生玛丽",
+
+  "material.solidarytinker.lochi_mari": "原生玛丽",
+  "material.solidarytinker.lochi_mari.flavor": "其实这是猫娘",
+  "material.solidarytinker.lochi_mari.encyclopedia": "...",
+
+  "item.solidarytinker.sport_lochi_mari_ingot": "玛丽锭",
+  "item.solidarytinker.molten_sport_lochi_mari_ingot_bucket": "熔融玛丽桶",
+  "fluid.solidarytinker.molten_sport_lochi_mari": "熔融玛丽",
+
+  "material.solidarytinker.sport_lochi_mari": "玛丽",
+  "material.solidarytinker.sport_lochi_mari.flavor": "据说那朵小白花是丁香花",
+  "material.solidarytinker.sport_lochi_mari.encyclopedia": "...",
+
+  "material.solidarytinker.llk": "露露卡",
+  "material.solidarytinker.llk.flavor": "？？",
+  "material.solidarytinker.llk.encyclopedia": "...",
+
+  "modifier.solidarytinker.littlecat": "猫猫伪装",
+  "modifier.solidarytinker.littlecat.flavor": "喵~",
+  "modifier.solidarytinker.littlecat.description":"穿在身上时野生的猫不会再畏惧你,苦力怕看到你会立刻逃跑",
+
+  "modifier.solidarytinker.lightshield": "圣光护盾",
+  "modifier.solidarytinker.lightshield.flavor": "少女祈祷中.png",
+  "modifier.solidarytinker.lightshield.description":"为自身施加一层圣光护盾,护盾会在护甲值后结算,数值为最大生命40%,对魔法伤害的吸收效果则为双倍,30秒内如果没有受到过攻击则会重置护盾,被击碎同理也需要30秒后才能获得护盾,此护盾至少能抵挡一次伤害",
 
   "modifier.solidarytinker.healhalo": "治愈光环",
   "modifier.solidarytinker.healhalo.flavor": "队友呢队友呢",
-  "modifier.solidarytinker.healhalo.description":"每隔3秒会范围性治愈周围所有友好生物和玩家8%最大生命，并且周围其他玩家受到的该治疗效果为自身的双倍.",
+  "modifier.solidarytinker.healhalo.description":"每隔3秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的8% * 全身词条等级的最大生命，玩家受到的该治疗效果为友好生物的双倍.",
 
-  "modifier.solidarytinker.heallight": "治愈光辉",
+  "modifier.solidarytinker.heallight": "治愈圣光",
   "modifier.solidarytinker.heallight.flavor": "我去，闪死我了",
-  "modifier.solidarytinker.heallight.description":"玩家本体受到所有治疗效果为1.5倍,诅咒层和诅咒对你无影响",
+  "modifier.solidarytinker.heallight.description":"玩家本体受到所有治疗效果为1.5倍,诅咒层和诅咒药水效果对你无影响.免疫反胃,失明,漂浮和缓慢",
 
   "modifier.solidarytinker.liberation": "超度者",
-  "modifier.solidarytinker.liberation.flavor": "请输入文本",
-  "modifier.solidarytinker.liberation.description":"你对部分亡灵生物有必杀效果",
+  "modifier.solidarytinker.liberation.flavor": "下地狱去吧",
+  "modifier.solidarytinker.liberation.description":"对比你最大生命值 * 15的亡灵类生物造成伤害时有40%概率一击必杀,对其他非亡灵生物提升16%伤害.",
+
+  "modifier.solidarytinker.overloadheal": "过量治疗",
+  "modifier.solidarytinker.overloadheal.flavor": "要溢出来了",
+  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 30% * 全身该词条等级",
+
+  "item.solidarytinker.alid_ingot": "影袭锭",
+  "item.solidarytinker.molten_alid_bucket": "熔融影袭桶",
+  "fluid.solidarytinker.molten_alid": "熔融影袭",
+
+  "material.solidarytinker.elide": "影袭",
+  "material.solidarytinker.elide.flavor": "幽默?恐怖",
+  "material.solidarytinker.elide.encyclopedia": "这是CTI第一暗杀系材料，你敢和他对视一眼吗",
+
+  "modifier.solidarytinker.lurkattack": "静默行动",
+  "modifier.solidarytinker.lurkattack.flavor": "他们不会察觉",
+  "modifier.solidarytinker.lurkattack.description":"点击X键进入静默潜行状态,期间移动不会让坚守者察觉,怪物也不会主动察觉到你,并且移速增加15%.潜行状态默认时长为30秒,潜行期间每击杀一个敌人会延长10秒潜行时长,技能冷却时长90秒",
+
+  "modifier.solidarytinker.healhysteresis": "重伤延滞",
+  "modifier.solidarytinker.healhysteresis.flavor": "你太大意了",
+  "modifier.solidarytinker.healhysteresis.description":"近战命中怪物施加40秒重伤延滞,此效果为强制施加,期间生物无法回血,并且扣除16%生命上限,受到的所有伤害增加25%.同时目标也会吃到失明效果",
+
+  "modifier.solidarytinker.rotatingblade": "流血旋刃",
+  "modifier.solidarytinker.rotatingblade.flavor": "放心,这玩意扎不到自己",
+  "modifier.solidarytinker.rotatingblade.description":"右键释放旋刃飞行器,如果对着目标释放则带有跟踪效果.旋刃将会在接触到方块/实体后爆开,爆开后持续扣除目标血量,并且施加重伤效果",
 
   "item.solidarytinker.llk_ingot": "露露卡锭",
   "item.solidarytinker.molten_llk_bucket": "熔融露露卡桶",

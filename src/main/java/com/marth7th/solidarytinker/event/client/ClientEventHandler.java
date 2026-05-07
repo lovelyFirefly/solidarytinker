@@ -26,6 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -39,59 +40,59 @@ import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 
 @Mod.EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ClientEventHandler {
-    @SubscribeEvent
-    public static void onRenderLivingPost(RenderLivingEvent.Post<LivingEntity, ? extends EntityModel<LivingEntity>> event) {
-        LivingEntity entity = event.getEntity();
-        int entityId = entity.getId();
-
-        Long startTime = MikaStarRegistry.CLIENT_RENDER_MAP.get(entityId);
-        if (startTime == null) return;
-
-        long currentTime = entity.level.getGameTime();
-        float partialTick = event.getPartialTick();
-        float elapsed = (float)(currentTime - startTime) + partialTick;
-
-        if (elapsed > 30.0F) {
-            MikaStarRegistry.CLIENT_RENDER_MAP.remove(entityId);
-            return;
-        }
-
-        float fallDuration = 20.0F;
-        float progress = Math.min(elapsed / fallDuration, 1.0F);
-
-        PoseStack poseStack = event.getPoseStack();
-        poseStack.pushPose();
-
-        float startH = 12.0F;
-        float endH = entity.getBbHeight() + 0.5F;
-        float currentH = Mth.lerp(progress * progress, startH, endH);
-        poseStack.translate(0, currentH, 0);
-
-        float cameraYaw = Minecraft.getInstance().getEntityRenderDispatcher().camera.getYRot();
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(-cameraYaw + 180F));
-
-        float spinSpeed = 20.0F;
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(elapsed * spinSpeed));
-        poseStack.mulPose(Vector3f.XP.rotationDegrees(90F));
-        poseStack.mulPose(Vector3f.YP.rotationDegrees(225F));
-        poseStack.mulPose(Vector3f.XP.rotationDegrees(-90F));
-        poseStack.scale(2.5F, 2.5F, 2.5F);
-
-        int packedLight = 15728880;
-        ItemStack swordStack = new ItemStack(Items.IRON_SWORD);
-
-        Minecraft.getInstance().getItemRenderer().renderStatic(
-                swordStack,
-                ItemTransforms.TransformType.NONE,
-                packedLight,
-                OverlayTexture.NO_OVERLAY,
-                poseStack,
-                event.getMultiBufferSource(),
-                entityId
-        );
-
-        poseStack.popPose();
-    }
+//    @SubscribeEvent
+//    public static void onRenderLivingPost(RenderLivingEvent.Post<LivingEntity, ? extends EntityModel<LivingEntity>> event) {
+//        LivingEntity entity = event.getEntity();
+//        int entityId = entity.getId();
+//
+//        Long startTime = MikaStarRegistry.CLIENT_RENDER_MAP.get(entityId);
+//        if (startTime == null) return;
+//
+//        long currentTime = entity.level.getGameTime();
+//        float partialTick = event.getPartialTick();
+//        float elapsed = (float)(currentTime - startTime) + partialTick;
+//
+//        if (elapsed > 30.0F) {
+//            MikaStarRegistry.CLIENT_RENDER_MAP.remove(entityId);
+//            return;
+//        }
+//
+//        float fallDuration = 20.0F;
+//        float progress = Math.min(elapsed / fallDuration, 1.0F);
+//
+//        PoseStack poseStack = event.getPoseStack();
+//        poseStack.pushPose();
+//
+//        float startH = 12.0F;
+//        float endH = entity.getBbHeight() + 0.5F;
+//        float currentH = Mth.lerp(progress * progress, startH, endH);
+//        poseStack.translate(0, currentH, 0);
+//
+//        float cameraYaw = Minecraft.getInstance().getEntityRenderDispatcher().camera.getYRot();
+//        poseStack.mulPose(Vector3f.YP.rotationDegrees(-cameraYaw + 180F));
+//
+//        float spinSpeed = 20.0F;
+//        poseStack.mulPose(Vector3f.YP.rotationDegrees(elapsed * spinSpeed));
+//        poseStack.mulPose(Vector3f.XP.rotationDegrees(90F));
+//        poseStack.mulPose(Vector3f.YP.rotationDegrees(225F));
+//        poseStack.mulPose(Vector3f.XP.rotationDegrees(-90F));
+//        poseStack.scale(2.5F, 2.5F, 2.5F);
+//
+//        int packedLight = 15728880;
+//        ItemStack swordStack = new ItemStack(Items.DIAMOND_SWORD);
+//
+//        Minecraft.getInstance().getItemRenderer().renderStatic(
+//                swordStack,
+//                ItemTransforms.TransformType.NONE,
+//                packedLight,
+//                OverlayTexture.NO_OVERLAY,
+//                poseStack,
+//                event.getMultiBufferSource(),
+//                entityId
+//        );
+//
+//        poseStack.popPose();
+//    }
 
     @SubscribeEvent
     public static void onKeyPressed(InputEvent.Key event) {
@@ -116,24 +117,6 @@ public class ClientEventHandler {
                             player.sendSystemMessage(Component.translatable("tooltip.mekatool.lowmode"));
                         }
                     }
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onPlayerJoinIn(EntityJoinLevelEvent event) {
-        if (!event.getLevel().isClientSide) {
-            if (event.getEntity() instanceof ServerPlayer player) {
-                if (ModifierLevel.EachaArmorHasModifierlevel(player, solidarytinkerModifierMekEtsh.FLUX_ARMOR_STATIC_MODIFIER.getId())) {
-                    IToolStackView helmet = ToolStack.from(player.getItemBySlot(EquipmentSlot.HEAD));
-                    IToolStackView chest = ToolStack.from(player.getItemBySlot(EquipmentSlot.CHEST));
-                    IToolStackView legs = ToolStack.from(player.getItemBySlot(EquipmentSlot.LEGS));
-                    IToolStackView feet = ToolStack.from(player.getItemBySlot(EquipmentSlot.FEET));
-                    float nowEnergy = FluxStorage.getEnergyStored(helmet) + FluxStorage.getEnergyStored(chest) + FluxStorage.getEnergyStored(legs) + FluxStorage.getEnergyStored(feet);
-                    float TotalEnergy = FluxStorage.getMaxEnergyStored(helmet) + FluxStorage.getMaxEnergyStored(chest) + FluxStorage.getMaxEnergyStored(legs) + FluxStorage.getMaxEnergyStored(feet);
-                    int EnergyLevel = Math.round(nowEnergy / TotalEnergy * 18F);
-                    STChannel.SendToPlayer(new EnergyChangePacket(EnergyLevel), player);
                 }
             }
         }

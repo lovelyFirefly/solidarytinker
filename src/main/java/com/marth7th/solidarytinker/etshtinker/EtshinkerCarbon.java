@@ -14,9 +14,9 @@ public class EtshinkerCarbon {
         fluidDmg.put(super_dt.get(), 12F);
         fluidSpecial.put(super_dt.get(), "explosion");
 
-        fluidParts.put(molten_starfall.get(), plasmaexplosionpurple.get());
-        fluidDmg.put(molten_starfall.get(), 14.5F);
-        fluidSpecial.put(molten_starfall.get(), "magic_damage");
+        fluidParts.put(molten_hoshino.get(), plasmaexplosionpurple.get());
+        fluidDmg.put(molten_hoshino.get(), 14.5F);
+        fluidSpecial.put(molten_hoshino.get(), "magic_damage");
 
         fluidParts.put(molten_icefantasy.get(), plasmaexplosionpurple.get());
         fluidDmg.put(molten_icefantasy.get(), 10F);

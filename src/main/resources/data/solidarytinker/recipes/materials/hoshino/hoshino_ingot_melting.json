@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "solidarytinker:hoshino_ingot"
+  },
+  "result": {
+    "fluid": "solidarytinker:molten_hoshino",
+    "amount": 90
+  },
+  "temperature": 9876,
+  "time": 20
+}

@@ -6,7 +6,7 @@
       "amount_needed": 1
     },
     {
-      "item": "mekanism:ultimate_control_circuit",
+      "item": "mekaevolution:absolute_control_circuit",
       "amount_needed": 1
     },
     {
@@ -27,7 +27,7 @@
   "allow_crystal": true,
   "result":"solidarytinker:precision_circuits",
   "level": {
-    "max": 5
+    "max": 100
   },
   "slots": {
     "upgrades": 1

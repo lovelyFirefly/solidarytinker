@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "solidarytinker:mika_ingot"
+  },
+  "result": {
+    "fluid": "solidarytinker:molten_mika",
+    "amount": 90
+  },
+  "temperature": 6500,
+  "time": 20
+}

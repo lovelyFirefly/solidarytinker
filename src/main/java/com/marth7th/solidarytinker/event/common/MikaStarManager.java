@@ -12,6 +12,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -31,22 +33,26 @@ public class MikaStarManager {
             if (ctx.remainingTicks > 0) {
                 ctx.remainingTicks--;
             } else {
-                applyPlayerImpact(target, ctx.attackerUuid);
+                applyPlayerImpact(target, ctx);
                 MikaStarRegistry.SERVER_TICK_MAP.remove(target.getUUID());
             }
         }
     }
 
-    private static void applyPlayerImpact(LivingEntity target, UUID attackerUuid) {
+    private static void applyPlayerImpact(LivingEntity target,MikaSwordContext context ) {
         Entity attacker = null;
         if (target.level instanceof ServerLevel sl) {
-            attacker = sl.getEntity(attackerUuid);
+            attacker = sl.getEntity(context.getAttackerUUID());
         }
 
         DamageSource source = (attacker instanceof Player player) ? DamageSource.playerAttack(player) : DamageSource.MAGIC;
         source.bypassInvul().bypassArmor().bypassMagic();
 
-        target.hurt(source, 10000000f);
+        target.hurt(source,context.baseDamage);
+        var otherTarget=target.level.getEntitiesOfClass(Mob.class,target.getBoundingBox().inflate(4),p->!(p instanceof TamableAnimal tamableAnimal)||tamableAnimal.isTame());
+        for(Mob mob:otherTarget){
+            mob.hurt(source,context.getBaseDamage() * 0.5f);
+        }
 
         target.level.playSound(null, target.getX(), target.getY(), target.getZ(), SolidarytinkerSound.mika_star_explosion.get(), SoundSource.AMBIENT, 1.0F, 1.0F);
         if (target.level instanceof ServerLevel sl) {
@@ -76,7 +82,7 @@ public class MikaStarManager {
 
                 sl.sendParticles(type, centerX, centerY, centerZ, 0, dx, dy, dz, 1.0);
             }
-            var explosionParticle = new MikastarExplosionParticleType(0.1f, 0.5f, 10.0f, target.position());
+            var explosionParticle = new MikastarExplosionParticleType(0.1f, 0.5f, 10f, target.position());
             sl.sendParticles(explosionParticle, target.getX(), target.getY() + 1.25f, target.getZ(), 1, 0, 0, 0, 0.25);
     }
 }

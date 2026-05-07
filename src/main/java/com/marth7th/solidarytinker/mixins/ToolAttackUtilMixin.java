@@ -156,10 +156,6 @@ public abstract class ToolAttackUtilMixin {
         } else if (targetLiving != null) {
             knockback -= 0.4f;
         }
-        ///////////////////
-        // actual attack //
-        ///////////////////
-        // removed: sword special attack check and logic, replaced by this
         boolean didHit;
         if (isExtraAttack) {
             didHit = dealDefaultDamage(attackerLiving, targetEntity, damage);

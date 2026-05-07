@@ -8,7 +8,10 @@
           "scale": 0.5
         },
         "solidarytinker:core_battery",
-        "tconstruct:tough_handle",
+        {
+          "item": "tconstruct:tough_handle",
+          "scale": 0.5
+        },
         {
           "item": "tconstruct:round_plate",
           "scale": 0.5
@@ -54,8 +57,8 @@
     {
       "type": "tconstruct:multiply_stats",
       "multipliers": {
-        "tconstruct:attack_speed": 1.4,
-        "tconstruct:attack_damage": 0.8,
+        "tconstruct:attack_speed": 0.6,
+        "tconstruct:attack_damage": 1.0,
         "tconstruct:durability": 1.0
       }
     },

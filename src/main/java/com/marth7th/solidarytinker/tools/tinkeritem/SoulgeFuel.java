@@ -5,13 +5,13 @@ import net.minecraft.world.level.material.Fluid;
 
 public enum SoulgeFuel {
     LiquidMagic(search("manaliquidizer:mana_fluid"),0.8f),
-    ChaiYou(search("immersivepetroleum:diesel"),1.4f),
-    LinBing(search("ad_astra:cryo_fuel"),1.6f),
-    QiYou(search("immersivepetroleum:gasoline"),2.3f),
-    DaoChuan(search("mekanismgenerators:fusion_fuel"),2.5f),
-    YiQue(search("kubejs:ethyne"),3.5f),
-    dlz(search("cti:lava_plasmatic"),4.5f),
-    superDT(search("solidarytinker:super_dt"),7.5f);
+    ChaiYou(search("immersivepetroleum:diesel"),1.2f),
+    LinBing(search("ad_astra:cryo_fuel"),1.1f),
+    QiYou(search("immersivepetroleum:gasoline"),1.5f),
+    DaoChuan(search("mekanismgenerators:fusion_fuel"),1.8f),
+    YiQue(search("kubejs:ethyne"),2.0f),
+    dlz(search("cti:lava_plasmatic"),2.5f),
+    superDT(search("solidarytinker:super_dt"),3.5f);
 
     private final Fluid fluid;
     private final float scale;

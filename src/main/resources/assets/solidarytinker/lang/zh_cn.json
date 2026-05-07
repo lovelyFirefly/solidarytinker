@@ -4,6 +4,8 @@
   "death.attack.mercurypoisoning": "%1$s 汞中毒而死",
   "death.attack.tinker": "%1$s 被死了",
   "death.attack.tinker.player": "%1$s 被 %2$s 用了了",
+  "death.attack.mika_fire_ball.player": "%1$s 被 %2$s 用烈焰弹肘飞了",
+  "death.attack.mika_reflect.player": "%1$s 被 %1$s 的魔法反噬致死",
   "effect.solidarytinker.bloodanger": "红温",
   "effect.solidarytinker.highca": "钙质化",
   "effect.solidarytinker.mercurypoisoning": "汞中毒",
@@ -21,7 +23,7 @@
   "fluid.solidarytinker.molten_leadamalgamation": "熔融铅汞齐",
   "fluid.solidarytinker.molten_magicuranium": "熔融魔力铀",
   "fluid.solidarytinker.molten_mercury": "水银",
-  "fluid.solidarytinker.molten_starfall": "熔融星野",
+  "fluid.solidarytinker.molten_hoshino": "熔融星野",
   "fluid.solidarytinker.molten_sulfur": "熔融硫",
   "fluid.solidarytinker.molten_takeru": "熔融takeru",
   "fluid.solidarytinker.super_dt": "浓缩超能氘氚燃料",
@@ -61,10 +63,10 @@
   "item.solidarytinker.molten_icefantasy_bucket": "熔融墨冰桶",
   "item.solidarytinker.molten_kemomimi_bucket": "熔融kemo33桶",
   "item.solidarytinker.molten_magicuranium_bucket": "熔融魔力铀桶",
-  "item.solidarytinker.molten_starfall_bucket": "熔融星野桶",
+  "item.solidarytinker.molten_hoshino_bucket": "熔融星野桶",
   "item.solidarytinker.molten_takeru_bucket": "熔融takeru桶",
   "item.solidarytinker.saint_chief_ingot": "厨神锭",
-  "item.solidarytinker.starfall_ingot": "星野锭",
+  "item.solidarytinker.hoshino_ingot": "星野锭",
   "item.solidarytinker.super_dt_bucket": "浓缩超能氘氚燃料桶",
   "item.solidarytinker.takeru": "takeru",
   "item.solidarytinker.trident": "三叉戟",
@@ -112,9 +114,9 @@
   "material.solidarytinker.saint_chief": "厨神",
   "material.solidarytinker.saint_chief.encyclopedia": "源于一位爱玩乐事系列的故人",
   "material.solidarytinker.saint_chief.flavor": "尝遍MC",
-  "material.solidarytinker.starfall": "§6星§d野§b钢",
-  "material.solidarytinker.starfall.encyclopedia": "唔,据说睡着的时候是看不到光环的哦",
-  "material.solidarytinker.starfall.flavor": "蜕变,成长...",
+  "material.solidarytinker.hoshino": "§6星§d野§b钢",
+  "material.solidarytinker.hoshino.encyclopedia": "唔,据说睡着的时候是看不到光环的哦",
+  "material.solidarytinker.hoshino.flavor": "蜕变,成长...",
   "material.solidarytinker.takeru": "takeru",
   "material.solidarytinker.takeru.encyclopedia": "据说看着它的眼睛会有奇奇妙妙的反应哦",
   "material.solidarytinker.takeru.flavor": "takeru是一只可爱的小猫",
@@ -130,7 +132,7 @@
   "modifier.solidarytinker.angelprotect.flavor": "啊呜啊呜",
 
   "modifier.solidarytinker.brittle": "脆质化",
-  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其当前生命7%的伤害",
+  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其当前生命5%的伤害",
   "modifier.solidarytinker.brittle.flavor": "优雅冻人",
   "modifier.solidarytinker.clean": "至洁之守护",
   "modifier.solidarytinker.clean.description": "免疫一切负面和中性药水效果，同时保护你身上的正面效果免受移除.身上每有一种药水效果,就获得6%全伤害免伤，至高60%",
@@ -146,6 +148,10 @@
   "modifier.solidarytinker.collapse": "焱御",
   "modifier.solidarytinker.collapse.description": "获得一面5秒充能一次的次数盾,次数盾存在时,获得99%的免伤,单次伤害低于最大生命20%的伤害不会触发次数盾,每级增加8最大次数盾",
   "modifier.solidarytinker.collapse.flavor": "所谓永恒,对于恒星漫长生命周期不过一瞬",
+
+  "modifier.solidarytinker.tremblestaff": "抖杖术",
+  "modifier.solidarytinker.tremblestaff.description": "魂戈攻击频率提高30%但是降低20%造成的伤害,并且在主手副手时候受到的治疗效果降低20%",
+  "modifier.solidarytinker.tremblestaff.flavor": "屏幕地震.jpg",
 
 
   "modifier.solidarytinker.corrode": "侵蚀",
@@ -194,7 +200,7 @@
   "modifier.solidarytinker.precision_circuits.description": "每级将一个你的升级槽转化为通量槽",
   "modifier.solidarytinker.precision_circuits.flavor": "如此精密",
   "modifier.solidarytinker.experiencekiller": "经验杀手",
-  "modifier.solidarytinker.experiencekiller.description": "每一级经验提供额外的0.5 * 词条等级伤害,上限1000 * 词条等级,每次攻击都会扣除10点经验为代价",
+  "modifier.solidarytinker.experiencekiller.description": "每一级经验提供额外的0.5 * 词条等级伤害,上限5000 * 词条等级,每次攻击都会扣除10点经验为代价",
   "modifier.solidarytinker.experiencekiller.flavor": "阅历越丰富伤害越高",
   "modifier.solidarytinker.experienceprotect": "经验防护",
   "modifier.solidarytinker.experienceprotect.description": "每一级经验都会提供0.08 * 词条等级点格挡(封顶生效200点),如果目标伤害穿透护甲/穿透魔抗则这个收益减半",
@@ -262,7 +268,7 @@
   "modifier.solidarytinker.watery.flavor": "专注速度",
 
   "modifier.solidarytinker.bha": "临战",
-  "modifier.solidarytinker.bha.description": "攻击次数八次后的第九次攻击转而造成400% * 词条等级的全伤害加成的伤害,获得额外抢夺效果",
+  "modifier.solidarytinker.bha.description": "攻击次数八次后的第九次攻击转而造成400% * 词条等级的全伤害加成的伤害,获得额外抢夺效果\n你免疫诸神黄昏对你的影响,传送，反击,榴弹,潜影不再会对你主动释放，吸引,排斥,反射,杀戮光环,嗜魔,复印对你不再生效,分裂和生长的怪物会被你压制",
   "modifier.solidarytinker.bha.flavor": "冲锋陷阵,百战当先",
 
   "modifier.solidarytinker.natived": "原生",
@@ -326,7 +332,7 @@
   "tooltip.icefantasy_ingot.desc1": "自冻洋深处",
   "tooltip.kemo33.desc1": "是狐哦",
   "tooltip.solidarytinker.thefood.eated": "已经吃过的食物",
-  "tooltip.starfall_ingot.desc1": "呆毛才是本体",
+  "tooltip.hoshino_ingot.desc1": "呆毛才是本体",
   "tooltip.takeru.desc1": "takeru是一只乖猫猫",
   "material.solidarytinker.sterious_zinc": "谜之紫锌",
   "material.solidarytinker.sterious_zinc.encyclopedia": "没有不结束的旅行,人生亦然",
@@ -482,6 +488,10 @@
   "modifier.solidarytinker.rotatingblade.flavor": "放心,这玩意扎不到自己",
   "modifier.solidarytinker.rotatingblade.description":"右键释放旋刃飞行器,如果对着目标释放则带有跟踪效果.旋刃将会在接触到方块/实体后爆开,爆开后持续扣除目标血量,并且施加重伤效果",
 
+  "modifier.solidarytinker.voidtouch": "虚空之握",
+  "modifier.solidarytinker.voidtouch.flavor": "来自深渊的呼唤",
+  "modifier.solidarytinker.voidtouch.description":"工具可以挖掘无法破坏的方块",
+
   "item.solidarytinker.llk_ingot": "露露卡锭",
   "item.solidarytinker.molten_llk_bucket": "熔融露露卡桶",
   "fluid.solidarytinker.molten_llk": "熔融露露卡",
@@ -498,6 +508,8 @@
   "modifier.solidarytinker.magicshield.flavor": "何意味",
   "modifier.solidarytinker.magicshield.description":"吸收90%受到的伤害,受到的伤害会累计，当受到的伤害达到最大生命120%时,护盾会破裂,护盾在10秒后未受到伤害则会重置,不会吸收穿魔伤害",
 
+  "item.solidarytinker.xuagou": "翻云覆雨炒饭",
+  "item.solidarytinker.xuagou.tooltip": "吃下它,当前维度会强制下雨持续5分钟",
 
   "item.solidarytinker.elysia_ingot": "爱莉希雅锭",
   "item.solidarytinker.molten_elysia_bucket": "熔融爱莉希雅桶",
@@ -520,7 +532,7 @@
   "modifier.solidarytinker.startend.description":"退出律者形态时会恢复全部生命并且清除全部负面药水效果",
 
   "modifier.solidarytinker.periodicpulsation": "心跳",
-  "modifier.solidarytinker.periodicpulsation.flavor": "心动了吗♪",
+  "modifier.solidarytinker.periodicpulsation.flavor": "周期性回血",
   "modifier.solidarytinker.periodicpulsation.description":"每级增加66%最大生命,每隔66秒恢复66%最大生命",
 
   "modifier.solidarytinker.hve": "高压电",
@@ -529,11 +541,7 @@
 
   "modifier.solidarytinker.overloadcurio": "超载者",
   "modifier.solidarytinker.overloadcurio.flavor": "当思念飞过夜空...缠绕指尖停留...美得像一场梦",
-  "modifier.solidarytinker.overloadcurio.description":"永久增加15%移速,击杀生物后会瞬间恢复8%血量并且获得短时间的8级生命恢复.同时当你移动速度超过默认速度时候,有22%概率免疫掉伤害",
-
-  "modifier.solidarytinker.crazydog": "疯狂狗子",
-  "modifier.solidarytinker.crazydog.flavor": "魂戈这东西狗来了都会用",
-  "modifier.solidarytinker.crazydog.description":"你的狗子会在你对敌人标记后一起使用魂戈攻击敌人",
+  "modifier.solidarytinker.overloadcurio.description":"永久增加15%移速,击杀生物后会瞬间恢复8%血量并且获得短时间的8级生命恢复.同时当你移动速度超过默认速度时候,有22%概率免疫掉伤害.\n你通过爆炸获得的龙鳞数量翻3 * 戒指词条等级倍",
 
   "modifier.solidarytinker.anymoremode": "棱镜变换",
   "modifier.solidarytinker.anymoremode.flavor": "人形地狱塔",
@@ -541,11 +549,39 @@
 
   "modifier.solidarytinker.extraburn": "加力燃烧",
   "modifier.solidarytinker.extraburn.flavor": "烧，给我狠狠的烧",
-  "modifier.solidarytinker.extraburn.description":"[仅单头] 增加40000mb容量,你的工具现在可以填充燃料,当有燃料时,基础变档倍率提升至1.5,4倍,你的工具总伤害还会额外×燃料倍率,不同燃料倍率不同",
+  "modifier.solidarytinker.extraburn.description":"[仅单头] 增加40000mb容量,你的工具现在可以填充燃料,当有燃料时,基础变档倍率提升至1.2,2.5倍,你的工具总伤害还会额外×燃料倍率,不同燃料倍率不同",
 
   "modifier.solidarytinker.overloadburn": "超载燃烧",
   "modifier.solidarytinker.overloadburn.flavor": "外骨骼启动",
-  "modifier.solidarytinker.overloadburn.description":"开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率,燃烧效率的开平方会转化为独立伤害乘区再次提高你的魂戈单头模式伤害"
+  "modifier.solidarytinker.overloadburn.description":"开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率,燃烧效率的开平方会转化为独立伤害乘区再次提高你的魂戈单头模式伤害",
+
+  "item.solidarytinker.mika_ingot": "未花锭",
+  "item.solidarytinker.molten_mika_bucket": "熔融未花桶",
+  "fluid.solidarytinker.molten_mika": "熔融未花",
+
+  "material.solidarytinker.mika": "未花",
+  "material.solidarytinker.mika.flavor": "华为原神？",
+  "material.solidarytinker.mika.encyclopedia": "园圣,启动!",
+
+  "modifier.solidarytinker.mikastar": "Kyrie Eleison",
+  "modifier.solidarytinker.mikastar.flavor": "审判",
+  "modifier.solidarytinker.mikastar.description":"面板攻击力增加65每级\n你每隔3次星界呼唤后，就会从天空中降下一柄巨剑审判目标，在落地时候会触发星之回想效果(对中心目标造成其最大生命30% + 你自身最大生命的1540%的穿甲伤害并且对4格内其他所有生物溅射这个伤害的50%,该技能对人偶无效)",
+
+  "modifier.solidarytinker.startec": "星界呼唤",
+  "modifier.solidarytinker.startec.flavor": "追加攻击",
+  "modifier.solidarytinker.startec.description":"每隔5次攻击完整攻击后释放三枚烈焰弹砸向目标,火球伤害等同于[工具伤害的100%+50% * 词条等级倍]并且无视无敌帧",
+
+  "modifier.solidarytinker.benedictio": "Benedictio",
+  "modifier.solidarytinker.benedictio.flavor": "满血杀手",
+  "modifier.solidarytinker.benedictio.description":"基于目标当前血量,增加50%-100%的伤害,目标血量越高受到伤害越高",
+
+  "modifier.solidarytinker.mikaarmor": "异星结界",
+  "modifier.solidarytinker.mikaarmor.flavor": "闪避率比命中率高",
+  "modifier.solidarytinker.mikaarmor.description":"基于你自身血量百分比一定概率格挡伤害,血量越高格挡概率越高,区间0-25%\n获得每级13%免伤,至多生效4级",
+
+  "modifier.solidarytinker.trinitywitch": "圣三一魔女",
+  "modifier.solidarytinker.trinitywitch.flavor": "已蔚据",
+  "modifier.solidarytinker.trinitywitch.description":"你免疫受到的反伤伤害,并且受到的魔法伤害降低90%,如果为魔法伤害还会翻倍奉还给施加者"
 
 
 }

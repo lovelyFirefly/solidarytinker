@@ -6,14 +6,13 @@ import com.marth7th.solidarytinker.Modifiers.armor.TacticsProtect;
 import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
-import com.marth7th.solidarytinker.register.TinkerCuriosModifier;
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
-import com.marth7th.solidarytinker.register.solidarytinkerItem;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.*;
+import com.marth7th.solidarytinker.shelf.Network.Packet.EnergyChangePacket;
 import com.marth7th.solidarytinker.shelf.Network.Packet.NumberBlockChangePacket;
 import com.marth7th.solidarytinker.shelf.Network.Packet.StagnationUpdatePacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
+import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.solidarytinker;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
@@ -37,6 +36,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.eventbus.api.Event;
@@ -44,6 +44,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
+import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
@@ -70,6 +71,23 @@ public class CommonLivingEvent {
             }
             if (event.getEntity().hasEffect(solidarytinkerEffects.mercurypoisoning.get())) {
                 event.setAmount(event.getAmount() * 0.2F);
+            }
+        }
+    }
+    @SubscribeEvent
+    public static void onPlayerJoinIn(EntityJoinLevelEvent event) {
+        if (!event.getLevel().isClientSide) {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                if (ModifierLevel.EachaArmorHasModifierlevel(player, solidarytinkerModifierMekEtsh.FLUX_ARMOR_STATIC_MODIFIER.getId())) {
+                    IToolStackView helmet = ToolStack.from(player.getItemBySlot(EquipmentSlot.HEAD));
+                    IToolStackView chest = ToolStack.from(player.getItemBySlot(EquipmentSlot.CHEST));
+                    IToolStackView legs = ToolStack.from(player.getItemBySlot(EquipmentSlot.LEGS));
+                    IToolStackView feet = ToolStack.from(player.getItemBySlot(EquipmentSlot.FEET));
+                    float nowEnergy = FluxStorage.getEnergyStored(helmet) + FluxStorage.getEnergyStored(chest) + FluxStorage.getEnergyStored(legs) + FluxStorage.getEnergyStored(feet);
+                    float TotalEnergy = FluxStorage.getMaxEnergyStored(helmet) + FluxStorage.getMaxEnergyStored(chest) + FluxStorage.getMaxEnergyStored(legs) + FluxStorage.getMaxEnergyStored(feet);
+                    int EnergyLevel = Math.round(nowEnergy / TotalEnergy * 18F);
+                    STChannel.SendToPlayer(new EnergyChangePacket(EnergyLevel), player);
+                }
             }
         }
     }
@@ -217,7 +235,7 @@ public class CommonLivingEvent {
         var entity = event.getEntity();
         int count = entity.getPersistentData().getInt("corrode_amount");
         if (count > 0) {
-            event.setAmount(event.getAmount() * 1 + count * 0.02f);
+            event.setAmount(event.getAmount() * 1 + count * 0.04f);
         }
     }
 

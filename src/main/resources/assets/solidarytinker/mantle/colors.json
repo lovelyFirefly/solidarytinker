@@ -1,7 +1,7 @@
 {
   "material.solidarytinker": {
     "dwarf": "#596d99",
-    "starfall": "#ffbbfa",
+    "hoshino": "#ffbbfa",
     "icefantasy": "#a5b1ff",
     "bloodmeat": "#ff3730",
     "damascus_steel": "#f4e2fc",
@@ -19,7 +19,8 @@
     "elysia": "#eabeff",
     "lochi_mari": "#ffaa7f",
     "sport_lochi_mari": "#ffaa7f",
-    "llk": "#ce6cff"
+    "llk": "#ce6cff",
+    "mika": "#fbbeff"
   },
   "modifier.solidarytinker": {
     "_白矮星_": null,
@@ -114,6 +115,8 @@
     "overloadburn": "#97f2ff",
     "overloadcurio": "#97f2ff",
 
+    "tremblestaff": "#97f2ff",
+
     "detective": "#ce6cff",
     "magicshield": "#ce6cff",
 
@@ -122,7 +125,12 @@
     "heallight": "#ffaa7f",
     "overloadheal": "#ffaa7f",
     "liberation": "#ffaa7f",
-    "lightshield": "#ffaa7f"
+    "lightshield": "#ffaa7f",
+    "mikastar": "#fbbeff",
+    "startec": "#fbbeff",
+    "benedictio": "#fbbeff",
+    "mikaarmor": "#fbbeff",
+    "trinitywitch": "#fbbeff"
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff"

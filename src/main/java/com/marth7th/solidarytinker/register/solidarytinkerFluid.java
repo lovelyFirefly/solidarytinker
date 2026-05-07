@@ -25,7 +25,7 @@ public class solidarytinkerFluid {
     public static final FluidObject<ForgeFlowingFluid> molten_heavy_armor_steel = registerHotBurning("molten_heavy_armor_steel", 860,15,3,3);
     public static final FluidObject<ForgeFlowingFluid> molten_dwarf = registerHotBurning("molten_dwarf", 5867,15,3,3);//熔融白矮星物质
     public static final FluidObject<ForgeFlowingFluid> super_dt = registerHotBurning("super_dt", 9500,15,3,3);//超能氘氚燃料
-    public static final FluidObject<ForgeFlowingFluid> molten_starfall = registerHotBurning("molten_starfall", 1450,15,3,3);//熔融星野
+    public static final FluidObject<ForgeFlowingFluid> molten_hoshino = registerHotBurning("molten_hoshino", 1450,15,3,3);//熔融星野
     public static final FluidObject<ForgeFlowingFluid> molten_icefantasy = registerHotBurning("molten_icefantasy", 1450,15,3,3);//熔融墨冰合金
     public static final FluidObject<ForgeFlowingFluid> molten_rainbow = registerHotBurning("molten_rainbow", 5600,15,3,3);//熔融彩虹化合物
     public static final FluidObject<ForgeFlowingFluid> molten_damascus_steel = registerHotBurning("molten_damascus_steel", 1850,15,3,3);//熔融大马士革
@@ -43,6 +43,7 @@ public class solidarytinkerFluid {
     public static final FluidObject<ForgeFlowingFluid> molten_llk = registerHotBurning("molten_llk", 860,15,3,3);
     public static final FluidObject<ForgeFlowingFluid> molten_lochi_mari = registerHotBurning("molten_lochi_mari", 860,15,3,3);
     public static final FluidObject<ForgeFlowingFluid> molten_sport_lochi_mari = registerHotBurning("molten_sport_lochi_mari", 860,15,3,3);
+    public static final FluidObject<ForgeFlowingFluid> molten_mika = registerHotBurning("molten_mika", 1534,15,3,3);
 
 
     private static FluidType.Properties hot(String name, int Temp) {

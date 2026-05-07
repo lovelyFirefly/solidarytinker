@@ -94,6 +94,13 @@ public class SoulGe extends ModifiableItem {
         } else setTemperatureRiseTick(view, 0);
 
     }
+    public static int getAttackFrequency(IToolStackView view){
+        var baseAttackFrequency=view.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
+        if(view.getModifierLevel(solidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
+            baseAttackFrequency= (int)(baseAttackFrequency * 0.7f);
+        }
+        return baseAttackFrequency;
+    }
 
     @Override
     public @NotNull List<Component> getStatInformation(@NotNull IToolStackView tool, @Nullable Player player, @NotNull List<Component> tooltips, @NotNull TooltipKey key, @NotNull TooltipFlag tooltipFlag) {
@@ -150,7 +157,7 @@ public class SoulGe extends ModifiableItem {
                 ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE).intValue()), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.exert_times",
-                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.EXERT_TIMES).intValue()), color, textStep, textSpeed, true));
+                ":" + String.format("%d", getAttackFrequency(tool)), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.attack_frequency",
                 ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY).intValue()), color, textStep, textSpeed, true));
@@ -208,8 +215,10 @@ public class SoulGe extends ModifiableItem {
         IToolStackView tool = ToolStack.from(stack);
         var level = attacker.getLevel();
 
+        if(!attacker.isAlive())return;
+
         int dist = Math.round(tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE));
-        int attackFrequency = Math.round(tool.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY));
+        int attackFrequency = getAttackFrequency(tool);
         int exertTimes = Math.round(tool.getStats().get(solidarytinkerToolstats.EXERT_TIMES));
 
         var pointedEntity = this.getPointedEntity(attacker, level, dist);
@@ -219,7 +228,7 @@ public class SoulGe extends ModifiableItem {
             if (pointedEntity != null && pointedEntity.isAlive()) {
                 if (attacker.tickCount % 5 == 0) {
                     setTemperatureRiseTick(tool, getTemperatureRiseTick(tool) + 1);
-                    setTemperatureCooldownTick(tool, 12);
+                    setTemperatureCooldownTick(tool, 8);
                     if (!level.isClientSide()) {
                         checkTemperatureLevel(getTemperatureRiseTick(tool), attacker);
                     }
@@ -315,7 +324,7 @@ public class SoulGe extends ModifiableItem {
                 }
                 persistentData.putInt("targeted", targetedTimes - 1);
 
-                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die")) {
+                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die")&&mob.getMaxHealth() < livingEntity.getMaxHealth() * 30f) {
                     boolean loadedDummy = ModList.get().isLoaded("dummmmmmy");
                     if(!loadedDummy ||!(mob instanceof TargetDummyEntity)){
                         mob.getActiveEffects().removeAll(mob.getActiveEffects());
@@ -339,17 +348,17 @@ public class SoulGe extends ModifiableItem {
         if (!(attacker instanceof Player player)) return;
         ToolAttackUtil.attackEntity(view, player, mob);
         var temperatureTick = getTemperatureRiseTick(view);
-        if (temperatureTick >= 24) {
+        if (temperatureTick >= 32) {
             this.drawParticleBeam(player, mob, ParticleTypes.SOUL_FIRE_FLAME);
-        } else if (temperatureTick >= 8) {
+        } else if (temperatureTick >= 12) {
             this.drawParticleBeam(player, mob, ParticleTypes.FLAME);
         } else this.drawParticleBeam(player, mob, ParticleTypes.SOUL);
     }
 
     public void checkTemperatureLevel(int tick, LivingEntity living) {
-        if (tick == 24) {
+        if (tick == 32) {
             easyPlaySound(living, 1.4f);
-        } else if (tick == 8) {
+        } else if (tick == 12) {
             easyPlaySound(living, 1.0f);
         }
     }

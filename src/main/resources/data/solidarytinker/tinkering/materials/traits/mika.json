@@ -1,0 +1,36 @@
+{
+  "perStat": {
+    "tconstruct:melee_harvest": [
+      {
+        "name": "solidarytinker:mikastar",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:startec",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:benedictio",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      }
+    ],
+    "tconstruct:armor": [
+      {
+        "name": "solidarytinker:mikaarmor",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:trinitywitch",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      }
+    ]
+  }
+}

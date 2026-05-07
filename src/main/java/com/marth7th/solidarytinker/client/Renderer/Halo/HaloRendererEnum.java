@@ -9,6 +9,7 @@ import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.solidarytinker;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
@@ -56,9 +57,10 @@ public enum HaloRendererEnum implements HaloRendererUtil {
     }
 
     @Override
-    public void render(PoseStack poseStack, Player player, float partialTick) {
-        HaloRenderLogic.renderCompleteDynamicHaloHorizontal(poseStack, player, partialTick, this.texture);
+    public void render(PoseStack poseStack, Player player, float partialTick, MultiBufferSource bufferSource) {
+        HaloRenderLogic.renderCompleteDynamicHaloHorizontal(poseStack, player, partialTick, getTexture(), bufferSource);
     }
+
 
     @Override
     public ModifierId getModifierId() {

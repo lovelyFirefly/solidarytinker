@@ -17,7 +17,7 @@ public class MikaStarExplosionParticleProvider implements ParticleProvider<Mikas
 
     @Override
     public @Nullable Particle createParticle(MikastarExplosionParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-        var starfall = new MikaStarExplosionParticle(pLevel, pX, pY, pZ, pType.getSpeed(), pType.getSize(), pType.getMaxRadius(), pType.getOrigin());
+        var starfall = new MikaStarExplosionParticle(pLevel, pX, pY, pZ, pType.getSpeed(), pType.getSize(), pType.getMaxRadius(), pType.getOrigin(),spriteSet);
         starfall.pickSprite(this.spriteSet);
         return starfall;
     }

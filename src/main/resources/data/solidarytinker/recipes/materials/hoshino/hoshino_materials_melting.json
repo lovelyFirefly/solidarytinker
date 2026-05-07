@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "solidarytinker:hoshino",
+  "temperature": 9876,
+  "result": {
+    "fluid": "solidarytinker:molten_hoshino",
+    "amount": 90
+  }
+}

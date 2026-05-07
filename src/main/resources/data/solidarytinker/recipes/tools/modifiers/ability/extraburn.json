@@ -15,12 +15,12 @@
       "amount_needed": 32
     },
     {
-      "item": "create:polished_rose_quartz",
-      "amount_needed": 64
+      "item": "twilightforest:fiery_ingot",
+      "amount_needed": 8
     },
     {
       "item": "create:polished_rose_quartz",
-      "amount_needed": 64
+      "amount_needed": 16
     }
   ],
   "level": 1,

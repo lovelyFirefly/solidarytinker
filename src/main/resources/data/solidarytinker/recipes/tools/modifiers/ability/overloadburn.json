@@ -4,23 +4,24 @@
   "check_trait_level": true,
   "inputs": [
     {
-      "item":"solidarytinker:extremelycoldsteel_ingot",
-      "amount_needed": 10
-    },
-    {
-      "item": "solidarytinker:blast_burner"
-    },
-    {
-      "item": "etshtinker:blizz_enderium",
-      "amount_needed": 10
+      "item": "tconstruct:ichor_slime_crystal",
+      "amount_needed": 25
     },
     {
       "item": "kubejs:pyrocrystal",
-      "amount_needed": 64
+      "amount_needed": 10
     },
     {
-      "item": "kubejs:pyrocrystal",
-      "amount_needed": 64
+      "item": "powah:crystal_blazing",
+      "amount_needed": 25
+    },
+    {
+      "item": "solidarytinker:extremelycoldsteel_ingot",
+      "amount_needed": 16
+    },
+    {
+      "item": "solidarytinker:extremelycoldsteel_ingot",
+      "amount_needed": 16
     }
   ],
   "level": 1,

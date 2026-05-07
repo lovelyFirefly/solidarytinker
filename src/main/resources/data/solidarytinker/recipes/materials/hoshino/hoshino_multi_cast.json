@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/ingot"
+  },
+  "cast_consumed": false,
+  "fluid": {
+    "name": "solidarytinker:molten_hoshino",
+    "amount": 90
+  },
+  "result": "solidarytinker:hoshino_ingot",
+  "cooling_time": 200
+}

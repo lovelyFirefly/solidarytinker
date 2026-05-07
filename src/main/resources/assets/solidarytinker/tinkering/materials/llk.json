@@ -1,5 +1,5 @@
 {
-  "color": "FFce6cff",
+  "color": "FFCE6CFF",
   "fallbacks": [
     "metal"
   ],
@@ -27,31 +27,31 @@
         "type": "tconstruct:grey_to_color",
         "palette": [
           {
-            "color": "FF3e3e5d",
+            "color": "FF240B36",
             "grey": 0
           },
           {
-            "color": "FF3e3e5d",
+            "color": "FF4B1D70",
             "grey": 63
           },
           {
-            "color": "FF4d4d73",
+            "color": "FF8A2BE2",
             "grey": 102
           },
           {
-            "color": "FF60608f",
+            "color": "FFA45EE5",
             "grey": 140
           },
           {
-            "color": "FF69699d",
+            "color": "FFC397EB",
             "grey": 178
           },
           {
-            "color": "FF8080bf",
+            "color": "FFE0C3F7",
             "grey": 216
           },
           {
-            "color": "FF8e8ed4",
+            "color": "FFF3E5FF",
             "grey": 255
           }
         ]

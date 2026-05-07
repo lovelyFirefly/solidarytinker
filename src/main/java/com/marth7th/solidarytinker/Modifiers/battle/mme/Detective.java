@@ -40,6 +40,7 @@ public class Detective extends Modifier implements MeleeDamageModifierHook, Inve
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         var tickCount=holder.tickCount;
         if(world.isClientSide)return;
+        if(!isCorrectSlot)return;
         if(tickCount%100==0){
             var entityList=holder.level.getEntitiesOfClass(Mob.class,holder.getBoundingBox().inflate(7));
             for(Mob mob:entityList){

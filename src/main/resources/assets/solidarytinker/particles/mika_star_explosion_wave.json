@@ -1,5 +1,13 @@
 {
   "textures": [
-    "solidarytinker:mika_star_explosion"
+    "solidarytinker:mika_star_explosion1",
+    "solidarytinker:mika_star_explosion2",
+    "solidarytinker:mika_star_explosion3",
+    "solidarytinker:mika_star_explosion4",
+    "solidarytinker:mika_star_explosion5",
+    "solidarytinker:mika_star_explosion6",
+    "solidarytinker:mika_star_explosion7",
+    "solidarytinker:mika_star_explosion8",
+    "solidarytinker:mika_star_explosion9"
   ]
 }

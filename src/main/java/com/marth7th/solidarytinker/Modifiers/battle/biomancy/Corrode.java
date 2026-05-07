@@ -2,6 +2,7 @@ package com.marth7th.solidarytinker.Modifiers.battle.biomancy;
 
 
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -17,8 +18,9 @@ public class Corrode extends BattleModifier {
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        if(context.getLivingTarget()!=null){
+        if(context.getLivingTarget()!=null&&context.getPlayerAttacker()!=null){
             addCorrode(context.getLivingTarget(),modifier.getLevel());
+            context.getLivingTarget().hurt(DamageSource.explosion(context.getPlayerAttacker()),1);
         }
     }
 
@@ -26,6 +28,7 @@ public class Corrode extends BattleModifier {
     public void arrowhurt(ModifierNBT modifiers, NamespacedNBT persistentData, int level, Projectile projectile, EntityHitResult hit, AbstractArrow arrow, LivingEntity attacker, LivingEntity target) {
         if(target!=null){
             addCorrode(target,level);
+            target.hurt(DamageSource.explosion(attacker),1);
         }
     }
     private void addCorrode(LivingEntity entity,int amount){

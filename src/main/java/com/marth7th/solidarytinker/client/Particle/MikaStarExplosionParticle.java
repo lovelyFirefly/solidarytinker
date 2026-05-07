@@ -7,6 +7,7 @@ import lombok.Getter;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -16,8 +17,9 @@ public class MikaStarExplosionParticle extends TextureSheetParticle {
     private final Vec3 origin;
     private final float maxRadius;
     private final float growthSpeed;
+    private final SpriteSet sprites;
 
-    public MikaStarExplosionParticle(ClientLevel pLevel, double pX, double pY, double pZ, float speed, float size, float maxRadius, Vec3 origin) {
+    public MikaStarExplosionParticle(ClientLevel pLevel, double pX, double pY, double pZ, float speed, float size, float maxRadius, Vec3 origin,SpriteSet sprites) {
         super(pLevel, pX, pY, pZ);
         this.origin = origin;
         this.maxRadius = maxRadius;
@@ -26,6 +28,8 @@ public class MikaStarExplosionParticle extends TextureSheetParticle {
 
         this.lifetime = 40;
         this.hasPhysics = false;
+        this.sprites = sprites;
+        this.setSpriteFromAge(sprites);
 
         this.setPos(pX, pY, pZ);
         this.xo = pX;
@@ -40,15 +44,21 @@ public class MikaStarExplosionParticle extends TextureSheetParticle {
         this.xo = this.x;
         this.yo = this.y;
         this.zo = this.z;
+        int burstTicks = 9;
+        int totalFrames = 9;
 
+        if (this.age < burstTicks) {
+            this.setSprite(this.sprites.get(this.age, totalFrames));
+        } else {
+            this.setSprite(this.sprites.get(totalFrames - 1, totalFrames));
+        }
         if (this.age++ >= this.lifetime) {
             this.remove();
             return;
         }
 
-        int burstTicks = 9;
-        float burstSpeed = 0.44f;
-        float slowSpeed = 0.08f;
+        float burstSpeed = 0.70f;
+        float slowSpeed = 0.1f;
         if (this.age <= burstTicks) {
             this.quadSize += burstSpeed;
             this.alpha = 1.0f;

@@ -23,7 +23,7 @@ public class Brittle extends BattleModifier {
                     } else if (timeleft > 400 && timeleft < 800) {
                         return damage * 1.2f;
                     } else if (timeleft > 1200) {
-                        return damage * 1.2f + livingTarget.getHealth() * 0.07f;
+                        return damage * 1.2f + livingTarget.getHealth() * 0.05f;
                     }
                 }
             }

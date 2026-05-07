@@ -14,6 +14,7 @@ import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,7 +31,7 @@ public class HaloUpdateOnServer {
                 Map<ModifierId, Boolean> haloStatesToSync = new ConcurrentHashMap<>();
                 Map<ModifierId, Boolean> playerCache = SERVER_PLAYER_HALO_CACHE.computeIfAbsent(serverPlayer.getUUID(), k -> new ConcurrentHashMap<>());
                 for (HaloRendererUtil halo : HaloRegistry.getAllHalos()) {
-                    boolean currentHaloState = ModifierLevel.getAllSlotModifierlevel(serverPlayer, halo.getModifierId()) > 0;
+                    boolean currentHaloState = halo.checkClientRenderCondition(serverPlayer);
                     boolean previousHaloState = playerCache.getOrDefault(halo.getModifierId(), false);
                     if (currentHaloState != previousHaloState) {
                         playerCache.put(halo.getModifierId(), currentHaloState);
@@ -47,5 +48,23 @@ public class HaloUpdateOnServer {
     @SubscribeEvent
     public static void onServerPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         SERVER_PLAYER_HALO_CACHE.remove(event.getEntity().getUUID());
+    }
+    @SubscribeEvent
+    public static void onStartTracking(PlayerEvent.StartTracking event) {
+
+        if (event.getTarget() instanceof ServerPlayer trackedPlayer) {
+            Map<ModifierId, Boolean> allStates = new HashMap<>();
+            for (HaloRendererUtil halo : HaloRegistry.getAllHalos()) {
+                boolean hasHalo = halo.checkClientRenderCondition(trackedPlayer);
+                if (hasHalo) {
+                    allStates.put(halo.getModifierId(), true);
+                }
+            }
+            if (!allStates.isEmpty()) {
+                if(event.getEntity() instanceof ServerPlayer serverPlayer){
+                    STChannel.SendToPlayer(new HaloUpdatePacket(trackedPlayer.getUUID(), allStates),serverPlayer);
+                }
+            }
+        }
     }
 }

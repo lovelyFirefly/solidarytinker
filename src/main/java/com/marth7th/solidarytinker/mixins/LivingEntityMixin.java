@@ -5,6 +5,8 @@ import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -26,6 +28,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 @Mixin(value = LivingEntity.class ,priority = 10086)
 public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKiller {
     @Shadow @Final private static EntityDataAccessor<Float> DATA_HEALTH_ID;
+    private static final EntityDataAccessor<Boolean> HAS_STAGNATION = SynchedEntityData.defineId(LivingEntityMixin.class, EntityDataSerializers.BOOLEAN);
 
     @Shadow public abstract float getMaxHealth();
 
@@ -46,6 +49,10 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
     private void setHealth(float pHealth, CallbackInfo ci){
         LivingEntity living=(LivingEntity)(Object) this;
         if(living instanceof Player player){
+            if(this.getPersistentData().getInt("hoshino_stagnation")>0){
+                ci.cancel();
+                return;
+            }
             if(pHealth<=0){
                 if (ModifierLevel.getTotalArmorModifierlevel(player, solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) > 0) {
                     int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(player);
@@ -64,13 +71,7 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
                     }
                 }
             }
-
-            if(this.getPersistentData().getInt("hoshino_stagnation")>0){
-                ci.cancel();
-            }
         }
-
-
     }
     @Inject(method = "knockback",at =@At("HEAD"), cancellable = true)
     private void prevent(double pStrength, double pX, double pZ, CallbackInfo ci){

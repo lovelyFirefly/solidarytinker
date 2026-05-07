@@ -14,11 +14,7 @@ import com.marth7th.solidarytinker.Modifiers.battle.common.*;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.Release;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.nos;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.test;
-import com.marth7th.solidarytinker.Modifiers.battle.hidden.variety;
-import com.marth7th.solidarytinker.Modifiers.battle.mme.Detective;
-import com.marth7th.solidarytinker.Modifiers.battle.mme.Liberation;
-import com.marth7th.solidarytinker.Modifiers.battle.mme.MagicShield;
-import com.marth7th.solidarytinker.Modifiers.battle.mme.MikaStar;
+import com.marth7th.solidarytinker.Modifiers.battle.mme.*;
 import com.marth7th.solidarytinker.Modifiers.battle.technology.*;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
@@ -43,7 +39,6 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<DeepOceanBlessing> DEEPOCEANBLESSING_STATIC_MODIFIER = MODIFIERS.register("deepoceanblessing", DeepOceanBlessing::new);   //深海恩惠
     public static final StaticModifier<DeepOceanEcho> DEEPOCEANECHO_STATIC_MODIFIER = MODIFIERS.register("deepoceanecho", DeepOceanEcho::new);   //深海回声
     public static final StaticModifier<DeepOceanProtect> DEEPOCEANPROTECT_STATIC_MODIFIER = MODIFIERS.register("deepoceanprotect", DeepOceanProtect::new);   //深海加护
-    public static final StaticModifier<variety> VARIETY_STATIC_MODIFIER = MODIFIERS.register("variety", variety::new);   //千变
     public static final StaticModifier<TheFood> THEFOOD_STATIC_MODIFIER = MODIFIERS.register("thefood", TheFood::new);   //厨神
     public static final StaticModifier<InHeart> INHEART_STATIC_MODIFIER = MODIFIERS.register("inheart", InHeart::new);   //本心
     public static final StaticModifier<RemoveRadition> REMOVERADITION_STATIC_MODIFIER = MODIFIERS.register("removeradition", RemoveRadition::new);   //变辐侠
@@ -74,7 +69,6 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Pilgrimage> pilgrimage = MODIFIERS.register("pilgrimage", Pilgrimage::new);
     public static final StaticModifier<ArmorCoating> armorcoating = MODIFIERS.register("armorcoating", ArmorCoating::new);
     public static final StaticModifier<Sophisticated> sophisticated = MODIFIERS.register("sophisticated", Sophisticated::new);//精良
-    public static final StaticModifier<Crawl> crawlStaticModifier = MODIFIERS.register("crawl", Crawl::new);//抓取
     public static final StaticModifier<ElectricBatonsCore> electricBatonsCoreStaticModifier = MODIFIERS.register("electricbatonscore", ElectricBatonsCore::new);//能量核心
     public static final StaticModifier<EnergyPowerFul> ENERGY_POWER_FUL_STATIC_MODIFIER = MODIFIERS.register("energypowerful", EnergyPowerFul::new);//能量充沛
     public static final StaticModifier<FastCharge> FAST_CHARGE_STATIC_MODIFIER = MODIFIERS.register("fastcharge", FastCharge::new);//快速蓄能
@@ -97,7 +91,7 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Detective> DETECTIVE_STATIC_MODIFIER = MODIFIERS.register("detective", Detective::new);
     public static final StaticModifier<MagicShield> MAGIC_SHIELD_STATIC_MODIFIER = MODIFIERS.register("magicshield", MagicShield::new);
 
-    public static final StaticModifier<MikaStar> MIKA_STAR_STATIC_MODIFIER = MODIFIERS.register("mikastar", MikaStar::new);
+
 
     public static final StaticModifier<HealHalo> HEAL_HALO_STATIC_MODIFIER = MODIFIERS.register("healhalo", HealHalo::new);
     public static final StaticModifier<HealLight> HEAL_LIGHT_STATIC_MODIFIER = MODIFIERS.register("heallight", HealLight::new);
@@ -106,5 +100,12 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<LightShield> LIGHT_SHIELD_STATIC_MODIFIER = MODIFIERS.register("lightshield", LightShield::new);
     public static final StaticModifier<LittleCat> LITTLE_CAT_STATIC_MODIFIER = MODIFIERS.register("littlecat", LittleCat::new);
 
+    public static final StaticModifier<TrembleStaff> TREMBLE_STAFF_STATIC_MODIFIER = MODIFIERS.register("tremblestaff", TrembleStaff::new);
 
+    public static final StaticModifier<VoidTouch> VOID_TOUCH_STATIC_MODIFIER = MODIFIERS.register("voidtouch", VoidTouch::new);
+    public static final StaticModifier<MikaStar> MIKA_STAR_STATIC_MODIFIER = MODIFIERS.register("mikastar", MikaStar::new);
+    public static final StaticModifier<StarTec> STAR_TEC_STATIC_MODIFIER = MODIFIERS.register("startec", StarTec::new);
+    public static final StaticModifier<Benedictio> BENEDICTIO_STATIC_MODIFIER = MODIFIERS.register("benedictio", Benedictio::new);
+    public static final StaticModifier<MikaArmor> MIKA_ARMOR_STATIC_MODIFIER = MODIFIERS.register("mikaarmor", MikaArmor::new);
+    public static final StaticModifier<TrinityWitch> TRINITY_WITCH_STATIC_MODIFIER = MODIFIERS.register("trinitywitch", TrinityWitch::new);
 }

@@ -73,6 +73,11 @@ public class STChannel {
                 .encoder(MikaSwordSyncPacket::ToByte)
                 .consumerMainThread(MikaSwordSyncPacket::handle)
                 .add();
+        net.messageBuilder(ADTinkerStationSelectionPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(ADTinkerStationSelectionPacket::new)
+                .encoder(ADTinkerStationSelectionPacket::encode)
+                .consumerMainThread(ADTinkerStationSelectionPacket::handle)
+                .add();
         INSTANCE = net;
     }
 

@@ -22,6 +22,10 @@
       {
         "name": "solidarytinker:overloadheal",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
       }
     ]
   }

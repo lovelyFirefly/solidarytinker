@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "solidarytinker:molten_starfall",
+    "solidarytinker:molten_hoshino",
     "solidarytinker:molten_dwarf",
     "solidarytinker:molten_icefantasy",
     "solidarytinker:molten_damascus_steel",
@@ -14,6 +14,10 @@
     "solidarytinker:molten_cold_chroma_alloy",
     "solidarytinker:molten_mercury",
     "solidarytinker:molten_leadamalgamation",
-    "solidarytinker:molten_heavy_armor_steel"
+    "solidarytinker:molten_heavy_armor_steel",
+    "solidarytinker:molten_elysia",
+    "solidarytinker:molten_lochi_mari",
+    "solidarytinker:molten_sport_lochi_mari",
+    "solidarytinker:molten_llk"
   ]
 }

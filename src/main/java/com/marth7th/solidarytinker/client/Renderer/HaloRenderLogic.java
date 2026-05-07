@@ -13,13 +13,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 
 public final class HaloRenderLogic {
-    public static void renderCompleteDynamicHaloHorizontal(PoseStack poseStack, Player player, float partialTick,ResourceLocation haloTexture) {
+    public static void renderCompleteDynamicHaloHorizontal(PoseStack poseStack, Player player, float partialTick, ResourceLocation haloTexture, MultiBufferSource bufferSource) {
         poseStack.pushPose();
         poseStack.translate(0, player.getBbHeight() + 0.35f, 0);
+
         float yaw = player.getViewYRot(partialTick);
         poseStack.mulPose(Vector3f.YP.rotationDegrees(-yaw));
-        MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexBuilder = buffer.getBuffer(RenderType.entityTranslucent(haloTexture));
+
+        VertexConsumer vertexBuilder = bufferSource.getBuffer(RenderType.entityTranslucent(haloTexture));
         Matrix4f poseMatrix = poseStack.last().pose();
         Matrix3f normalMatrix = poseStack.last().normal();
         int light = 15728880;
@@ -35,13 +36,16 @@ public final class HaloRenderLogic {
         int dynamicAlpha = (int) ((waveFactor + 1) / 2 * (maxAlpha - minAlpha) + minAlpha);
         int dynamicBrightness = (int) (((waveFactor + 1) / 2 * (maxBrightness - minBrightness) + minBrightness) * 255);
         float size = 0.4f;
+
         buildVertex(vertexBuilder, poseMatrix, normalMatrix, -size, 0, -size, 0, 0, dynamicBrightness, dynamicAlpha, overlay, light);
         buildVertex(vertexBuilder, poseMatrix, normalMatrix, size, 0, -size, 1, 0, dynamicBrightness, dynamicAlpha, overlay, light);
         buildVertex(vertexBuilder, poseMatrix, normalMatrix, size, 0, size, 1, 1, dynamicBrightness, dynamicAlpha, overlay, light);
-        buildVertex(vertexBuilder, poseMatrix, normalMatrix, -size, 0, size, 0, 1, dynamicBrightness, dynamicAlpha, overlay, light);
+        buildVertex(vertexBuilder, poseMatrix, normalMatrix, -size, 0, size, 0, 1, dynamicBrightness, dynamicAlpha,overlay, light);
+
         poseStack.popPose();
-        buffer.endBatch();
+
     }
+
     private static void buildVertex(
             VertexConsumer builder, Matrix4f pose, Matrix3f normal,
             float x, float y, float z, float u, float v,

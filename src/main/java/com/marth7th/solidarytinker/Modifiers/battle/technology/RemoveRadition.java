@@ -41,9 +41,6 @@ public class RemoveRadition extends BattleModifier {
 
     Random random = new Random();
     String[] array = {
-            "清除干净了喵",
-            "下次不要这么不小心了喵",
-            "完成了喵，主人",
             "每次清除都会消耗我500耐久喵",
             "注意不要再乱挖管道了喵",
     };

@@ -1,0 +1,37 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "immersiveengineering:storage_aluminum",
+      "amount_needed": 12
+    },
+    {
+      "item": "pneumaticcraft:speed_upgrade",
+      "amount_needed": 64
+    },
+    {
+      "item": "tinkerscalibration:mandite_ingot",
+      "amount_needed": 6
+    },
+    {
+      "item": "etshtinker:basalz_signalum",
+      "amount_needed": 5
+    },
+    {
+      "item": "etshtinker:basalz_signalum",
+      "amount_needed": 5
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "solidarytinker:tremblestaff",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

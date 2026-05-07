@@ -2,6 +2,7 @@ package com.marth7th.solidarytinker;
 
 import com.c2h6s.etshtinker.Mapping.ionizerFluidMapMek;
 import com.kwpugh.gobber2.lists.tiers.ToolMaterialTiers;
+import com.marth7th.solidarytinker.client.Renderer.Halo.HaloRegistry;
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
 import com.marth7th.solidarytinker.etshtinker.EtshinkerCarbon;
 import com.marth7th.solidarytinker.register.*;
@@ -50,6 +51,8 @@ public class solidarytinker {
         SolidarytinkerParticle.register(eventBus);
         solidarytinkerSlots.init();
         SolidarytinkerSound.register(eventBus);
+        SolidarytinkerMenu.register(eventBus);
+        SolidarytinkerBlockEntity.register(eventBus);
         //config
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, SolidarytinkerConfig.Materialspec, "solidarytinkermaterials.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, SolidarytinkerConfig.Toolspec, "solidarytinkertools.toml");
@@ -66,6 +69,7 @@ public class solidarytinker {
         ToolCapabilityProvider.register(FluxStorage::new);
         STChannel.register();
         event.enqueueWork(solidarytinkerMaterialStat::setup);
+        event.enqueueWork(HaloRegistry::initInternal);
         if (Mekenabled && ETSH) {
             event.enqueueWork(ionizerFluidMapMek::extendMap);
             event.enqueueWork(EtshinkerCarbon::extendMap);

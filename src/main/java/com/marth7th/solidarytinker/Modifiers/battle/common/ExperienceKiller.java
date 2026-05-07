@@ -19,7 +19,7 @@ public class ExperienceKiller extends BattleModifier {
             int cost = SolidarytinkerConfig.ExperienceSteelCost.get();
             float Damagescale = SolidarytinkerConfig.ExperienceMeleeSteelDamage.get().floatValue();
             int exp = player.experienceLevel;
-            float add= Math.min(exp * Damagescale * level,1000*level);
+            float add= Math.min(exp * Damagescale * level,5000*level);
             player.giveExperiencePoints(-cost);
             return damage + add;
         }
@@ -32,7 +32,7 @@ public class ExperienceKiller extends BattleModifier {
             int cost = SolidarytinkerConfig.ExperienceSteelCost.get();
             float damageScale = SolidarytinkerConfig.ExperienceProjectileSteelDamage.get().floatValue();
             int exp = player.experienceLevel;
-            float add= Math.min(exp * damageScale * level,1000*level);
+            float add= Math.min(exp * damageScale * level,5000*level);
             player.giveExperiencePoints(-cost);
             arrow.setBaseDamage(arrow.getBaseDamage() + add);
         }

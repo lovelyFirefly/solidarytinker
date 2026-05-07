@@ -23,6 +23,7 @@ import java.util.List;
 public class Clean extends ArmorModifier {
     @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity, int index, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
+        if(!isCorrectSlot)return;
         Collection<MobEffectInstance> harmeffect = entity.getActiveEffects();
         for (int i = 0; i < harmeffect.size(); i++) {
             MobEffectInstance effect = harmeffect.stream().toList().get(i);

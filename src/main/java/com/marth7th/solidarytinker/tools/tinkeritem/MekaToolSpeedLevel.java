@@ -1,7 +1,9 @@
 package com.marth7th.solidarytinker.tools.tinkeritem;
 
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
+import lombok.Getter;
 
+@Getter
 public enum MekaToolSpeedLevel {
     SLOW(SolidarytinkerConfig.MekaToolSlowSpeed.get()),
     MEDIUM(SolidarytinkerConfig.MekaToolMediumSpeed.get()),
@@ -13,7 +15,4 @@ public enum MekaToolSpeedLevel {
         this.speed = speed;
     }
 
-    public int getSpeed() {
-        return speed;
-    }
 }

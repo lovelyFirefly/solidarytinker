@@ -78,6 +78,16 @@ public class STChannel {
                 .encoder(ADTinkerStationSelectionPacket::encode)
                 .consumerMainThread(ADTinkerStationSelectionPacket::handle)
                 .add();
+        net.messageBuilder(WaltzInjectMagicPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(WaltzInjectMagicPacket::new)
+                .encoder(WaltzInjectMagicPacket::ToByte)
+                .consumerMainThread(WaltzInjectMagicPacket::handle)
+                .add();
+        net.messageBuilder(WaltzInjectResultPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(WaltzInjectResultPacket::new)
+                .encoder(WaltzInjectResultPacket::ToByte)
+                .consumerMainThread(WaltzInjectResultPacket::handle)
+                .add();
         INSTANCE = net;
     }
 

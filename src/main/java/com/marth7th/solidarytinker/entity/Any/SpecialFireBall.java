@@ -38,6 +38,14 @@ public class SpecialFireBall extends SmallFireball {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if(tickCount>200){
+            discard();
+        }
+    }
+
+    @Override
     protected void onHitEntity(EntityHitResult pResult) {
         super.onHitEntity(pResult);
         if (!this.level.isClientSide) {

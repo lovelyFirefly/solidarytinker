@@ -42,6 +42,16 @@
   "item.solidarytinker.mekatool": "开拓者工具",
   "item.solidarytinker.mekatool.description": "类似于mekanism的原子分解机,可以挖掘各种物品并且无视挖掘等级,可以配置按键来切换速度",
   "item.solidarytinker.mining_core": "挖掘核心",
+  "item.solidarytinker.perception_rapier": "感知刺剑",
+  "item.solidarytinker.perception_rapier.description": "一种轻快的进阶武器,其内部的感知宝石可以牢牢的记住你的敌人,其内部界面可以打开,可消耗经验颗粒进行强化词缀",
+  "item.solidarytinker.perception_core": "感知宝石",
+  "stat.solidarytinker.perception_core": "感知宝石",
+  "tool_stat.solidarytinker.perception_count": "感知数量",
+  "tool_stat.solidarytinker.core_battery.perception_count.description": "此工具对特定生物最大计量数量",
+  "tool_stat.solidarytinker.max_level": "最大等级",
+  "tool_stat.solidarytinker.core_battery.max_level.description": "此工具通关击杀累计的最大感知等级",
+  "item.solidarytinker.perception_gem": "感知宝石",
+
   "item.solidarytinker.soulge": "魂戈",
   "item.solidarytinker.soulge.description": "一种强大的武器,可以同时攻击多目标并且带有高额伤害的斩杀效果",
   "item.solidarytinker.soulge_heart": "魂珠",
@@ -132,7 +142,7 @@
   "modifier.solidarytinker.angelprotect.flavor": "啊呜啊呜",
 
   "modifier.solidarytinker.brittle": "脆质化",
-  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其当前生命5%的伤害",
+  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其当前生命7%的伤害(该加成至高不超过面板攻击的250% * 词条等级点)",
   "modifier.solidarytinker.brittle.flavor": "优雅冻人",
   "modifier.solidarytinker.clean": "至洁之守护",
   "modifier.solidarytinker.clean.description": "免疫一切负面和中性药水效果，同时保护你身上的正面效果免受移除.身上每有一种药水效果,就获得6%全伤害免伤，至高60%",
@@ -272,7 +282,7 @@
   "modifier.solidarytinker.bha.flavor": "冲锋陷阵,百战当先",
 
   "modifier.solidarytinker.natived": "原生",
-  "modifier.solidarytinker.natived.description": "增加每级2点幸运和26.6% X 等级的攻击速度,增加5 * 词条等级倍的生命,你受到单次伤害不会超过最大生命26%,触发时候获得4秒免疫时间,并且取消周围生物敌意。获得额外时运效果",
+  "modifier.solidarytinker.natived.description": "增加每级2点幸运和26.6% X 等级的攻击速度,增加1.5 * 词条等级倍的生命,你受到单次伤害不会超过最大生命26%,触发时候获得4秒免疫时间,并且取消周围生物敌意。获得额外时运效果",
   "modifier.solidarytinker.natived.flavor": "初始形态",
 
   "modifier.solidarytinker.poisonprotect": "剧毒免疫",
@@ -446,7 +456,7 @@
 
   "modifier.solidarytinker.littlecat": "猫猫伪装",
   "modifier.solidarytinker.littlecat.flavor": "喵~",
-  "modifier.solidarytinker.littlecat.description":"穿在身上时野生的猫不会再畏惧你,苦力怕看到你会立刻逃跑",
+  "modifier.solidarytinker.littlecat.description":"穿在身上时野生的猫不会再畏惧你,苦力怕看到你会立刻逃跑\n莱特兰的专属掉落物品掉落率翻倍",
 
   "modifier.solidarytinker.lightshield": "圣光护盾",
   "modifier.solidarytinker.lightshield.flavor": "少女祈祷中.png",
@@ -581,7 +591,27 @@
 
   "modifier.solidarytinker.trinitywitch": "圣三一魔女",
   "modifier.solidarytinker.trinitywitch.flavor": "已蔚据",
-  "modifier.solidarytinker.trinitywitch.description":"你免疫受到的反伤伤害,并且受到的魔法伤害降低90%,如果为魔法伤害还会翻倍奉还给施加者"
+  "modifier.solidarytinker.trinitywitch.description":"你免疫受到的反伤伤害,并且受到的魔法伤害降低90%,如果为魔法伤害还会翻倍奉还给施加者",
 
+  "modifier.solidarytinker.ordinaryessence": "原初精魄",
+  "modifier.solidarytinker.ordinaryessence.flavor": "谁家圣遗物",
+  "modifier.solidarytinker.ordinaryessence.description":"你的工具可以击杀怪物来转化其一部分最大生命获得经验,单一生物至多转化400次,当武器达到等级时可以打开其配置界面对其强化词缀,词缀会对武器有各种加成\n工具完成一次完整的左键攻击可以减少1秒技能冷却",
 
+  "modifier.solidarytinker.thorough": "刻骨铭心",
+  "modifier.solidarytinker.thorough.flavor": "我...记得你",
+  "modifier.solidarytinker.thorough.description":"工具会根据杀过的生物数量对接下来的伤害进行增伤,每击杀过1次增伤0.2%,至多生效200%",
+
+  "modifier.solidarytinker.corruption": "堕落",
+  "modifier.solidarytinker.corruption.flavor": "寂静",
+  "modifier.solidarytinker.corruption.description":"你的刺剑获取经验不再受到击杀累计数量的限制,\n你的工具最大等级+5",
+
+  "perception.affix.extra_p": "追加穿甲攻击触发率",
+  "perception.affix.extra_d": "追加穿甲攻击的伤害",
+  "perception.affix.statdamage1": "面板攻击",
+  "perception.affix.statdamage2": "百分比面板攻击",
+  "perception.affix.vp": "生命恢复比例",
+  "perception.affix.damage1": "伤害加成",
+  "perception.affix.damage2": "百分比伤害加成",
+  "perception.affix.instantkill": "斩杀线",
+  "perception.affix.armorpass": "额外穿甲伤害比例"
 }

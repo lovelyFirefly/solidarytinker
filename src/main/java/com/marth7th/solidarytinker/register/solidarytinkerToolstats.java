@@ -17,6 +17,8 @@ public class solidarytinkerToolstats {
     public static final FloatToolStat CONSUMPTION_MULTIPLIER = ToolStats.register(new FloatToolStat(name("consumption_multiplier"), 16755455, 0.0F, 0.0F,  Float.MAX_VALUE));
     public static final FloatToolStat DAMAGE_REDUCTION = ToolStats.register(new FloatToolStat(name("damage_reduction"), 16755455, 0.0F, 0.0F,  Float.MAX_VALUE));
     public static final FloatToolStat TARGET_AMOUNT = ToolStats.register(new FloatToolStat(name("target_amount"), 16755455, 0.0F, 0.0F,  Float.MAX_VALUE));
+    public static final FloatToolStat PERCEPTION_COUNT = ToolStats.register(new FloatToolStat(name("perception_count"), 0xAEEAFF, 0.0F, 0.0F,  Integer.MAX_VALUE));
+    public static final FloatToolStat MAX_LEVEL = ToolStats.register(new FloatToolStat(name("max_level"), 0xAEEAFF, 0.0F, 0.0F,  Integer.MAX_VALUE));
 
     private static ToolStatId name(String name) {
         return new ToolStatId(MOD_ID, name);

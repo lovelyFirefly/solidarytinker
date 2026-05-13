@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "item": "solidarytinker:perception_gem"
+  },
+  "cast_consumed": true,
+  "item_cost": 4,
+  "result": "solidarytinker:perception_core"
+}

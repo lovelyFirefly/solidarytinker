@@ -1,0 +1,93 @@
+package com.marth7th.solidarytinker.Modifiers.Tool;
+
+import com.marth7th.solidarytinker.util.SpecialLoot;
+import com.marth7th.solidarytinker.util.ToolDataNBTCache;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
+import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
+import slimeknights.tconstruct.library.module.ModuleHookMap;
+import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
+import slimeknights.tconstruct.library.tools.nbt.IToolContext;
+import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
+import slimeknights.tconstruct.library.tools.stat.ToolStats;
+
+public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifierHook , MeleeDamageModifierHook , ToolStatsModifierHook {
+    @Override
+    public int getPriority() {
+        return 105;
+    }
+
+    @Override
+    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT,ModifierHooks.MELEE_DAMAGE,ModifierHooks.TOOL_STATS);
+    }
+
+    @Override
+    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
+        var data=tool.getPersistentData();
+        if(context.isFullyCharged()){
+            int currentCooldown=data.getInt(ToolDataNBTCache.COOL_DOWN);
+            if(currentCooldown>1){
+                data.putInt(ToolDataNBTCache.COOL_DOWN,0);
+            }
+            else data.putInt(ToolDataNBTCache.COOL_DOWN,currentCooldown-2);
+        }
+        var target=context.getLivingTarget();
+        var attacker=context.getPlayerAttacker();
+        if(target==null||attacker==null)return;
+        var killLine=ToolDataNBTCache.getInstantKill(tool);
+        if(killLine>0&&target.getHealth()<target.getMaxHealth() * killLine&&target.isAlive()){
+            SpecialLoot.runSpecialKill(target,attacker);
+        }
+    }
+
+    @Override
+    public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
+        var target=context.getLivingTarget();
+        var attacker=context.getPlayerAttacker();
+        if(target==null||attacker==null)return damage;
+
+        var extra_p=ToolDataNBTCache.getStatExtra_p(tool);
+        var extra_d=ToolDataNBTCache.getStatExtra_d(tool);
+
+        var damage1=ToolDataNBTCache.getDamage1(tool);
+        var damage2=ToolDataNBTCache.getDamage2(tool);
+
+        var finalDamage=(damage+damage1 * (1+damage2));
+        var vp=ToolDataNBTCache.getVP(tool);
+        float extraFinalD=finalDamage * (1+extra_d);
+        var randomSource=attacker.getRandom();
+        float seed= randomSource.nextFloat();
+        if(extra_p>0&&seed<extra_p){
+            target.invulnerableTime=0;
+            target.hurt(DamageSource.playerAttack(attacker).bypassArmor(),extraFinalD);
+            if(attacker.level instanceof ServerLevel serverLevel){
+                serverLevel.sendParticles(ParticleTypes.FIREWORK, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 30, 0.25, 0.5, 0.25, 0.25);
+            }
+        }
+        if(context.isFullyCharged()&&vp>0){
+            attacker.heal(attacker.getMaxHealth() * vp);
+        }
+
+        return finalDamage;
+    }
+
+    @Override
+    public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
+        var baseStat=ToolDataNBTCache.getStatDamage1(context);
+        var multipleStat=ToolDataNBTCache.getStatDamage2(context);
+        if(baseStat>0){
+            ToolStats.ATTACK_DAMAGE.add(builder,baseStat);
+        }
+        if(multipleStat>0){
+            ToolStats.ATTACK_DAMAGE.multiply(builder,1+multipleStat);
+        }
+    }
+}

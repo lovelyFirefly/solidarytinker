@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "EFG"
+  ],
+  "key": {
+    "A": {
+      "item": "cherrytinker:cherrygem"
+    },
+    "B": {
+      "item": "minecraft:nether_stars"
+    },
+    "C": {
+      "item": "extradelight:ice_cream"
+    },
+    "D": {
+      "item": "extradelight:chocolate_ice_cream"
+    },
+    "E": {
+      "item": "minecraft:allium"
+    },
+    "F": {
+      "item": "cloudertinker:prublaze_ingot"
+    },
+    "G": {
+      "item": "minecraft:pink_tulip"
+    }
+
+  },
+  "result": {
+    "item": "solidarytinker:llk_ingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "solidarytinker:llk_ingot"
+  },
+  "result": {
+    "fluid": "solidarytinker:molten_llk",
+    "amount": 90
+  },
+  "temperature": 1900,
+  "time": 20
+}

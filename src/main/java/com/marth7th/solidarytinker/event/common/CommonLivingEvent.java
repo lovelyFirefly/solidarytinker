@@ -14,8 +14,11 @@ import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.tools.tinkeritem.PerceptionRapier;
+import com.marth7th.solidarytinker.util.ToolDataNBTCache;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +28,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -34,7 +38,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
@@ -43,8 +46,10 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
@@ -513,10 +518,7 @@ public class CommonLivingEvent {
         MikaStarRegistry.stopAndClear(event.getEntity());
     }
 
-    @SubscribeEvent
-    public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        MikaStarRegistry.CLIENT_RENDER_MAP.clear();
-    }
+
 
     @SubscribeEvent
     public static void MobEffectEvent(MobEffectEvent.Applicable event) {
@@ -528,5 +530,31 @@ public class CommonLivingEvent {
                 }
             }
         }
+    }
+    @SubscribeEvent
+    public static void onEntityKilledByRapier(LivingDeathEvent event) {
+        var killer=event.getSource().getEntity();
+        if(killer instanceof Player player){
+            var stack =player.getMainHandItem();
+            if (!stack.isEmpty() && stack.getItem() instanceof PerceptionRapier) {
+                LivingEntity killedEntity = event.getEntity();
+                String entityName = EntityType.getKey(killedEntity.getType()).toString();
+                var toolStack = ToolStack.from(stack);
+                var data = toolStack.getPersistentData();
+
+                CompoundTag killsTag = data.getCompound(ToolDataNBTCache.kill_stats).copy();
+                int currentKills = killsTag.getInt(entityName);
+                killsTag.putInt(entityName, currentKills + 1);
+                data.put(ToolDataNBTCache.kill_stats, killsTag);
+                boolean should=shouldGiveXP(killsTag,entityName);
+                if(should||toolStack.getModifierLevel(new ModifierId("solidarytinker:corruption"))>0){
+                    int point=Math.round(killedEntity.getMaxHealth() /100f);
+                    data.putInt(ToolDataNBTCache.total_exp,data.getInt(ToolDataNBTCache.total_exp) + point);
+                }
+            }
+        }
+    }
+    private static boolean shouldGiveXP(CompoundTag tag,String entityName){
+        return tag.getInt(entityName) <= 400;
     }
 }

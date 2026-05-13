@@ -130,7 +130,11 @@
     "startec": "#fbbeff",
     "benedictio": "#fbbeff",
     "mikaarmor": "#fbbeff",
-    "trinitywitch": "#fbbeff"
+    "trinitywitch": "#fbbeff",
+
+    "ordinaryessence": "#beb9ff",
+    "thorough": "#ff14c8",
+    "corruption": "#8102ff"
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff"

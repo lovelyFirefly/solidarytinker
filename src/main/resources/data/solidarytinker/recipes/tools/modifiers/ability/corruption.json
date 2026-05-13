@@ -1,0 +1,35 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "solidarytinker:extremelycoldsteel_ingot",
+      "amount_needed": 3
+    },
+    {
+      "item": "etshtinker:activated_chroma_plate",
+      "amount_needed": 3
+    },
+    {
+      "item": "solidarytinker:heavy_armor_steel_ingot",
+      "amount_needed": 3
+    },
+    {
+      "item": "l2complements:soul_flame",
+      "amount_needed": 2
+    },
+    {
+      "item": "l2complements:cursed_droplet",
+      "amount_needed": 2
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:corruption",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:perception_rapier"
+  }
+}

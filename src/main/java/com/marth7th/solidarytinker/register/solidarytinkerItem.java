@@ -4,6 +4,7 @@ import com.marth7th.solidarytinker.Items.ViolaneItem;
 import com.marth7th.solidarytinker.Items.common.FirstAddItem;
 import com.marth7th.solidarytinker.Items.ingot.*;
 import com.marth7th.solidarytinker.tools.Stats.CoreBatteryMaterialStats;
+import com.marth7th.solidarytinker.tools.Stats.PerceptionCoreStats;
 import com.marth7th.solidarytinker.tools.Stats.SoulGeHeartMaterialStats;
 import com.marth7th.solidarytinker.tools.tinkeritem.*;
 import com.marth7th.solidarytinker.tools.toolDefinitions;
@@ -53,9 +54,11 @@ public class solidarytinkerItem {
     public static final RegistryObject<ToolPartItem> mining_core = ITEMS.register("mining_core", () -> new ToolPartItem(PART, StatlessMaterialStats.BINDING.getIdentifier()));
     public static final RegistryObject<ToolPartItem> soulge_heart = ITEMS.register("soulge_heart", () -> new ToolPartItem(PART, SoulGeHeartMaterialStats.ID));
     public static final RegistryObject<ToolPartItem> core_battery = ITEMS.register("core_battery", () -> new ToolPartItem(PART, CoreBatteryMaterialStats.ID));
+    public static final RegistryObject<ToolPartItem> perception_core = ITEMS.register("perception_core", () -> new ToolPartItem(PART, PerceptionCoreStats.ID));
     public static final RegistryObject<ToolPartItem> trident_head = ITEMS.register("trident_head", () -> new ToolPartItem(PART, HeadMaterialStats.ID));
     public static final RegistryObject<ModifiableItem> mekatool = ITEMS.register("mekatool", () -> new MekaTool(TOOL, toolDefinitions.MEKATOOL));
     public static final RegistryObject<ModifiableItem> ElectricBatons = ITEMS.register("electric_batons", () -> new ElectricBatons(TOOL, toolDefinitions.electric_batons));
+    public static final RegistryObject<ModifiableItem> perception_rapier = ITEMS.register("perception_rapier", () -> new PerceptionRapier(TOOL, toolDefinitions.perception_rapier));
     public static final RegistryObject<Item> icefantasy_ingot = ITEMS.register("icefantasy_ingot", () -> new icefantasy_ingot(INGOT));
     public static final RegistryObject<Item> kemo33 = ITEMS.register("kemo33", () -> new kemo33(INGOT));
     public static final RegistryObject<Item> magicuranium_ingot = ITEMS.register("magicuranium_ingot", () -> new Item(INGOT));
@@ -69,6 +72,7 @@ public class solidarytinkerItem {
     public static final RegistryObject<Item> cold_chroma_alloy_ingot = ITEMS.register("cold_chroma_alloy_ingot", () -> new Item(INGOT));
     public static final RegistryObject<Item> first_add_item = ITEMS.register("first_add_item", FirstAddItem::new);
     public static final RegistryObject<Item> basePattern = ITEMS.register("basepattern",()-> new Item(INGOT));
+    public static final RegistryObject<Item> perception_gem = ITEMS.register("perception_gem",()-> new Item(INGOT));
     public static final RegistryObject<Item> blast_burner = ITEMS.register("blast_burner", () -> new Item(INGOT) {
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {

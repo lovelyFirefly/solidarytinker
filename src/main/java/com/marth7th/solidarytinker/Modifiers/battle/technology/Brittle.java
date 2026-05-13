@@ -10,6 +10,7 @@ import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
+import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 public class Brittle extends BattleModifier {
     @Override
@@ -23,7 +24,7 @@ public class Brittle extends BattleModifier {
                     } else if (timeleft > 400 && timeleft < 800) {
                         return damage * 1.2f;
                     } else if (timeleft > 1200) {
-                        return damage * 1.2f + livingTarget.getHealth() * 0.05f;
+                        return damage * 1.2f + Math.min(tool.getStats().get(ToolStats.ATTACK_DAMAGE) * 2.5f * level, livingTarget.getHealth() * 0.05f);
                     }
                 }
             }

@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Items.common;
 
+import com.marth7th.solidarytinker.register.solidarytinkerTab;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -20,7 +21,7 @@ import java.util.List;
 public class FirstAddItem extends Item {
 
     public FirstAddItem() {
-        super(new Properties().durability(3250));
+        super(new Properties().durability(3250).tab(solidarytinkerTab.TOOL));
     }
     @Override
     public @NotNull UseAnim getUseAnimation(ItemStack pStack) {

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "solidarytinker:llk",
+  "temperature": 1900,
+  "result": {
+    "fluid": "solidarytinker:molten_llk",
+    "amount": 90
+  }
+}

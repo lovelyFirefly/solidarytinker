@@ -17,6 +17,10 @@
       "stat_type": "tconstruct:binding"
     },
     {
+      "path": "solidarytinker:item/tool/perception_core/core",
+      "stat_type": "tconstruct:binding"
+    },
+    {
       "path": "solidarytinker:item/tool/trident/trident_head",
       "stat_type": "tconstruct:head"
     },
@@ -86,6 +90,26 @@
     },
     {
       "path": "solidarytinker:item/tool/electric_batons/handle",
+      "stat_type": "tconstruct:handle"
+    },
+    {
+      "path": "solidarytinker:item/tool/perception_rapier/head1",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "solidarytinker:item/tool/perception_rapier/head2",
+      "stat_type": "tconstruct:head"
+    },
+    {
+      "path": "solidarytinker:item/tool/perception_rapier/binding",
+      "stat_type": "tconstruct:binding"
+    },
+    {
+      "path": "solidarytinker:item/tool/perception_rapier/core",
+      "stat_type": "tconstruct:binding"
+    },
+    {
+      "path": "solidarytinker:item/tool/perception_rapier/handle",
       "stat_type": "tconstruct:handle"
     }
   ],

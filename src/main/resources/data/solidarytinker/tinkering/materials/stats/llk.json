@@ -64,6 +64,10 @@
     },
     "etshtinker:fluid_chamber": {
       "fluid_capacity": 120000
+    },
+    "solidarytinker:perception_core": {
+      "max_level": 25,
+      "perception_count": 1000
     }
   }
 }

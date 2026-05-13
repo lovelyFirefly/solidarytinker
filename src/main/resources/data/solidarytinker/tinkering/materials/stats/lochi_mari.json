@@ -42,6 +42,10 @@
       "durability": 1360,
       "knockback_resistance": 0.4,
       "toughness": 5
+    },
+    "solidarytinker:perception_core": {
+      "max_level": 25,
+      "perception_count": 1000
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "biomancy:nutrient_bar",
+      "amount_needed": 32
+    },
+    {
+      "item":"biomancy:primordial_core",
+      "amount_needed": 8
+    },
+    {
+      "item": "biomancy:nutrient_bar",
+      "amount_needed": 32
+    },
+    {
+      "item": "biomancy:flesh_spike",
+      "amount_needed": 9
+    },
+    {
+      "item": "biomancy:flesh_spike",
+      "amount_needed": 9
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:thorough",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:perception_rapier"
+  }
+}

@@ -96,6 +96,10 @@
       "attack_range": 10,
       "target_amount": 5,
       "energy_capability": 200000
+    },
+    "solidarytinker:perception_core": {
+      "max_level": 25,
+      "perception_count": 1000
     }
   }
 }

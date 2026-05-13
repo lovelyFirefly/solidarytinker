@@ -1,0 +1,24 @@
+package com.marth7th.solidarytinker.tools.tinkeritem;
+
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class WaltzManager {
+    private static final Map<UUID, WaltzSession> SESSIONS = new ConcurrentHashMap<>();
+
+    public static void start(Player player, LivingEntity target) {
+        SESSIONS.put(player.getUUID(), new WaltzSession(target.getUUID()));
+    }
+
+    public static void terminate(Player player) {
+        SESSIONS.remove(player.getUUID());
+    }
+
+    public static WaltzSession getSession(Player player) {
+        return SESSIONS.get(player.getUUID());
+    }
+}

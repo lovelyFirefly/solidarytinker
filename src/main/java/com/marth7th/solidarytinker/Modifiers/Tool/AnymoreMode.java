@@ -48,7 +48,7 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
         float finalDamageMultiple=attackSpeed/(20f/attackFrequency);
 
         if(tool.getModifierLevel(solidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
-            finalDamageMultiple=finalDamageMultiple * 0.7f;
+            finalDamageMultiple=finalDamageMultiple * 0.9f;
         }
 
         if (!SoulgeHelper.isSingleMode(tool)) return damage * finalDamageMultiple;
@@ -72,6 +72,9 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
         int overloadFuelScale = 1;
         float overloadDamageScale = 1;
+        if (tool.getModifierLevel(solidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0) {
+            overloadFuelScale = SoulgeHelper.getExtraBurnScale(tool);
+        }
 
         if (hasExtraBurnModifier) {
             var array = SoulgeFuel.values();

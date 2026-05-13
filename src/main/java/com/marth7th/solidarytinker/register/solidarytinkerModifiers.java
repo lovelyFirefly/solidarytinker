@@ -108,4 +108,7 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Benedictio> BENEDICTIO_STATIC_MODIFIER = MODIFIERS.register("benedictio", Benedictio::new);
     public static final StaticModifier<MikaArmor> MIKA_ARMOR_STATIC_MODIFIER = MODIFIERS.register("mikaarmor", MikaArmor::new);
     public static final StaticModifier<TrinityWitch> TRINITY_WITCH_STATIC_MODIFIER = MODIFIERS.register("trinitywitch", TrinityWitch::new);
+    public static final StaticModifier<OrdinaryEssence> ORDINARY_ESSENCE_STATIC_MODIFIER = MODIFIERS.register("ordinaryessence", OrdinaryEssence::new);
+    public static final StaticModifier<Corruption> corruption = MODIFIERS.register("corruption", Corruption::new);
+    public static final StaticModifier<Thorough> THOROUGH_STATIC_MODIFIER = MODIFIERS.register("thorough", Thorough::new);
 }

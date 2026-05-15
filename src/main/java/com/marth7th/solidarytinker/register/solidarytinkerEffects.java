@@ -16,4 +16,8 @@ public class solidarytinkerEffects {
     public static final RegistryObject<MobEffect> higtca = EFFECT.register("higtca", HighCa::new);
     public static final RegistryObject<MobEffect> SuperPoison = EFFECT.register("superpoison", SuperPoison::new);
 
+    public static final RegistryObject<MobEffect> healhysteresis = EFFECT.register("healhysteresis", HealHysteresis::new);
+    public static final RegistryObject<MobEffect> blade = EFFECT.register("blade", BladeEffect::new);
+    public static final RegistryObject<MobEffect> lurk = EFFECT.register("lurk", LurkEffect::new);
+
 }

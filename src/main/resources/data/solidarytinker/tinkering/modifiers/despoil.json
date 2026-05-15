@@ -4,7 +4,7 @@
   "modules": [
     {
       "type": "tconstruct:constant_enchantment",
-      "level": 1,
+      "level": 2,
       "name": "biomancy:despoil",
       "tool": {
         "type": "mantle:tag",

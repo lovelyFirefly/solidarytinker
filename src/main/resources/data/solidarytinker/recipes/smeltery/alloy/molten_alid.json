@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "name": "cloudertinker:molten_phantom",
+      "amount": 180
+    },
+    {
+      "name": "solidarytinker:molten_bloodmeat",
+      "amount": 180
+    },
+    {
+      "name": "tconstruct:ender_slime",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "fluid": "solidarytinker:molten_heavy_armor_steel",
+    "amount": 270
+  },
+  "temperature": 1850
+}

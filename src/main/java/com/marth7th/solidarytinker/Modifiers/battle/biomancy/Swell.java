@@ -14,11 +14,14 @@ public class Swell extends BattleModifier {
     @Override
     public float staticdamage(IToolStackView tool, int level, ToolAttackContext context, LivingEntity attacker, LivingEntity livingTarget, float baseDamage, float damage) {
         float a = attacker.getAbsorptionAmount();
-        if (a > 0 && a < attacker.getMaxHealth() * 2) {
-            return damage + a * 0.5f * level;
-        } else if (a > attacker.getMaxHealth() * 2) {
-            return damage + a * 1f * level;
+        float b=  attacker.getMaxHealth();
+        float c=  attacker.getHealth();
 
+        float finalAddition=a * level;
+        if (a > 0 && a < b * 2) {
+            return damage + (finalAddition * 0.5f) + c * 0.5f;
+        } else if (a > b * 2) {
+            return damage + finalAddition +c * 1;
         }
         return damage;
     }

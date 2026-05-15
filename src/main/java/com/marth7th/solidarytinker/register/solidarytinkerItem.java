@@ -73,6 +73,7 @@ public class solidarytinkerItem {
     public static final RegistryObject<Item> first_add_item = ITEMS.register("first_add_item", FirstAddItem::new);
     public static final RegistryObject<Item> basePattern = ITEMS.register("basepattern",()-> new Item(INGOT));
     public static final RegistryObject<Item> perception_gem = ITEMS.register("perception_gem",()-> new Item(INGOT));
+    public static final RegistryObject<Item> alid_ingot = ITEMS.register("alid_ingot",()-> new Item(INGOT));
     public static final RegistryObject<Item> blast_burner = ITEMS.register("blast_burner", () -> new Item(INGOT) {
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {

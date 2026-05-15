@@ -44,6 +44,7 @@ public class solidarytinkerFluid {
     public static final FluidObject<ForgeFlowingFluid> molten_lochi_mari = registerHotBurning("molten_lochi_mari", 860,15,3,3);
     public static final FluidObject<ForgeFlowingFluid> molten_sport_lochi_mari = registerHotBurning("molten_sport_lochi_mari", 860,15,3,3);
     public static final FluidObject<ForgeFlowingFluid> molten_mika = registerHotBurning("molten_mika", 1534,15,3,3);
+    public static final FluidObject<ForgeFlowingFluid> molten_alid = registerHotBurning("molten_alid", 1534,15,3,3);
 
 
     private static FluidType.Properties hot(String name, int Temp) {

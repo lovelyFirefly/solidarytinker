@@ -77,6 +77,9 @@ public class CommonLivingEvent {
             if (event.getEntity().hasEffect(solidarytinkerEffects.mercurypoisoning.get())) {
                 event.setAmount(event.getAmount() * 0.2F);
             }
+            if (event.getEntity().hasEffect(solidarytinkerEffects.healhysteresis.get())) {
+                event.setCanceled(true);
+            }
         }
     }
     @SubscribeEvent
@@ -101,8 +104,16 @@ public class CommonLivingEvent {
     public static void onInJuredRun(LivingHurtEvent event) {
         if (event.getEntity() != null) {
             if (event.getEntity().hasEffect(solidarytinkerEffects.seriously_injured.get())) {
-                int level = event.getEntity().getEffect(solidarytinkerEffects.seriously_injured.get()).getAmplifier() + 1;
+                var effect=event.getEntity().getEffect(solidarytinkerEffects.blade.get());
+                if(effect==null)return;
+                int level = effect.getAmplifier() + 1;
                 event.setAmount(event.getAmount() * 1 + (level * 0.15f));
+            }
+            if(event.getEntity().hasEffect(solidarytinkerEffects.healhysteresis.get())){
+                var effect=event.getEntity().getEffect(solidarytinkerEffects.healhysteresis.get());
+                if(effect==null)return;
+                int level = effect.getAmplifier() + 1;
+                event.setAmount(event.getAmount() * 1 + (level * 0.25f));
             }
         }
     }

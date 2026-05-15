@@ -13,18 +13,14 @@
     },
     {
       "name": "tinkersinnovation:molten_totemic_gold",
-      "amount": 360
+      "amount": 180
     },
     {
-      "name": "cti:extraterrestrial_essense",
-      "amount": 600
+      "name": "tinkersinnovation:molten_experience",
+      "amount": 810
     },
     {
       "name": "cherrytinker:molten_cherrygem",
-      "amount": 1000
-    },
-    {
-      "name": "cofh_core:honey",
       "amount": 1000
     }
   ],

@@ -111,4 +111,8 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<OrdinaryEssence> ORDINARY_ESSENCE_STATIC_MODIFIER = MODIFIERS.register("ordinaryessence", OrdinaryEssence::new);
     public static final StaticModifier<Corruption> corruption = MODIFIERS.register("corruption", Corruption::new);
     public static final StaticModifier<Thorough> THOROUGH_STATIC_MODIFIER = MODIFIERS.register("thorough", Thorough::new);
+
+    public static final StaticModifier<LurkAction> LURK_ACTION_STATIC_MODIFIER = MODIFIERS.register("lurkaction", LurkAction::new);
+    public static final StaticModifier<HealHysteresis> HEAL_HYSTERESIS_STATIC_MODIFIER = MODIFIERS.register("healhysteresis", HealHysteresis::new);
+    public static final StaticModifier<SharpBlade> SHARP_BLADE_STATIC_MODIFIER = MODIFIERS.register("sharpblade", SharpBlade::new);
 }

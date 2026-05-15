@@ -1,12 +1,18 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
+import com.marth7th.solidarytinker.util.MathUtil;
 import com.marth7th.solidarytinker.util.SpecialLoot;
 import com.marth7th.solidarytinker.util.ToolDataNBTCache;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraftforge.common.ForgeMod;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.behavior.AttributesModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
@@ -18,7 +24,9 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
-public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifierHook , MeleeDamageModifierHook , ToolStatsModifierHook {
+import java.util.function.BiConsumer;
+
+public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifierHook , MeleeDamageModifierHook , ToolStatsModifierHook , AttributesModifierHook {
     @Override
     public int getPriority() {
         return 105;
@@ -26,7 +34,7 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT,ModifierHooks.MELEE_DAMAGE,ModifierHooks.TOOL_STATS);
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT,ModifierHooks.MELEE_DAMAGE,ModifierHooks.TOOL_STATS,ModifierHooks.ATTRIBUTES);
     }
 
     @Override
@@ -34,7 +42,7 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
         var data=tool.getPersistentData();
         if(context.isFullyCharged()){
             int currentCooldown=data.getInt(ToolDataNBTCache.COOL_DOWN);
-            if(currentCooldown>1){
+            if(currentCooldown==1){
                 data.putInt(ToolDataNBTCache.COOL_DOWN,0);
             }
             else data.putInt(ToolDataNBTCache.COOL_DOWN,currentCooldown-2);
@@ -89,5 +97,11 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
         if(multipleStat>0){
             ToolStats.ATTACK_DAMAGE.multiply(builder,1+multipleStat);
         }
+    }
+
+    @Override
+    public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
+        var attModifier=new AttributeModifier(MathUtil.UUIDFromSlot(slot,this.getId()), ForgeMod.REACH_DISTANCE.get().getDescriptionId(), 4, AttributeModifier.Operation.ADDITION);
+        consumer.accept(ForgeMod.REACH_DISTANCE.get(),attModifier);
     }
 }

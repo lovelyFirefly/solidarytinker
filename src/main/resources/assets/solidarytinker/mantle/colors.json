@@ -20,7 +20,8 @@
     "lochi_mari": "#ffaa7f",
     "sport_lochi_mari": "#ffaa7f",
     "llk": "#ce6cff",
-    "mika": "#fbbeff"
+    "mika": "#fbbeff",
+    "alid": "#9d0002"
   },
   "modifier.solidarytinker": {
     "_白矮星_": null,
@@ -134,7 +135,11 @@
 
     "ordinaryessence": "#beb9ff",
     "thorough": "#ff14c8",
-    "corruption": "#8102ff"
+    "corruption": "#8102ff",
+
+    "lurkaction": "#9d0002",
+    "healhysteresis": "#9d0002",
+    "sharpblade": "#9d0002"
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff"

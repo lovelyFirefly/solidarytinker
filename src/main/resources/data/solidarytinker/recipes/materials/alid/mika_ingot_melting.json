@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "solidarytinker:alid_ingot"
+  },
+  "result": {
+    "fluid": "solidarytinker:molten_alid",
+    "amount": 90
+  },
+  "temperature": 1950,
+  "time": 20
+}

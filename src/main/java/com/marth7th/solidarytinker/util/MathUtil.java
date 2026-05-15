@@ -1,5 +1,11 @@
 package com.marth7th.solidarytinker.util;
 
+import net.minecraft.world.entity.EquipmentSlot;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+
 public class MathUtil {
     /**
      *
@@ -21,5 +27,8 @@ public class MathUtil {
      */
     public static double limitsNumber(float number,float limit){
         return Math.round(number * 10 * limit) /(10 * limit);
+    }
+    public static UUID UUIDFromSlot(EquipmentSlot slot, ModifierId modifierId){
+        return UUID.nameUUIDFromBytes((slot.getName() +modifierId.toString()).getBytes(StandardCharsets.UTF_8));
     }
 }

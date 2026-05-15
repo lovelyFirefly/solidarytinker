@@ -1,0 +1,92 @@
+{
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:handle": {
+      "durability": 0.25,
+      "mining_speed": 0.25,
+      "melee_speed": 0.45,
+      "melee_damage": 0.6
+    },
+    "tconstruct:head": {
+      "durability": 2320,
+      "mining_speed": 9.5,
+      "mining_tier": "minecraft:netherite",
+      "melee_attack": 16
+    },
+    "tconstruct:maille": {},
+    "tconstruct:plating_helmet": {
+      "armor": 5,
+      "durability": 750,
+      "knockback_resistance": 0.2,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 10,
+      "durability": 1130,
+      "knockback_resistance": 0.2,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 8,
+      "durability": 910,
+      "knockback_resistance": 0.2,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_boots": {
+      "armor": 5,
+      "durability": 890,
+      "knockback_resistance": 0.2,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_shield": {
+      "durability": 1360,
+      "knockback_resistance": 0.4,
+      "toughness": 5
+    },
+    "tinkersinnovation:shield_plate": {
+      "durability": 1780,
+      "armor": 4.0,
+      "toughness": 10,
+      "knockback_resistance": 0.4,
+      "block_amount": 0.3,
+      "shield_amount": 2
+    },
+    "etshtinker:fluid_chamber": {
+      "fluid_capacity": 80000
+    },
+    "etshtinker:plasma_generator": {
+      "damagemultiplier": 1.55,
+      "criticalrate": 1.2,
+      "fluidefficiency": 0.5,
+      "slash_color": 0
+    },
+    "etshtinker:ionizer": {
+      "cooldown": 40,
+      "plasmarange": 50,
+      "damagemultiplier": 3.5
+    },
+    "tinkers_ingenuity:battery": {
+      "energy_capacity": 50000,
+      "durability": 0.2
+    },
+    "tinkers_ingenuity:laser_medium": {
+      "laser_range": 35,
+      "cooldown": 2
+    },
+    "solidarytinker:soulge_heart": {
+      "detection_range": 30,
+      "exert_times": 15,
+      "attack_frequency": 6,
+      "kill_threshold": 0.2
+    },
+    "solidarytinker:core_battery": {
+      "attack_range": 10,
+      "target_amount": 6,
+      "energy_capability": 200000
+    },
+    "solidarytinker:perception_core": {
+      "max_level": 35,
+      "perception_count": 5000
+    }
+  }
+}

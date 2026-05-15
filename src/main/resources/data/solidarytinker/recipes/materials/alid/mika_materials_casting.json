@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "name": "solidarytinker:molten_alid",
+    "amount": 90
+  },
+  "temperature": 1950,
+  "output": "solidarytinker:alid"
+}

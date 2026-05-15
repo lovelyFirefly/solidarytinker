@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -126,6 +127,9 @@ public class WaltzSession {
     private void performAttackWithEffects(Player player, LivingEntity target, ServerLevel level, ToolStack tool) {
         target.invulnerableTime = 0;
         ToolAttackUtil.attackEntity(tool, player, target);
+        if(attackCount==4){
+            target.hurt(DamageSource.playerAttack(player).bypassArmor().bypassMagic(), Math.min(player.getMaxHealth(),target.getMaxHealth() * 0.025f));
+        }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.AMBIENT, 1.0f, 1.0f);
 
@@ -143,10 +147,10 @@ public class WaltzSession {
 
     private Vec3 getPositionForTick(int tick, Entity target) {
         return switch (tick) {
-            case 32 -> new Vec3(target.getX() + 4, target.getY(), target.getZ() + 4);
-            case 24 -> new Vec3(target.getX() - 4, target.getY(), target.getZ() + 4);
-            case 16 -> new Vec3(target.getX() - 4, target.getY(), target.getZ() - 4);
-            case 8 -> new Vec3(target.getX() + 4, target.getY(), target.getZ() - 4);
+            case 32 -> new Vec3(target.getX() + 3, target.getY(), target.getZ() + 3);
+            case 24 -> new Vec3(target.getX() - 3, target.getY(), target.getZ() + 3);
+            case 16 -> new Vec3(target.getX() - 3, target.getY(), target.getZ() - 3);
+            case 8 -> new Vec3(target.getX() + 3, target.getY(), target.getZ() - 3);
             default -> target.position();
         };
     }

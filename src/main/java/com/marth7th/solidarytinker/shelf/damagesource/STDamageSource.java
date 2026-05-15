@@ -11,5 +11,6 @@ public class STDamageSource {
     public static DamageSource tinker(LivingEntity entity) {
         return new EntityDamageSource("tinker", entity).bypassArmor();
     }
+    public static final DamageSource blade = new DamageSource("blade").bypassArmor().bypassMagic().setMagic();
 
 }

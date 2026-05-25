@@ -1,5 +1,5 @@
 {
-  "color": "FFffaa7f",
-  "flowing": "solidarytinker:fluid/molten_lochi_mari/flowing",
-  "still": "solidarytinker:fluid/molten_lochi_mari/still"
+  "color": "FFFFFFFF",
+  "flowing": "solidarytinker:fluid/molten_mari/flowing",
+  "still": "solidarytinker:fluid/molten_mari/still"
 }

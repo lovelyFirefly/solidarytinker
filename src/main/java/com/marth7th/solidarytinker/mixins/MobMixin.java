@@ -1,0 +1,34 @@
+package com.marth7th.solidarytinker.mixins;
+
+import com.marth7th.solidarytinker.entity.FearGoal;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+@Mixin(Mob.class)
+public abstract class MobMixin extends LivingEntity{
+    protected MobMixin(EntityType<? extends LivingEntity> pEntityType, Level pLevel) {
+        super(pEntityType, pLevel);
+    }
+
+    @Inject(
+            method = "<init>",
+            at = @At("RETURN")
+    )
+    private void injectFearGoal(EntityType<?> type, Level level, CallbackInfo ci) {
+        Mob mob = (Mob) (Object) this;
+        if (!(mob instanceof Cat) && mob instanceof PathfinderMob pathfinderMob) {
+            var goal = new FearGoal<>(pathfinderMob, Player.class, 50, 0.5f, 0.5f, 0.5f,
+                    () -> level.getNearestPlayer(mob, 10),
+                    player -> mob.getPersistentData().getInt("fearfield") > 0);
+            mob.goalSelector.addGoal(0, goal);
+        }
+    }
+}

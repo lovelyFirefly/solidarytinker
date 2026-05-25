@@ -1,7 +1,7 @@
 {
-  "translation_key": "item.solidarytinker.soulge",
+  "translation_key": "item.solidarytinker.perception_rapier",
   "icon": {
-    "item": "solidarytinker:soulge",
+    "item": "solidarytinker:perception_rapier",
     "nbt": {
       "tic_display": true,
       "tic_materials": [
@@ -13,7 +13,7 @@
       ]
     }
   },
-  "sortIndex": 3,
+  "sortIndex": 15,
   "input_slots": [
     {
       "icon": "tconstruct:small_blade",
@@ -30,7 +30,7 @@
       "x": 25,
       "y": 46,
       "filter": {
-        "item": "solidarytinker:small_blade"
+        "item": "tconstruct:small_blade"
       }
     },
     {
@@ -39,7 +39,7 @@
       "x": 45,
       "y": 26,
       "filter": {
-        "item": "tconstruct:perception_core"
+        "item": "solidarytinker:perception_core"
       }
     },
     {

@@ -25,13 +25,15 @@ public class ExtremelyCold extends BattleModifier {
             LivingEntity target = context.getLivingTarget();
             int a = RANDOM.nextInt(10);
             if (target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                int timeleft = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getDuration();
-                int EffectLevel = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier();
+                var instance=target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                if(instance==null)return;
+                int timeleft = instance.getDuration();
+                int EffectLevel = instance.getAmplifier();
                 if (timeleft >= 0) {
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, timeleft + 200, EffectLevel));
                 }
             } else if (a == 1) {
-                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 37*20, 0));
             }
         }
     }
@@ -41,8 +43,10 @@ public class ExtremelyCold extends BattleModifier {
         if (target != null) {
             int a = RANDOM.nextInt(10);
             if (target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                int timeleft = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getDuration();
-                int EffectLevel = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier();
+                var instance=target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                if(instance==null)return;
+                int timeleft = instance.getDuration();
+                int EffectLevel = instance.getAmplifier();
                 if (timeleft >= 0) {
                     target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, timeleft + 100, EffectLevel));
                 }

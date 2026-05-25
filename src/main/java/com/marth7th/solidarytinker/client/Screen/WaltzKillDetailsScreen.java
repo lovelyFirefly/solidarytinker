@@ -43,7 +43,7 @@ public class WaltzKillDetailsScreen extends Screen {
     @Override
     public void onClose() {
         if (this.minecraft != null) {
-            this.minecraft.setScreen(this.lastScreen);
+            this.minecraft.setScreen(null);
         }
     }
 

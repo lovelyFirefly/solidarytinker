@@ -10,8 +10,8 @@
     "tconstruct:head": {
       "durability": 1920,
       "mining_speed": 10.5,
-      "mining_tier": "minecraft:diamond",
-      "melee_attack": 2
+      "mining_tier": "minecraft:netherite",
+      "melee_attack": 6
     },
     "tconstruct:maille": {},
     "tconstruct:plating_helmet": {

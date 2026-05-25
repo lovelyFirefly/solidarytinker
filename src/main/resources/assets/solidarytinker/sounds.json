@@ -58,5 +58,25 @@
         "stream": "true"
       }
     ]
+  },
+  "lurk": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.lurk",
+    "sounds": [
+      {
+        "name": "solidarytinker:lurk",
+        "stream": "true"
+      }
+    ]
+  },
+  "delta_die": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.delta_die",
+    "sounds": [
+      {
+        "name": "solidarytinker:delta_die",
+        "stream": "true"
+      }
+    ]
   }
 }

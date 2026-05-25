@@ -8,7 +8,9 @@
     "CatMixin",
     "CreeperGoalMixin",
     "DragonScaleDropMixin",
+    "EntityMixin",
     "LivingEntityMixin",
+    "MobMixin",
     "ToolAttackUtilMixin",
     "WolfMixin"
   ],

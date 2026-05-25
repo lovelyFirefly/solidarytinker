@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.shelf.Network.Packet;
 
+import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.util.RapierAffixes;
@@ -96,8 +97,12 @@ public class WaltzInjectMagicPacket {
                     if (remainingToDrain <= 0) break;
                 }
             }
+            boolean hasMari=tool.getModifierLevel(solidarytinkerModifiers.LUCK_MARI_STATIC_MODIFIER.getId())>0;
 
             float rolledValue = selected.getMin() + random.nextFloat() * (selected.getMax() - selected.getMin());
+            if(hasMari){
+                rolledValue=rolledValue*1.4f;
+            }
             float existingValue = data.getFloat(selected.getLocation());
             float newValue = existingValue + rolledValue;
 

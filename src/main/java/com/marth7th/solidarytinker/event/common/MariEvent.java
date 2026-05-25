@@ -79,8 +79,8 @@ public class MariEvent {
     public static void onHeal(LivingHealEvent event){
         if(event.getEntity() instanceof Player player){
             var healAmount=event.getAmount();
-            int overloadHealLevel= ModifierLevel.getTotalArmorModifierlevel(player,new ModifierId("solidarytinker:overloadheal"));
-            boolean hasMari= ModifierLevel.EquipHasModifierlevel(player,new ModifierId("solidarytinker:overloadheal"));
+            int overloadHealLevel= Math.min(2,ModifierLevel.getTotalArmorModifierlevel(player,new ModifierId("solidarytinker:overloadheal")));
+            boolean hasMari= overloadHealLevel>0;
             if(hasMari){
                 event.setAmount(event.getAmount() * 1.5f);
             }
@@ -89,7 +89,7 @@ public class MariEvent {
                 float abAmount=(healAmount - needHealAmount) * 0.8f;
                 if(abAmount>0){
                     var currentAbsAmount=player.getAbsorptionAmount();
-                    if(currentAbsAmount>player.getMaxHealth() * 0.3f * overloadHealLevel)return;
+                    if(currentAbsAmount>player.getMaxHealth() * 2 * overloadHealLevel)return;
                     player.setAbsorptionAmount(player.getAbsorptionAmount() + abAmount);
                 }
             }

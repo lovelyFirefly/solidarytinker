@@ -4,6 +4,18 @@
       {
         "name": "solidarytinker:liberation",
         "level": 1
+      },
+      {
+        "name": "solidarytinker:nikoplay",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:vitality",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
       }
     ],
     "tconstruct:armor": [
@@ -21,6 +33,28 @@
       },
       {
         "name": "solidarytinker:overloadheal",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      }
+    ],
+    "solidarytinker:perception_core": [
+      {
+        "name": "solidarytinker:liberation",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:nikoplay",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:vitality",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:luckmari",
         "level": 1
       },
       {

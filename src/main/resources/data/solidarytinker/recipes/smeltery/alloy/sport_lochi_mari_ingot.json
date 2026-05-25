@@ -16,6 +16,10 @@
       "amount": 180
     },
     {
+      "name": "tinkers_ingenuity:molten_etherium",
+      "amount": 360
+    },
+    {
       "name": "tinkersinnovation:molten_experience",
       "amount": 810
     },
@@ -28,5 +32,5 @@
     "fluid": "solidarytinker:molten_sport_lochi_mari",
     "amount": 90
   },
-  "temperature": 3400
+  "temperature": 4200
 }

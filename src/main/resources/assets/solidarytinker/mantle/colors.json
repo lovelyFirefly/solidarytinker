@@ -139,7 +139,22 @@
 
     "lurkaction": "#9d0002",
     "healhysteresis": "#9d0002",
-    "sharpblade": "#9d0002"
+    "sharpblade": "#9d0002",
+    "nikoplay": "#ffaa7f",
+    "hunterplay": "#640507",
+    "vitality": "#ffaa7f",
+    "luckmari": "#ffaa7f",
+
+    "deepfear": "#676767",
+    "deathdeclare": "#676767",
+    "witherium": "#676767",
+    "fresh": "#ff9b9b",
+
+    "thtwe": "#9fe6ff",
+    "bonechilling": "#9fe6ff",
+    "glassprotect": "#9fe6ff",
+    "filament": "#9fe6ff"
+
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff"

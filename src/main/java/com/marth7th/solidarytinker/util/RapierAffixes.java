@@ -9,10 +9,10 @@ import java.util.Map;
 
 @Getter
 public enum RapierAffixes {
-    a(ToolDataNBTCache.extra_p,0.023f,0.08f,"追加攻击概率",true,40,1f),
+    a(ToolDataNBTCache.extra_p,0.03f,0.09f,"追加攻击概率",true,40,1f),
     b(ToolDataNBTCache.extra_d,0.12f,0.2f,"追加攻击伤害额外比例",true,20,1000000f),
-    c(ToolDataNBTCache.statDamage1,10f,25f,"面板攻击",false,15,2048f),
-    d(ToolDataNBTCache.statDamage2,0.1f,0.25f,"面板攻击比例",true,10,2f),
+    c(ToolDataNBTCache.statDamage1,6f,18f,"面板攻击",false,15,2048f),
+    d(ToolDataNBTCache.statDamage2,0.1f,0.3f,"面板攻击比例",true,10,20f),
     e(ToolDataNBTCache.vp,0.02f,0.04f,"生命恢复比例",true,5,0.08f),
     f(ToolDataNBTCache.damage1,9,27,"伤害增加",false,15,1000000f),
     g(ToolDataNBTCache.damage2,0.08f,0.15f,"百分比伤害加成",true,15,1000000f),

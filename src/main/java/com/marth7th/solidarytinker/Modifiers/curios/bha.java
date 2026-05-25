@@ -33,8 +33,6 @@ public class bha extends XICModifier implements LootingModifierHook {
     private void LivingHurtEvent(LivingHurtEvent event) {
         if (event.getSource().getEntity() instanceof Player player) {
             List<ItemStack> curio = Curios.getStacks(player);
-            Level level = player.getLevel();
-            BlockPos posA = player.getOnPos();
             for (ItemStack curios : curio) {
                 if (ModifierUtil.getModifierLevel(curios, this.getId()) > 0) {
                     int ModifierLevel = ModifierUtil.getModifierLevel(curios, this.getId());

@@ -3,20 +3,25 @@
   "inputs": [
     {
       "name": "cloudertinker:molten_phantom",
-      "amount": 180
+      "amount": 90
     },
     {
       "name": "solidarytinker:molten_bloodmeat",
-      "amount": 180
+      "amount": 90
     },
     {
       "name": "tconstruct:ender_slime",
       "amount": 500
+    },
+    {
+      "name": "undergarden:virulent_mix_source",
+      "amount": 1000
     }
+
   ],
   "result": {
-    "fluid": "solidarytinker:molten_heavy_armor_steel",
-    "amount": 270
+    "fluid": "solidarytinker:molten_alid",
+    "amount": 180
   },
   "temperature": 1850
 }

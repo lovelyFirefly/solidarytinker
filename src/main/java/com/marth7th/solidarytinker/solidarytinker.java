@@ -44,10 +44,10 @@ public class solidarytinker {
         solidarytinkerItem.ITEMS.register(eventBus);
         solidarytinkerItem.OTHER_ITEM.register(eventBus);
         solidarytinkerItem.ModifiableArmor.register(eventBus);
-        solidarytinkerModifiers.MODIFIERS.register(eventBus);
         solidarytinkerFluid.FLUIDS.register(eventBus);
         solidarytinkerBlock.BLOCK.register(eventBus);
         solidarytinkerEffects.EFFECT.register(eventBus);
+        solidarytinkerModifiers.register(eventBus);
         SolidarytinkerParticle.register(eventBus);
         solidarytinkerSlots.init();
         SolidarytinkerSound.register(eventBus);

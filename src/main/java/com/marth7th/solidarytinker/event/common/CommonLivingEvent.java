@@ -28,10 +28,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -49,9 +46,9 @@ import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -251,7 +248,7 @@ public class CommonLivingEvent {
         var entity = event.getEntity();
         int count = entity.getPersistentData().getInt("corrode_amount");
         if (count > 0) {
-            event.setAmount(event.getAmount() * 1 + count * 0.04f);
+            event.setAmount(event.getAmount() * (1 + count * 0.02f));
         }
     }
 
@@ -559,7 +556,7 @@ public class CommonLivingEvent {
                 data.put(ToolDataNBTCache.kill_stats, killsTag);
                 boolean should=shouldGiveXP(killsTag,entityName);
                 if(should||toolStack.getModifierLevel(new ModifierId("solidarytinker:corruption"))>0){
-                    int point=Math.round(killedEntity.getMaxHealth() /100f);
+                    int point= (int) Math.ceil(killedEntity.getMaxHealth() /100f);
                     data.putInt(ToolDataNBTCache.total_exp,data.getInt(ToolDataNBTCache.total_exp) + point);
                 }
             }
@@ -567,5 +564,50 @@ public class CommonLivingEvent {
     }
     private static boolean shouldGiveXP(CompoundTag tag,String entityName){
         return tag.getInt(entityName) <= 400;
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void playerDeltaDieSound(LivingDeathEvent event){
+        if(event.getEntity() instanceof Player player){
+            if(player.isDeadOrDying()&&!event.isCanceled()){
+                if(ModifierLevel.getTotalArmorModifierlevel(player,solidarytinkerModifiers.LURK_ACTION_STATIC_MODIFIER.getId())>0){
+                    player.level.playSound(null,player.getOnPos(),SolidarytinkerSound.delta_die.get(),SoundSource.PLAYERS,1,1);
+                }
+            }
+        }
+    }
+    @SubscribeEvent
+    public static void scareTick(LivingEvent.LivingTickEvent event) {
+        if (event.getEntity() instanceof PathfinderMob pathfinderMob) {
+            if(pathfinderMob.tickCount%20==0){
+                var tick = pathfinderMob.getPersistentData().getInt("fearfield");
+                if(tick>0){
+                    pathfinderMob.getPersistentData().putInt("fearfield", tick - 1);
+                }
+            }
+        }
+    }
+    @SubscribeEvent
+    public static void afterKill(LivingDeathEvent event) {
+        if (event.getSource().getEntity() instanceof Player player && ModifierLevel.EquipHasModifierlevel(player, solidarytinkerModifiers.DEEP_FEAR_STATIC_MODIFIER.getId())) {
+            var entityList=player.level.getEntitiesOfClass(PathfinderMob.class,player.getBoundingBox().inflate(10));
+            entityList.forEach(e->e.getPersistentData().putInt("fearfield",10));
+        }
+    }
+    @SubscribeEvent
+    public static void fearWeakEvent(LivingHurtEvent event){
+        if(event.getSource().getEntity() instanceof PathfinderMob mob){
+            if(mob.getPersistentData().getInt("fearfield")>0){
+                event.setAmount(event.getAmount() * 0.75f);
+            }
+        }
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void fixRepairInvul(LivingAttackEvent event) {
+        if (event.getSource().getEntity() instanceof Player player) {
+            var item=solidarytinkerItem.perception_rapier.get();
+            if (player.getMainHandItem().is(item)||player.getOffhandItem().is(item)) {
+                event.getEntity().invulnerableTime = 0;
+            }
+        }
     }
 }

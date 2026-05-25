@@ -3,8 +3,8 @@
   "block.solidarytinker.dwarf_block": "白矮星物质块",
   "death.attack.mercurypoisoning": "%1$s 汞中毒而死",
   "death.attack.blade": "%1$s 流血至死",
-  "death.attack.tinker": "%1$s 被死了",
-  "death.attack.tinker.player": "%1$s 被 %2$s 用了了",
+  "death.attack.tinker": "%1$s 被当减速带了",
+  "death.attack.tinker.player": "%1$s 被 %2$s 当减速带了",
   "death.attack.mika_fire_ball.player": "%1$s 被 %2$s 用烈焰弹肘飞了",
   "death.attack.mika_reflect.player": "%1$s 被 %1$s 的魔法反噬致死",
   "effect.solidarytinker.bloodanger": "红温",
@@ -373,6 +373,7 @@
   "key.category.solidarytinker": "solidarytinker",
   "key.solidarytinker.digging_speed": "开拓者工具调速按键",
   "key.solidarytinker.soulge_config": "魂戈配置按键",
+  "key.solidarytinker.waltz_config": "刺剑配置按键",
   "modifier.solidarytinker.yidefuren": "以德服人",
   "modifier.solidarytinker.yidefuren.flavor": "0.1mm超薄护盾",
   "modifier.solidarytinker.yidefuren.description": "右键释放，立刻获得高达1点的伤害吸收，并且获得6秒 * 词条等级的'仁义'期间不会被施加负面药水效果，并且伤害增加50%,冷却时间60秒,在黄心存在的时候会根据已造成的伤害增加黄心，最多150",
@@ -402,6 +403,10 @@
 
   "subtitles.solidarytinker.mika_star_explosion": "未花流星-爆炸",
   "subtitles.solidarytinker.mika_gather": "未花流星-蓄力",
+
+  "subtitles.solidarytinker.lurk": "静默潜行",
+  "subtitles.solidarytinker.delta_die": "玩家:撤离失败",
+
   "item.solidarytinker.core_battery": "核心电池",
   "item.solidarytinker.first_add_item": "车载急救包",
   "item.solidarytinker.electric_batons": "电棍",
@@ -481,7 +486,23 @@
 
   "modifier.solidarytinker.overloadheal": "过量治疗",
   "modifier.solidarytinker.overloadheal.flavor": "要溢出来了",
-  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 30% * 全身该词条等级",
+  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 200% * 全身该词条等级(至高生效2级)",
+
+  "modifier.solidarytinker.deepfear": "深度怖惧",
+  "modifier.solidarytinker.deepfear.flavor": "其不可名状之物，神明亦为之颤抖",
+  "modifier.solidarytinker.deepfear.description":"击杀生物时,另周围10格内所有的生物(除了玩家)恐惧8秒(部分怪物怪物会失去战意,向后退缩并且颤抖),部分boss或低级生物无视此控制效果.\n被恐惧的目标对你的伤害降低20%",
+
+  "modifier.solidarytinker.deathdeclare": "死刑宣告",
+  "modifier.solidarytinker.deathdeclare.flavor": "归于虚无",
+  "modifier.solidarytinker.deathdeclare.description":"击杀生物时候会额外附赠一朵凋灵玫瑰,你对一切非亡灵生物会施加10 * 词条等级秒的凋零III + 词条等级效果,同时对所有生物施加15 * 词条等级秒重伤延滞",
+
+  "modifier.solidarytinker.witherium": "凋灵流动",
+  "modifier.solidarytinker.witherium.flavor": "凋灵的力量在你体内流淌",
+  "modifier.solidarytinker.witherium.description":"穿戴时额外获得30%面板的护甲和韧性加成,增加30%最大生命,每秒恢复2%最大生命.\n免疫凋零药水效果,血量下降到一半时免疫弹射物伤害和爆炸伤害,额外获得33%免伤",
+
+  "modifier.solidarytinker.fresh": "鲜活觉醒",
+  "modifier.solidarytinker.fresh.flavor": "灵魂沙中残存的灵魂，被唤醒了",
+  "modifier.solidarytinker.fresh.description":"该工具会更耐用,减少60%耐久损耗的同时,每秒还会恢复2点耐久",
 
   "item.solidarytinker.alid_ingot": "影袭锭",
   "item.solidarytinker.molten_alid_bucket": "熔融影袭桶",
@@ -493,11 +514,11 @@
 
   "modifier.solidarytinker.lurkaction": "静默行动",
   "modifier.solidarytinker.lurkaction.flavor": "他们不会察觉🤫",
-  "modifier.solidarytinker.lurkaction.description":"穿戴在身上时获得常驻的静默潜行药水效果,期间其他怪物不会主动察觉到你.",
+  "modifier.solidarytinker.lurkaction.description":"穿戴在身上时获得常驻的静默潜行药水效果,期间其他怪物不会主动察觉到你.玩家的移速增加15%。\n当身上有静默潜行效果时,降低35%受到的全部伤害,对魔法伤害则降低50%",
 
   "modifier.solidarytinker.healhysteresis": "重伤延滞",
   "modifier.solidarytinker.healhysteresis.flavor": "你太大意了",
-  "modifier.solidarytinker.healhysteresis.description":"近战命中怪物施加40秒 * 词条等级秒重伤延滞,此效果为强制施加,期间生物无法回血,无法触发[不死]效果,受到的所有伤害增加25%.同时为目标施加目标失明效果",
+  "modifier.solidarytinker.healhysteresis.description":"近战命中怪物施加40秒 * 词条等级秒重伤延滞,抑影和虚弱和失明,此效果为强制施加.重伤延滞期间生物无法回血,无法触发[不死]效果,受到的所有伤害增加25%.",
 
   "modifier.solidarytinker.sharpblade": "锋刃",
   "modifier.solidarytinker.sharpblade.flavor": "一刀一刀燃烧刀",
@@ -602,13 +623,46 @@
   "modifier.solidarytinker.ordinaryessence.flavor": "谁家圣遗物",
   "modifier.solidarytinker.ordinaryessence.description":"你的工具可以击杀怪物来转化其一部分最大生命获得经验,单一生物至多转化400次,当武器达到等级时可以打开其配置界面对其强化词缀,词缀会对武器有各种加成\n工具完成一次完整的左键攻击可以减少1秒技能冷却",
 
-  "modifier.solidarytinker.thorough": "刻骨铭心",
-  "modifier.solidarytinker.thorough.flavor": "我...记得你",
-  "modifier.solidarytinker.thorough.description":"工具会根据杀过的生物数量对接下来的伤害进行增伤,每击杀过1次增伤0.2%,至多生效200%",
+  "modifier.solidarytinker.thorough": "弱者标记",
+  "modifier.solidarytinker.thorough.flavor": "别让shiro知道你是菜逼",
+  "modifier.solidarytinker.thorough.description":"工具会根据杀过的生物数量对接下来的伤害进行增伤,每击杀过1次增伤0.2%,至多生效200%,当击杀次数超过500次将会将其视为弱者,对其附带8%最大生命双穿的额外伤害",
 
   "modifier.solidarytinker.corruption": "堕落",
   "modifier.solidarytinker.corruption.flavor": "寂静",
   "modifier.solidarytinker.corruption.description":"你的刺剑获取经验不再受到击杀累计数量的限制,\n你的工具最大等级+5",
+
+  "modifier.solidarytinker.nikoplay": "沙鹰诅咒",
+  "modifier.solidarytinker.nikoplay.flavor": "是妮可抢走了我的武器",
+  "modifier.solidarytinker.nikoplay.description":"你对怪物正面造成的伤害更高(每级提升20%),但是如果为背身时则有75%概率攻击只造成原25%伤害,判定点积为0.5",
+
+  "modifier.solidarytinker.hunterplay": "猎人",
+  "modifier.solidarytinker.hunterplay.flavor": "你们ECO了,对吧",
+  "modifier.solidarytinker.hunterplay.description":"对身上没有穿着护甲并且重装词条等级低于3的目标造成伤害翻倍",
+
+  "modifier.solidarytinker.vitality": "活力",
+  "modifier.solidarytinker.vitality.flavor": "已王朝",
+  "modifier.solidarytinker.vitality.description":"根据自身的状态会影响最终伤害,基于生命值30%-100%获得额外的伤害提升(至高70%),但是身上每多一个负面状态也会相应的降低10%伤害",
+
+  "modifier.solidarytinker.luckmari": "招财猫",
+  "modifier.solidarytinker.luckmari.flavor": "这个会带来好运",
+  "modifier.solidarytinker.luckmari.description":"刺剑强化所得到的属性的期望值会更高40%",
+
+  "modifier.solidarytinker.thtwe": "游刃有余",
+  "modifier.solidarytinker.thtwe.flavor": "虽然是钢化玻璃拉的丝,但韧性实际上很好",
+  "modifier.solidarytinker.thtwe.description":"作为武器每级增加4点面板攻击,30%攻击速度.护甲则增加2点护甲值和2点韧性\n获得能力升级各一个槽，护甲则获得俩防御槽",
+
+  "modifier.solidarytinker.bonechilling": "钻心剧痛",
+  "modifier.solidarytinker.bonechilling.flavor": "啊啊啊啊不要把这玩意直接接触皮肤",
+  "modifier.solidarytinker.bonechilling.description":"如果全身此词条等级>1,则减少玩家60%受到的治疗,>3则获得持久的凋灵1效果,>5则每隔1秒对玩家造成4点魔法伤害",
+
+  "modifier.solidarytinker.glassprotect": "纤维防护",
+  "modifier.solidarytinker.glassprotect.flavor": "抛开危险性不谈,他的性质还是优秀的",
+  "modifier.solidarytinker.glassprotect.description":"获得常驻的抗火效果并且每隔1秒清除一次火焰\n无视4点以下的来自敌方的伤害/无源的非魔法伤害(无受击判定)\n每隔3秒清除一次身上的任一负面效果,并且获得抗性提升2",
+
+  "modifier.solidarytinker.filament": "游丝",
+  "modifier.solidarytinker.filament.flavor": "我为你唱一曲，如游丝的气息",
+  "modifier.solidarytinker.filament.description":"对生物造成完整攻击时候,会在其体内留下玻璃纤维,使其获得等同于词条等级的凋零效果\n基于耐久的百分比增幅武器的基础伤害(不是总伤害),总耐久百分比越多增伤越高,至多100%",
+
 
   "perception.affix.extra_p": "追加穿甲攻击触发率",
   "perception.affix.extra_d": "追加穿甲攻击的伤害",

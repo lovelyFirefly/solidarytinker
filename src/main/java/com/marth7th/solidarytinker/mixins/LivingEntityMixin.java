@@ -2,6 +2,7 @@ package com.marth7th.solidarytinker.mixins;
 
 import com.marth7th.solidarytinker.Modifiers.armor.AbsoluteJustice;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
+import com.marth7th.solidarytinker.register.solidarytinkerEffects;
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -9,6 +10,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,6 +33,8 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
     private static final EntityDataAccessor<Boolean> HAS_STAGNATION = SynchedEntityData.defineId(LivingEntityMixin.class, EntityDataSerializers.BOOLEAN);
 
     @Shadow public abstract float getMaxHealth();
+
+    @Shadow public abstract boolean hasEffect(MobEffect pEffect);
 
     public LivingEntityMixin(EntityType<?> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);

@@ -50,7 +50,7 @@ public class PerceptionRapier extends ModifiableItem {
         }
         if (target.isAlive()) {
             if (!player.level.isClientSide) {
-                WaltzManager.start(player, target);
+                WaltzManager.start(player, target,8);
             }
             var sight = player.getViewVector(1.0F).reverse().scale(1.5f);
             player.setDeltaMovement(new Vec3(sight.x, 0, sight.z));
@@ -84,20 +84,18 @@ public class PerceptionRapier extends ModifiableItem {
             if (isSelected) {
                 ToolStack tool = ToolStack.from(stack);
                 session.tick(player, (ServerLevel) worldIn, tool);
-
                 if (session.isFinished()) {
                     player.heal(player.getMaxHealth() * 0.05f * session.attackCount);
                     WaltzManager.terminate(player);
                 }
             }
-            return;
-        }
-
-        ToolStack tool = ToolStack.from(stack);
-        session.tick(player, (ServerLevel) worldIn, tool);
-        if (session.isFinished()) {
-            player.heal(player.getMaxHealth() * 0.05f * session.attackCount);
-            WaltzManager.terminate(player);
+        } else {
+            ToolStack tool = ToolStack.from(stack);
+            session.tick(player, (ServerLevel) worldIn, tool);
+            if (session.isFinished()) {
+                player.heal(player.getMaxHealth() * 0.05f * session.attackCount);
+                WaltzManager.terminate(player);
+            }
         }
     }
 

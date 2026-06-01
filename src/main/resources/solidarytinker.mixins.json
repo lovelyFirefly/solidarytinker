@@ -12,7 +12,6 @@
     "LivingEntityMixin",
     "MobMixin",
     "ToolAttackUtilMixin",
-    "WolfMixin",
     "TargetDummyEntityMixin"
   ],
   "client": [

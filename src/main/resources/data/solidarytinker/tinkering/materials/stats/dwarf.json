@@ -25,6 +25,7 @@
       "melee_damage": 5.0
     },
     "tconstruct:maille": {},
+    "tconstruct:shield_core": {},
     "tconstruct:plating_helmet": {
       "armor": 4.0,
       "durability": 750,

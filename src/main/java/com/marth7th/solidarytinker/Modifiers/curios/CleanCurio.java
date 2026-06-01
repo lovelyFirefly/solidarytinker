@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
+import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
 import net.minecraft.world.effect.MobEffect;
@@ -27,17 +28,13 @@ public class CleanCurio extends XICModifier {
 
     private void onPlayerTick(LivingEvent.LivingTickEvent event) {
         if (event.getEntity() instanceof Player player) {
-            List<ItemStack> curio = ToolUtils.Curios.getStacks(player);
-            for (ItemStack curios : curio) {
-                if (ModifierUtil.getModifierLevel(curios, this.getId()) > 0) {
-                    Collection<MobEffectInstance> harmeffect = player.getActiveEffects();
-                    for (int i = 0; i < harmeffect.size(); i++) {
-                        MobEffectInstance effect = harmeffect.stream().toList().get(i);
-                        MobEffect mobEffect = effect.getEffect();
-                        if (mobEffect.getCategory() != MobEffectCategory.BENEFICIAL) {
-                            player.removeEffect(mobEffect);
-                        }
-                    }
+            if (ModifierLevel.curioModifierLevel(player, this.getId()) > 0) {
+                List<MobEffect> toRemove = player.getActiveEffects().stream()
+                        .map(MobEffectInstance::getEffect)
+                        .filter(effect -> effect.getCategory() == MobEffectCategory.HARMFUL)
+                        .toList();
+                for (MobEffect effect : toRemove) {
+                    player.removeEffect(effect);
                 }
             }
         }

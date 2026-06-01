@@ -16,9 +16,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.ItemStackedOnOtherEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
+import net.minecraftforge.event.entity.living.LootingLevelEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+import slimeknights.tconstruct.tools.data.ModifierIds;
 
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 
@@ -73,6 +77,18 @@ public class ModifierSubEvent {
                 player.sendSystemMessage(Component.literal("已重置该刺剑的全部属性"));
             }
             event.setCanceled(true);
+        }
+    }
+    @SubscribeEvent
+    public static void onLootingLevel(LootingLevelEvent event) {
+        var source=event.getDamageSource();
+        int currentLoot=event.getLootingLevel();
+        if(source!=null&&source.getEntity() instanceof Player player){
+            var bhaLevel=ModifierLevel.curioModifierLevel(player,new ModifierId("solidarytinker:bha"));
+            if(ModifierLevel.curioModifierLevel(player,new ModifierId("solidarytinker:bha"))>0){
+                currentLoot+=bhaLevel * 5;
+            }
+            event.setLootingLevel(currentLoot);
         }
     }
 }

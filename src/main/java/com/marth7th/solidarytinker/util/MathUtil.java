@@ -31,4 +31,7 @@ public class MathUtil {
     public static UUID UUIDFromSlot(EquipmentSlot slot, ModifierId modifierId){
         return UUID.nameUUIDFromBytes((slot.getName() +modifierId.toString()).getBytes(StandardCharsets.UTF_8));
     }
+    public static UUID UUIDFromString(String s){
+        return UUID.nameUUIDFromBytes(s.getBytes(StandardCharsets.UTF_8));
+    }
 }

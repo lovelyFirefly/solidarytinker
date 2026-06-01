@@ -19,7 +19,7 @@ public class NeverEnd extends NoLevelsModifier implements EnchantmentModifierHoo
 
     @Override
     public int updateEnchantmentLevel(IToolStackView tool, ModifierEntry modifierEntry, Enchantment enchantment, int level) {
-        int bonus = modifierEntry.getLevel()* 2;
+        int bonus = modifierEntry.getLevel()* 5;
         if (bonus>0&&(enchantment== Enchantments.MOB_LOOTING||enchantment==Enchantments.BLOCK_FORTUNE)){
             level+=bonus;
         }
@@ -28,7 +28,7 @@ public class NeverEnd extends NoLevelsModifier implements EnchantmentModifierHoo
 
     @Override
     public void updateEnchantments(IToolStackView tool, ModifierEntry modifierEntry, Map<Enchantment, Integer> map) {
-        int bonus = modifierEntry.getLevel()* 2;
+        int bonus = modifierEntry.getLevel()* 5;
         if (bonus>0){
             EnchantmentModifierHook.addEnchantment(map, Enchantments.BLOCK_FORTUNE,bonus);
             EnchantmentModifierHook.addEnchantment(map, Enchantments.MOB_LOOTING,bonus);

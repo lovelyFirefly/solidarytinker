@@ -7,7 +7,8 @@ public enum DamageSourceColorEnum {
     EXTRA_RAPIER(0XFFffc4f0,"extra_rapier"),
     RAPIER(0xFFd1ff8b, "rapier"),
     MIKA_SWORD(0xFFd79dff, "mika_sword"),
-    MIKA(0xFFd79dff, "mika_fire_ball");
+    MIKA(0xFFd79dff, "mika_fire_ball"),
+    STAR_DRAGON(0x1100ff, "star_dragon_hit");
 
     @Getter
     private final int color;

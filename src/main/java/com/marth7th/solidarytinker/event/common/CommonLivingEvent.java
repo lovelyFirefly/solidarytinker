@@ -45,6 +45,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
+import slimeknights.tconstruct.library.tools.item.ModifiableItem;
+import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
@@ -438,6 +440,7 @@ public class CommonLivingEvent {
                 var modifierID = solidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId();
                 if (ModifierLevel.getTotalArmorModifierlevel(player, modifierID) > 0) {
                     for (ItemStack armor : player.getInventory().armor) {
+                        if(armor.isEmpty()||!(armor.getItem()instanceof ModifiableArmorItem))continue;
                         var view = ToolStack.from(armor);
                         int currentModifierLevel = view.getModifierLevel(modifierID);
                         if (currentModifierLevel == 0) continue;

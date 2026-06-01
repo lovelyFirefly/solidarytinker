@@ -1,7 +1,6 @@
 package com.marth7th.solidarytinker.register;
 
 import com.marth7th.solidarytinker.Modifiers.Both.*;
-import com.marth7th.solidarytinker.Modifiers.CrazyDog;
 import com.marth7th.solidarytinker.Modifiers.Tool.*;
 import com.marth7th.solidarytinker.Modifiers.armor.*;
 import com.marth7th.solidarytinker.Modifiers.battle.Uncategorized.Pilgrimage;
@@ -85,7 +84,6 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Wtf> WTF_STATIC_MODIFIER = COMMON_MODIFIERS.register("wtf", Wtf::new);
     public static final StaticModifier<StartEnd> START_END_STATIC_MODIFIER = COMMON_MODIFIERS.register("startend", StartEnd::new);
     public static final StaticModifier<Hve> HVE_STATIC_MODIFIER = COMMON_MODIFIERS.register("hve", Hve::new);
-    public static final StaticModifier<CrazyDog> CRAZY_DOG_STATIC_MODIFIER = COMMON_MODIFIERS.register("crazydog", CrazyDog::new);
     public static final StaticModifier<AnymoreMode> ANYMORE_MODE_STATIC_MODIFIER = COMMON_MODIFIERS.register("anymoremode", AnymoreMode::new);
     public static final StaticModifier<OverloadBurn> OVERLOAD_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("overloadburn", OverloadBurn::new);
     public static final StaticModifier<ExtraBurn> EXTRA_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("extraburn", ExtraBurn::new);

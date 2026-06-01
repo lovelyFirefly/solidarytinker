@@ -121,7 +121,7 @@
   "material.solidarytinker.extremelycoldsteel.encyclopedia": "好冷啊",
   "material.solidarytinker.extremelycoldsteel.flavor": "冷锻的材料,质地较脆",
   "material.solidarytinker.icefantasy": "墨冰",
-  "material.solidarytinker.icefantasy.encyclopedia": "墨冰是谁？\n不是☀🦄sensei吗",
+  "material.solidarytinker.icefantasy.encyclopedia": "纯粹的数值与机制",
   "material.solidarytinker.icefantasy.flavor": "又有谁曾去了解冻洋深处掩盖千年的秘密呢",
   "material.solidarytinker.kemomimi": "kemo33",
   "material.solidarytinker.kemomimi.encyclopedia": "一只可爱的狐",
@@ -162,8 +162,12 @@
   "modifier.solidarytinker.cleancurio.description": "今天也要元气满满",
   "modifier.solidarytinker.cleancurio.flavor": "免疫除正面效果以外的所有效果的施加,同时身上每有一种正面效果,受到伤害降低6%,至高降低60%",
   "modifier.solidarytinker.coldfetters": "弗雷尔卓德血脉",
-  "modifier.solidarytinker.coldfetters.description": "你周围有怪物时候，部分怪物在你跳一跳3下后有概率会选择和你组队，但是有78%几率会背刺你\n你每隔3秒会获得一面寒霜护盾，当伤害高于自身生命20%时候会破碎并且抵消这次伤害的90%，如果低于则免疫",
+  "modifier.solidarytinker.coldfetters.description": "你周围有怪物时候，部分怪物在你跳一跳3下后有概率会选择和你组队，但是有78%几率会背刺你\n你每隔3秒会获得一面寒霜护盾，当伤害高于自身生命20%时候会破碎并且抵消这次伤害，如果低于则免疫",
   "modifier.solidarytinker.coldfetters.flavor": "那还说啥了兄弟",
+
+  "modifier.solidarytinker.coldshield": "霜结护盾",
+  "modifier.solidarytinker.coldshield.description": "你每隔10秒会获得两面寒霜护盾，当伤害高于自身生命20%时候会破碎并且抵消这次伤害,如果低于则免疫",
+  "modifier.solidarytinker.coldshield.flavor": "持续伤害的克星",
 
 
   "modifier.solidarytinker.collapse": "焱御",
@@ -229,9 +233,15 @@
   "modifier.solidarytinker.extremelycold": "极寒",
   "modifier.solidarytinker.extremelycold.description": "攻击会有10%概率对目标施加减速效果,如果目标已经有减速效果则百分百在原有基础上延长10秒。",
   "modifier.solidarytinker.extremelycold.flavor": "凛冬将至",
+
+
+
   "modifier.solidarytinker.fluxarmor": "通量装甲",
-  "modifier.solidarytinker.fluxarmor.description": "身着4件时,消耗全身每件电量抵挡伤害,每200点电量抵挡1点实际伤害,至多抵挡原伤害92.5%,如果当前电量不足以抵挡此次伤害则免伤效果降低至50%且清空电量",
-  "modifier.solidarytinker.fluxarmor.flavor": "通量防御开启",
+  "modifier.solidarytinker.fluxarmor.description": "•身上每穿着一件,则在原有的基础上减免55%的伤害\n•每减免一点伤害需要200FE,该数值在护甲后结算\n•全身四件会分摊总电量消耗\n•如果此件护甲的电量不足以分摊这次伤害,则此件免伤减半,没有电量则完全不抵抗",
+  "modifier.solidarytinker.fluxarmor.flavor": "CTI科技震撼人心",
+
+
+
   "modifier.solidarytinker.fluxshot": "通量射击",
   "modifier.solidarytinker.fluxshot.description": "每次消耗100Fe来代替消耗箭矢",
   "modifier.solidarytinker.fluxshot.flavor": "化能源为箭矢",
@@ -261,7 +271,7 @@
   "modifier.solidarytinker.mercurypoisoning.flavor": "来尝一口",
 
   "modifier.solidarytinker.neverend": "反击",
-  "modifier.solidarytinker.neverend.description": "[被动效果]被攻击的目标如果生命值超过其最大生命50%,则你对其造成伤害提升100%.获得每级2时运2抢夺",
+  "modifier.solidarytinker.neverend.description": "[被动效果]被攻击的目标如果生命值超过其最大生命50%,则你对其造成伤害提升100%.获得每级5时运5抢夺",
   "modifier.solidarytinker.neverend.flavor": "现在正是反击的时刻",
 
   "modifier.solidarytinker.reliable": "统御",
@@ -683,6 +693,10 @@
   "modifier.solidarytinker.filament": "游丝",
   "modifier.solidarytinker.filament.flavor": "我为你唱一曲，如游丝的气息",
   "modifier.solidarytinker.filament.description":"对生物造成完整攻击时候,会在其体内留下玻璃纤维,使其获得等同于词条等级的凋零效果\n基于耐久的百分比增幅武器的基础伤害(不是总伤害),总耐久百分比越多增伤越高,至多100%",
+
+  "modifier.solidarytinker.ether": "伊瑟尔",
+  "modifier.solidarytinker.ether.flavor": "舍命奉陪,抵不过天公不作美",
+  "modifier.solidarytinker.ether.description":"•每级增加50点基础生命\n•每隔1秒清除掉一个负面药水效果\n•佩戴时可以创造飞行\n•额外减免10%来自摄魂/破魔的额外伤害",
 
   "perception.affix.extra_p": "追加穿甲攻击触发率",
   "perception.affix.extra_d": "追加穿甲攻击的伤害",

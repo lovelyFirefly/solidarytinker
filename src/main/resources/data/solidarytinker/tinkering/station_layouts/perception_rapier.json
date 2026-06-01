@@ -30,7 +30,7 @@
       "x": 25,
       "y": 46,
       "filter": {
-        "item": "tconstruct:small_blade"
+        "item": "solidarytinker:perception_core"
       }
     },
     {
@@ -39,7 +39,7 @@
       "x": 45,
       "y": 26,
       "filter": {
-        "item": "solidarytinker:perception_core"
+        "item": "tconstruct:small_blade"
       }
     },
     {

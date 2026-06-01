@@ -30,7 +30,6 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 @Mixin(value = LivingEntity.class ,priority = 10086)
 public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKiller {
     @Shadow @Final private static EntityDataAccessor<Float> DATA_HEALTH_ID;
-    private static final EntityDataAccessor<Boolean> HAS_STAGNATION = SynchedEntityData.defineId(LivingEntityMixin.class, EntityDataSerializers.BOOLEAN);
 
     @Shadow public abstract float getMaxHealth();
 
@@ -42,13 +41,6 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
     @Unique
     private Player solidarytinker$lastSoulgeHurtPlayer;
 
-    @Inject(method = "hurt",at = @At(value = "HEAD"))
-    private void setSoulgeKiller(DamageSource pSource, float pAmount, CallbackInfoReturnable<Boolean> cir){
-        var attacker=pSource.getEntity();
-        if(attacker instanceof Player player){
-            solidarytinker$lastSoulgeHurtPlayer =player;
-        }
-    }
     @Inject(method = "setHealth",at = @At("HEAD"), cancellable = true)
     private void setHealth(float pHealth, CallbackInfo ci){
         LivingEntity living=(LivingEntity)(Object) this;
@@ -83,11 +75,18 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
             ci.cancel();
         }
     }
+    @Unique
+    @Override
+    public void solidarytinker$setLastSoulgeHurtPlayer(Player player) {
+        solidarytinker$lastSoulgeHurtPlayer=player;
+    }
 
     @Unique
     @Override
     public Player solidarytinker$getLastSoulgeHurtPlayer() {
         return solidarytinker$lastSoulgeHurtPlayer;
     }
+
+
 
 }

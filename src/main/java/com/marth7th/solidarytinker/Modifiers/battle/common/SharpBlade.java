@@ -28,7 +28,7 @@ public class SharpBlade extends Modifier implements MeleeHitModifierHook {
         }
         if(target.hasEffect(solidarytinkerEffects.blade.get())){
             target.invulnerableTime=0;
-            target.hurt(DamageSource.indirectMagic(attacker,null),attacker.getMaxHealth() * 0.2f * modifierLevel);
+            target.hurt(DamageSource.indirectMagic(attacker,null),attacker.getMaxHealth() * 0.4f * modifierLevel);
         }
     }
 }

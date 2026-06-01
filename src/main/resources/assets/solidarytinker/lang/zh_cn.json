@@ -5,6 +5,10 @@
   "death.attack.blade": "%1$s 流血至死",
   "death.attack.tinker": "%1$s 被当减速带了",
   "death.attack.tinker.player": "%1$s 被 %2$s 当减速带了",
+  "death.attack.repair": "%1$s 被刺剑华丽斩杀",
+  "death.attack.repair.player": "%1$s 被 %2$s使用刺剑华丽斩杀",
+  "death.attack.extra_repair": "%1$s 被刺剑额外伤害致死",
+  "death.attack.extra_repair.player": "%1$s 被 %2$s使用刺剑额外伤害致死",
   "death.attack.mika_fire_ball.player": "%1$s 被 %2$s 用烈焰弹肘飞了",
   "death.attack.mika_reflect.player": "%1$s 被 %1$s 的魔法反噬致死",
   "effect.solidarytinker.bloodanger": "红温",
@@ -51,10 +55,12 @@
   "item.solidarytinker.perception_rapier.description": "一种轻快的进阶武器,其内部的感知宝石可以牢牢的记住你的敌人,其内部界面可以打开,可消耗经验颗粒进行强化词缀",
   "item.solidarytinker.perception_core": "感知宝石",
   "stat.solidarytinker.perception_core": "感知宝石",
-  "tool_stat.solidarytinker.perception_count": "感知数量",
-  "tool_stat.solidarytinker.core_battery.perception_count.description": "此工具对特定生物最大计量数量",
+  "tool_stat.solidarytinker.perception_count": "斩击数量",
+  "tool_stat.solidarytinker.core_battery.perception_count.description": "此工具的连斩次数",
   "tool_stat.solidarytinker.max_level": "最大等级",
-  "tool_stat.solidarytinker.core_battery.max_level.description": "此工具通关击杀累计的最大感知等级",
+  "tool_stat.solidarytinker.core_battery.max_level.description": "此工具通过击杀累计的最大感知等级",
+  "tool_stat.solidarytinker.perception_cooldown": "冷却时长",
+  "tool_stat.solidarytinker.core_battery.perception_cooldown.description": "此工具的技能冷却时长",
   "item.solidarytinker.perception_gem": "感知宝石",
 
   "item.solidarytinker.soulge": "魂戈",
@@ -170,7 +176,7 @@
 
 
   "modifier.solidarytinker.corrode": "侵蚀",
-  "modifier.solidarytinker.corrode.description": "攻击和箭矢会对目标施加持续的腐蚀层数,每层腐蚀增加目标收到的2%伤害,至高叠加200层,当层数达到50层时候目标受到的所有伤害穿透护甲,词条等级会增加单次施加的层数.目标每隔10秒消散一层",
+  "modifier.solidarytinker.corrode.description": "攻击和箭矢会对目标施加持续的腐蚀层数,每层腐蚀增加目标收到的2%伤害,至高叠加200层,当层数达到50层时候目标受到的所有伤害穿透护甲,词条等级会增加单次施加的层数.目标每隔10秒消散一层.你击杀的目标的胆囊掉落数量提升4倍",
   "modifier.solidarytinker.corrode.flavor": "似乎和酸液作用相似",
   "modifier.solidarytinker.crcs": "风雨无阻",
   "modifier.solidarytinker.crcs.description": "让你不再依赖于水,可以自由冲刺,并且手上持有时完全免疫摔落伤害",
@@ -315,9 +321,14 @@
   "modifier.solidarytinker.swell": "暴涨",
   "modifier.solidarytinker.swell.description": "伤害吸收点数小于最大生命2倍时候每次攻击额外提升黄心数量 * 0.5 *等级点伤害,如果伤害吸收点数大于最大生命2倍则这个效果翻倍",
   "modifier.solidarytinker.swell.flavor": "长期注射药物导致的",
+
   "modifier.solidarytinker.swift": "迅捷",
   "modifier.solidarytinker.swift.description": "你知道我要说什么",
-  "modifier.solidarytinker.swift.flavor": "增加70%的攻击速度每级，但是面板攻击会被降低到30%，并且受伤了会随机传送",
+  "modifier.solidarytinker.swift.flavor": "每级增加70%的面板攻击速度",
+
+  "modifier.solidarytinker.swiftarmor": "迅捷",
+  "modifier.solidarytinker.swiftarmor.description": "像一只受惊的哈基米",
+  "modifier.solidarytinker.swiftarmor.flavor": "身上有迅捷药水效果时20%概率免疫伤害\n获得常驻的抗性提升1和生命恢复2",
 
 
   "modifier.solidarytinker.test": "清除",
@@ -328,9 +339,7 @@
   "modifier.solidarytinker.thefood.flavor": "出得厅堂下得厨房",
   "modifier.solidarytinker.tooltip.storedenergy": "能量存储",
   "modifier.solidarytinker.tooltip.storedenergy": "当前能量存储",
-  "modifier.solidarytinker.uncannyvalley": "恐怖谷效应/可爱谷效应",
-  "modifier.solidarytinker.uncannyvalley.description": "在4*词条等级范围内如果有玩家,则会对其持续提供生命恢复效果,如果有生物则会对其施加凋零效果",
-  "modifier.solidarytinker.uncannyvalley.flavor": "人称移动信标",
+
   "modifier.solidarytinker.voraciousfox": "贪吃狐",
   "modifier.solidarytinker.voraciousfox.description": "攻击额外附加受运气影响的魔法伤害,提升等级会提升比例（每级提升10%自身生命上限）",
   "modifier.solidarytinker.voraciousfox.flavor": "啊呜啊呜",
@@ -591,6 +600,18 @@
   "modifier.solidarytinker.overloadburn.flavor": "外骨骼启动",
   "modifier.solidarytinker.overloadburn.description":"开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率,燃烧效率的开平方会转化为独立伤害乘区再次提高你的魂戈单头模式伤害",
 
+  "modifier.solidarytinker.chasing_shadow": "逐影",
+  "modifier.solidarytinker.chasing_shadow.flavor": "挂！",
+  "modifier.solidarytinker.chasing_shadow.description":"你的刺剑攻击在主目标死亡会切换到周围10格内最近的生物(不会锁定玩家)",
+
+  "modifier.solidarytinker.verdict": "裁决",
+  "modifier.solidarytinker.verdict.flavor": "我的心会做出判决!",
+  "modifier.solidarytinker.verdict.description":"刺剑单次攻击次数变为12次,技能CD增加24秒",
+
+  "modifier.solidarytinker.comfortablehold": "适人握持",
+  "modifier.solidarytinker.comfortablehold.flavor": "用起来更顺手了",
+  "modifier.solidarytinker.comfortablehold.description":"你的刺剑斩击间隔减半,并且必定为全额攻击",
+
   "item.solidarytinker.mika_ingot": "未花锭",
   "item.solidarytinker.molten_mika_bucket": "熔融未花桶",
   "fluid.solidarytinker.molten_mika": "熔融未花",
@@ -633,11 +654,11 @@
 
   "modifier.solidarytinker.nikoplay": "沙鹰诅咒",
   "modifier.solidarytinker.nikoplay.flavor": "是妮可抢走了我的武器",
-  "modifier.solidarytinker.nikoplay.description":"你对怪物正面造成的伤害更高(每级提升20%),但是如果为背身时则有75%概率攻击只造成原25%伤害,判定点积为0.5",
+  "modifier.solidarytinker.nikoplay.description":"你对怪物正面造成的伤害更高(每级提升70%),但是如果为背身时则有75%概率攻击只造成原25%伤害,判定点积为0.5",
 
   "modifier.solidarytinker.hunterplay": "猎人",
   "modifier.solidarytinker.hunterplay.flavor": "你们ECO了,对吧",
-  "modifier.solidarytinker.hunterplay.description":"对身上没有穿着护甲并且重装词条等级低于3的目标造成伤害翻倍",
+  "modifier.solidarytinker.hunterplay.description":"检测目标三项指标\n•没穿着任何装备,伤害翻倍\n•重装词条小于3级,伤害提升50%\n总护甲值＜10,伤害额外再提升25%",
 
   "modifier.solidarytinker.vitality": "活力",
   "modifier.solidarytinker.vitality.flavor": "已王朝",
@@ -662,7 +683,6 @@
   "modifier.solidarytinker.filament": "游丝",
   "modifier.solidarytinker.filament.flavor": "我为你唱一曲，如游丝的气息",
   "modifier.solidarytinker.filament.description":"对生物造成完整攻击时候,会在其体内留下玻璃纤维,使其获得等同于词条等级的凋零效果\n基于耐久的百分比增幅武器的基础伤害(不是总伤害),总耐久百分比越多增伤越高,至多100%",
-
 
   "perception.affix.extra_p": "追加穿甲攻击触发率",
   "perception.affix.extra_d": "追加穿甲攻击的伤害",

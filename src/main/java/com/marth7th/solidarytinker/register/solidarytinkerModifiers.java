@@ -42,9 +42,9 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<DeepOceanProtect> DEEPOCEANPROTECT_STATIC_MODIFIER = COMMON_MODIFIERS.register("deepoceanprotect", DeepOceanProtect::new);   //深海加护
     public static final StaticModifier<TheFood> THEFOOD_STATIC_MODIFIER = COMMON_MODIFIERS.register("thefood", TheFood::new);   //厨神
     public static final StaticModifier<InHeart> INHEART_STATIC_MODIFIER = COMMON_MODIFIERS.register("inheart", InHeart::new);   //本心
-    public static final StaticModifier<RemoveRadition> REMOVERADITION_STATIC_MODIFIER = COMMON_MODIFIERS.register("removeradition", RemoveRadition::new);   //变辐侠
+    public static final StaticModifier<RemoveRadition> REMOVERADITION_STATIC_MODIFIER = COMMON_MODIFIERS.register("removeradition", RemoveRadition::new);//变辐侠
     public static final StaticModifier<Clean> CLEAN_STATIC_MODIFIER = COMMON_MODIFIERS.register("clean", Clean::new);   //净化
-    public static final StaticModifier<UncannyValley> UNCANNYVALLEY_STATIC_MODIFIER = COMMON_MODIFIERS.register("uncannyvalley", UncannyValley::new);   //恐怖谷效应
+    public static final StaticModifier<UncannyValley> UNCANNYVALLEY_STATIC_MODIFIER = COMMON_MODIFIERS.register("uncannyvalley", UncannyValley::new);//恐怖谷效应
     public static final StaticModifier<AngelFox> ANGELFOX_STATIC_MODIFIER = COMMON_MODIFIERS.register("angelfox", AngelFox::new);   //天使狐
     public static final StaticModifier<VoraciousFox> VORACIOUSFOX_STATIC_MODIFIER = COMMON_MODIFIERS.register("voraciousfox", VoraciousFox::new);   //贪吃狐
     public static final StaticModifier<ExperienceKiller> EXPRIENCEKILLER_STATIC_MODIFIER = COMMON_MODIFIERS.register("experiencekiller", ExperienceKiller::new);   //经验杀手
@@ -53,7 +53,7 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Ignore> IGNORE_STATIC_MODIFIER = COMMON_MODIFIERS.register("ignore", Ignore::new);   //无视
     public static final StaticModifier<Swell> SWELL_STATIC_MODIFIER = COMMON_MODIFIERS.register("swell", Swell::new);   //膨胀
     public static final StaticModifier<Corrode> CORRODE_STATIC_MODIFIER = COMMON_MODIFIERS.register("corrode", Corrode::new);   //侵蚀
-    public static final StaticModifier<Elasticity> ELASTICITY_STATIC_MODIFIER = COMMON_MODIFIERS.register("elasticity", Elasticity::new);   //弹性
+    public static final StaticModifier<Elasticity> ELASTICITY_STATIC_MODIFIER = COMMON_MODIFIERS.register("elasticity", Elasticity::new);//弹性
     public static final StaticModifier<Release> RELEASE_STATIC_MODIFIER = COMMON_MODIFIERS.register("release", Release::new);   //弹性
     public static final StaticModifier<SeaBless> SEABLESS_STATIC_MODIFIER = COMMON_MODIFIERS.register("seabless", SeaBless::new);   //海神赐福
     public static final StaticModifier<Riptide> RIPTIDE_STATIC_MODIFIER = COMMON_MODIFIERS.register("riptide", Riptide::new);   //激流
@@ -66,6 +66,7 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Lightningbolt> LIGHTNINGBOLT_STATIC_MODIFIER = COMMON_MODIFIERS.register("lightningbolt", Lightningbolt::new);   //引雷
     public static final StaticModifier<test> TEST_STATIC_MODIFIER = COMMON_MODIFIERS.register("test", test::new);   //测试
     public static final StaticModifier<Swift> Swift = COMMON_MODIFIERS.register("swift", Swift::new);   //迅捷
+    public static final StaticModifier<SwiftArmor> SWIFT_ARMOR_STATIC_MODIFIER = COMMON_MODIFIERS.register("swiftarmor", SwiftArmor::new);   //迅捷
     public static final StaticModifier<HighCa> HighCa = COMMON_MODIFIERS.register("highca", HighCa::new);   //迅捷
     public static final StaticModifier<Pilgrimage> pilgrimage = COMMON_MODIFIERS.register("pilgrimage", Pilgrimage::new);
     public static final StaticModifier<ArmorCoating> armorcoating = COMMON_MODIFIERS.register("armorcoating", ArmorCoating::new);
@@ -128,6 +129,9 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Modifier> BONE_CHILLING_STATIC_MODIFIER = COMMON_MODIFIERS.register("bonechilling", Modifier::new);
     public static final StaticModifier<GlassProtect> GLASS_PROTECT_STATIC_MODIFIER = COMMON_MODIFIERS.register("glassprotect", GlassProtect::new);
     public static final StaticModifier<Filament> FILAMENT_STATIC_MODIFIER = COMMON_MODIFIERS.register("filament", Filament::new);
+    public static final StaticModifier<NoLevelsModifier> CHASING_SHADOW = COMMON_MODIFIERS.register("chasing_shadow", NoLevelsModifier::new);
+    public static final StaticModifier<NoLevelsModifier> comfortablehold = COMMON_MODIFIERS.register("comfortablehold", NoLevelsModifier::new);
+    public static final StaticModifier<NoLevelsModifier> VERDICT = COMMON_MODIFIERS.register("verdict", NoLevelsModifier::new);
     public static void register(IEventBus bus){
         COMMON_MODIFIERS.register(bus);
         if(ModloadCotext.isLoadedL2){

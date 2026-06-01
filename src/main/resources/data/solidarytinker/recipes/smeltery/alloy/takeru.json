@@ -16,17 +16,17 @@
       "amount": 500
     },
     {
-      "name": "tinkerscalibration:moltenwitherium",
+      "name": "solidarytinker:molten_bloodmeat",
       "amount": 180
     },
     {
-      "name": "tinkers_thinking:molten_chlorophyte",
-      "amount": 180
+      "name": "cherrytinker:molten_cherrygem",
+      "amount": 200
     }
   ],
   "result": {
     "fluid": "solidarytinker:molten_takeru",
-    "amount": 90
+    "amount": 180
   },
-  "temperature": 650
+  "temperature": 950
 }

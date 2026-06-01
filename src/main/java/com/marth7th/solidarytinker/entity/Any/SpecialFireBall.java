@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.entity.Any;
 
+import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import lombok.Getter;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +30,7 @@ public class SpecialFireBall extends SmallFireball {
     protected void onHit(HitResult pResult) {
         super.onHit(pResult);
         if (!this.level.isClientSide) {
-            level.playSound(null, this.getOnPos(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1, 1);
+            level.playSound(null, this.getOnPos(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.6f, 1);
             if(this.getLevel() instanceof ServerLevel serverLevel){
                 serverLevel.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.5f, this.getZ(), 2, 0, 0, 0, 0);
             }
@@ -53,9 +54,9 @@ public class SpecialFireBall extends SmallFireball {
             Entity entity1 = this.getOwner();
             if(entity1==null)return;
             if(entity==entity1)return;
-            DamageSource mikaFireBall=new EntityDamageSource("mika_fire_ball",this.getOwner()).bypassArmor();
+            if(!(entity1 instanceof LivingEntity living))return;
             entity.invulnerableTime=0;
-            entity.hurt(mikaFireBall, causeDamage);
+            entity.hurt(STDamageSource.mikaFireBall(living), causeDamage);
         }
     }
 }

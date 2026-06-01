@@ -12,7 +12,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 public class Reliable extends NoLevelsModifier implements MeleeDamageModifierHook{
     @Override
     public int getPriority() {
-        return 10;
+        return 100;
     }
 
     @Override

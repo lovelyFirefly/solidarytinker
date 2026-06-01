@@ -1,11 +1,11 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
+import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.util.MathUtil;
 import com.marth7th.solidarytinker.util.SpecialLoot;
 import com.marth7th.solidarytinker.util.ToolDataNBTCache;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -24,12 +24,16 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 
 public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifierHook , MeleeDamageModifierHook , ToolStatsModifierHook , AttributesModifierHook {
+    private static final Map<UUID, Float> ATTACK_DAMAGE_CACHE = new ConcurrentHashMap<>();
     @Override
     public int getPriority() {
-        return 105;
+        return 98;
     }
 
     @Override
@@ -39,20 +43,37 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        var data=tool.getPersistentData();
-        if(context.isFullyCharged()){
-            int currentCooldown=data.getInt(ToolDataNBTCache.COOL_DOWN);
-            if(currentCooldown==1){
-                data.putInt(ToolDataNBTCache.COOL_DOWN,0);
+        var data = tool.getPersistentData();
+        var target = context.getLivingTarget();
+        var attacker = context.getPlayerAttacker();
+        if (target == null || attacker == null) return;
+        Float boxedDamage = ATTACK_DAMAGE_CACHE.remove(attacker.getUUID());
+        float cachedDamage = (boxedDamage != null) ? boxedDamage : 0.0f;
+        if (context.isFullyCharged()) {
+            int currentCooldown = data.getInt(ToolDataNBTCache.COOL_DOWN);
+            if (currentCooldown == 1) {
+                data.putInt(ToolDataNBTCache.COOL_DOWN, 0);
+            } else {
+                data.putInt(ToolDataNBTCache.COOL_DOWN, currentCooldown - 2);
             }
-            else data.putInt(ToolDataNBTCache.COOL_DOWN,currentCooldown-2);
         }
-        var target=context.getLivingTarget();
-        var attacker=context.getPlayerAttacker();
-        if(target==null||attacker==null)return;
-        var killLine=ToolDataNBTCache.getInstantKill(tool);
-        if(killLine>0&&target.getHealth()<target.getMaxHealth() * killLine&&target.isAlive()){
-            SpecialLoot.runSpecialKill(target,attacker);
+        if (cachedDamage>0) {
+            var extra_p = ToolDataNBTCache.getStatExtra_p(tool);
+            var extra_d = ToolDataNBTCache.getStatExtra_d(tool);
+            float extraFinalD = cachedDamage * (1 + extra_d);
+            var randomSource = attacker.getRandom();
+            float seed = randomSource.nextFloat();
+            if (extra_p > 0 && seed < extra_p) {
+                target.invulnerableTime = 0;
+                target.hurt(STDamageSource.extraRapier(attacker), extraFinalD);
+                if (attacker.level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.FIREWORK, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 15, 0.25, 0.5, 0.25, 0.25);
+                }
+            }
+        }
+        var killLine = ToolDataNBTCache.getInstantKill(tool);
+        if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine && target.isAlive()) {
+            SpecialLoot.runSpecialKill(target, attacker);
         }
     }
 
@@ -62,24 +83,12 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
         var attacker=context.getPlayerAttacker();
         if(target==null||attacker==null)return damage;
 
-        var extra_p=ToolDataNBTCache.getStatExtra_p(tool);
-        var extra_d=ToolDataNBTCache.getStatExtra_d(tool);
-
         var damage1=ToolDataNBTCache.getDamage1(tool);
         var damage2=ToolDataNBTCache.getDamage2(tool);
 
         var finalDamage=(damage+damage1 * (1+damage2));
+        ATTACK_DAMAGE_CACHE.put(attacker.getUUID(), finalDamage);
         var vp=ToolDataNBTCache.getVP(tool);
-        float extraFinalD=finalDamage * (1+extra_d);
-        var randomSource=attacker.getRandom();
-        float seed= randomSource.nextFloat();
-        if(extra_p>0&&seed<extra_p){
-            target.invulnerableTime=0;
-            target.hurt(DamageSource.playerAttack(attacker).bypassArmor(),extraFinalD);
-            if(attacker.level instanceof ServerLevel serverLevel){
-                serverLevel.sendParticles(ParticleTypes.FIREWORK, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 30, 0.25, 0.5, 0.25, 0.25);
-            }
-        }
         if(context.isFullyCharged()&&vp>0){
             attacker.heal(attacker.getMaxHealth() * vp);
         }

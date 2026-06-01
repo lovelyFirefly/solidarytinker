@@ -153,7 +153,11 @@
     "thtwe": "#9fe6ff",
     "bonechilling": "#9fe6ff",
     "glassprotect": "#9fe6ff",
-    "filament": "#9fe6ff"
+    "filament": "#9fe6ff",
+
+    "chasing_shadow": "#7b08ff",
+    "comfortablehold": "#fff4c4",
+    "verdict": "#ff9650"
 
   },
   "harvest_tier.solidarytinker": {

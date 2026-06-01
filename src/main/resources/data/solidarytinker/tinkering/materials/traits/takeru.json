@@ -2,29 +2,13 @@
   "perStat": {
     "tconstruct:melee_harvest": [
       {
-        "name": "solidarytinker:uncannyvalley",
-        "level": 1
-      },
-      {
         "name": "solidarytinker:swift",
-        "level": 1
-      }
-    ],
-    "tconstruct:ranged": [
-      {
-        "name": "solidarytinker:uncannyvalley",
         "level": 1
       }
     ],
     "tconstruct:armor": [
       {
-        "name": "solidarytinker:uncannyvalley",
-        "level": 1
-      }
-    ],
-    "tinkers_ingenuity:laser_gun": [
-      {
-        "name": "solidarytinker:uncannyvalley",
+        "name": "solidarytinker:swiftarmor",
         "level": 1
       }
     ]

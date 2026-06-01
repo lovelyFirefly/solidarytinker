@@ -16,6 +16,7 @@ public class SolidarytinkerParticle {
         public static final RegistryObject<SimpleParticleType> MIKA_STAR1 = PARTICLES.register("mika_star1", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> MIKA_STAR2 = PARTICLES.register("mika_star2", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> MIKA_STAR3 = PARTICLES.register("mika_star3", () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> EXTRA_DUMMY_PARTICLE = PARTICLES.register("extra_dummy_particle", () -> new SimpleParticleType(false));
     public static final RegistryObject<ParticleType<MikastarExplosionParticleType>> MIKA_STAR_EXPLOSION_WAVE =
             PARTICLES.register("mika_star_explosion_wave", () -> new ParticleType<>(false, MikastarExplosionParticleType.DESERIALIZER) {
                 @Override

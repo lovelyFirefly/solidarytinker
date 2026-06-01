@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.shelf.Network;
 
 import com.marth7th.solidarytinker.shelf.Network.Packet.*;
+import com.marth7th.solidarytinker.shelf.Network.Packet.Dummy.ClientBoundCustomDamageNumberMessage;
 import com.marth7th.solidarytinker.solidarytinker;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -87,6 +88,11 @@ public class STChannel {
                 .decoder(WaltzInjectResultPacket::new)
                 .encoder(WaltzInjectResultPacket::ToByte)
                 .consumerMainThread(WaltzInjectResultPacket::handle)
+                .add();
+        net.messageBuilder(ClientBoundCustomDamageNumberMessage.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(ClientBoundCustomDamageNumberMessage::new)
+                .encoder(ClientBoundCustomDamageNumberMessage::ToByte)
+                .consumerMainThread(ClientBoundCustomDamageNumberMessage::handle)
                 .add();
         INSTANCE = net;
     }

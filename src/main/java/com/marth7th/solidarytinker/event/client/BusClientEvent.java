@@ -7,6 +7,7 @@ import com.marth7th.solidarytinker.client.KeyBinding;
 import com.marth7th.solidarytinker.client.Model.PlayerShieldLayer;
 import com.marth7th.solidarytinker.client.Model.ShieldModel;
 import com.marth7th.solidarytinker.client.Particle.ParticleProvider.MikaStarExplosionParticleProvider;
+import com.marth7th.solidarytinker.client.Particle.ParticleType.ExtraDummyParticle;
 import com.marth7th.solidarytinker.client.Particle.ParticleType.MikaStarParticleProvider;
 import com.marth7th.solidarytinker.entity.AdvancedTinkerStationScreen;
 import com.marth7th.solidarytinker.register.SolidarytinkerMenu;
@@ -46,6 +47,7 @@ public class BusClientEvent {
         event.register(SolidarytinkerParticle.MIKA_STAR1.get(), MikaStarParticleProvider::new);
         event.register(SolidarytinkerParticle.MIKA_STAR2.get(), MikaStarParticleProvider::new);
         event.register(SolidarytinkerParticle.MIKA_STAR3.get(), MikaStarParticleProvider::new);
+        event.register(SolidarytinkerParticle.EXTRA_DUMMY_PARTICLE.get(), ExtraDummyParticle.Factory::new);
     }
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -68,7 +70,5 @@ public class BusClientEvent {
         event.enqueueWork(() -> {
             MenuScreens.register(SolidarytinkerMenu.advancedTinkerStationContainer.get(), AdvancedTinkerStationScreen::new);
         });
-
     }
-
 }

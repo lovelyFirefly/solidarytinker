@@ -44,7 +44,7 @@ public class MikaStar extends Modifier implements MeleeHitModifierHook , MeleeDa
         var attacker=context.getPlayerAttacker();
         var target=context.getLivingTarget();
         if(attacker==null||target==null)return damage;
-        if(target instanceof TargetDummyEntity dummyEntity)return damage;
+        if(target instanceof TargetDummyEntity)return damage;
         if(MikaKeyCache.getMikaFireBall(tool)>=3){
             spawnFallingSword(target,attacker,target.getMaxHealth() * 0.4f + attacker.getMaxHealth() * 15.4f,tool);
         }

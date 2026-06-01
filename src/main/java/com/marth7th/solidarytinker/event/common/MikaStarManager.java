@@ -4,6 +4,7 @@ import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.client.Particle.ParticleType.MikastarExplosionParticleType;
 import com.marth7th.solidarytinker.register.SolidarytinkerParticle;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
+import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.util.MikaSwordContext;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
@@ -45,7 +46,7 @@ public class MikaStarManager {
             attacker = sl.getEntity(context.getAttackerUUID());
         }
 
-        DamageSource source = (attacker instanceof Player player) ? DamageSource.playerAttack(player) : DamageSource.MAGIC;
+        DamageSource source = (attacker instanceof Player player) ? STDamageSource.mikaSword(player) : DamageSource.MAGIC;
         source.bypassInvul().bypassArmor().bypassMagic();
 
         target.hurt(source,context.baseDamage);

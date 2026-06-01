@@ -2,16 +2,16 @@
   "type": "extendedcrafting:shaped_table",
   "pattern": [
     "  ABA  ",
-    " AACAA ",
-    "AADEDAA",
+    " ABCBA ",
+    "ABDEDBA",
     "BFGHIFB",
-    "AAEJEAA",
-    " AAKAA ",
+    "ABEJEBA",
+    " ABDBA ",
     "  ABA  "
   ],
   "key": {
     "A": {
-      "item": "minecraft:pink_dye"
+      "item": "l2hostility:miracle_ingot"
     },
     "B": {
       "item": "ae2:pink_lumen_paint_ball"
@@ -20,7 +20,7 @@
       "item": "etshtinker:activated_chroma_plate"
     },
     "D": {
-      "item": "tinkerscalibration:alumite_ingot"
+      "item": "industrialforegoing:pink_slime_ingot"
     },
     "E": {
       "item": "cherrytinker:enchantedgold"
@@ -38,10 +38,7 @@
       "item": "botania:twig_wand"
     },
     "J": {
-      "item": "l2complements:space_shard"
-    },
-    "K": {
-      "item": "tconstruct:amethyst_bronze_ingot"
+      "item": "l2hostility:witch_droplet"
     }
   },
   "result": {

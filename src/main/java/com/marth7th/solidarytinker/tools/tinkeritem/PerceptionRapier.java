@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.tools.tinkeritem;
 
+import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
 import com.marth7th.solidarytinker.util.RapierAffixes;
 import com.marth7th.solidarytinker.util.ToolDataNBTCache;
@@ -24,6 +25,7 @@ import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
+import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.helper.TooltipBuilder;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
@@ -43,6 +45,19 @@ public class PerceptionRapier extends ModifiableItem {
         var tool = ToolStack.from(stack);
         var data = tool.getPersistentData();
         int currentCooldown = data.getInt(ToolDataNBTCache.COOL_DOWN);
+        int shouldCooldownTick=tool.getStats().get(solidarytinkerToolstats.PERCEPTION_COOLDOWN).intValue()*2;
+        int shouldAttackCount=tool.getStats().get(solidarytinkerToolstats.PERCEPTION_COUNT).intValue();
+        int perStage=8;
+        boolean hasVerdict=ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.VERDICT.getId())>0;
+        boolean hasAfsl=ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.comfortablehold.getId())>0;
+
+        if(hasVerdict){
+            shouldCooldownTick+=58;
+            shouldAttackCount+=8;
+        }
+        if(hasAfsl){
+            perStage=5;
+        }
         if(target instanceof Player)return InteractionResult.FAIL;
         if (currentCooldown > 0) {
             player.displayClientMessage(Component.literal("斩击冷却中,冷却时长" + currentCooldown / 2 + "秒").withStyle(style -> style.withColor(0xffaaff)), true);
@@ -50,16 +65,17 @@ public class PerceptionRapier extends ModifiableItem {
         }
         if (target.isAlive()) {
             if (!player.level.isClientSide) {
-                WaltzManager.start(player, target,8);
+                WaltzManager.start(player, target,shouldAttackCount,perStage);
             }
             var sight = player.getViewVector(1.0F).reverse().scale(1.5f);
             player.setDeltaMovement(new Vec3(sight.x, 0, sight.z));
 
             player.hasImpulse = true;
+
             if (ModifierLevel.curioModifierLevel(player, new ModifierId("solidarytinker:bha")) > 0) {
-                return InteractionResult.sidedSuccess(player.level.isClientSide);
+                shouldCooldownTick=0;
             }
-            data.putInt(ToolDataNBTCache.COOL_DOWN, 10);
+            data.putInt(ToolDataNBTCache.COOL_DOWN, shouldCooldownTick);
 
             return InteractionResult.sidedSuccess(player.level.isClientSide);
         }
@@ -115,6 +131,8 @@ public class PerceptionRapier extends ModifiableItem {
         if (tool.hasTag(TinkerTags.Items.MELEE)) {
             builder.add(ToolStats.ATTACK_DAMAGE);
             builder.add(ToolStats.ATTACK_SPEED);
+            builder.add(solidarytinkerToolstats.PERCEPTION_COUNT);
+            builder.add(solidarytinkerToolstats.PERCEPTION_COOLDOWN);
         }
         int currentInjects = persistentData.getInt(ToolDataNBTCache.INJECT_COUNT);
         int currentExp = persistentData.getInt(ToolDataNBTCache.total_exp);

@@ -11,6 +11,8 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
+import java.util.stream.StreamSupport;
+
 public class HunterPlay extends Modifier implements MeleeDamageModifierHook{
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
@@ -19,17 +21,24 @@ public class HunterPlay extends Modifier implements MeleeDamageModifierHook{
 
     @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        var target=context.getLivingTarget();
+        var target = context.getLivingTarget();
+
         if (target instanceof Mob mob) {
-            var capOptional = mob.getCapability(MobTraitCap.CAPABILITY).filter(cap -> cap.getTraitLevel(LHTraits.TANK.get()) < 3);
-            if (capOptional.isPresent()) {
-                boolean hasArmor = java.util.stream.StreamSupport.stream(mob.getArmorSlots().spliterator(), false)
-                        .anyMatch(stack -> !stack.isEmpty());
-                if (!hasArmor) {
-                    return damage * 2f;
-                }
+            float multiplier = 1.0f;
+            boolean hasArmor = StreamSupport.stream(mob.getArmorSlots().spliterator(), false)
+                    .anyMatch(stack -> !stack.isEmpty());
+            if (!hasArmor) {
+                multiplier += 1.0f;
             }
-            else return damage * 2f;
+            var capOptional = mob.getCapability(MobTraitCap.CAPABILITY);
+            int tankLevel = capOptional.map(cap -> cap.getTraitLevel(LHTraits.TANK.get())).orElse(0);
+            if (tankLevel < 3) {
+                multiplier += 0.5f;
+            }
+            if (mob.getArmorValue() < 10) {
+                multiplier += 0.25f;
+            }
+            return damage * multiplier;
         }
         return damage;
     }

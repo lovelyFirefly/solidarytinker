@@ -16,10 +16,13 @@ public class Benedictio extends Modifier implements MeleeDamageModifierHook {
 
     @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        var attacker = context.getAttacker();
         var target = context.getLivingTarget();
-        if (target == null || attacker.level.isClientSide) return damage;
-        var scale=target.getHealth()/target.getMaxHealth();
-        return damage * (1+scale);
+        if (target == null) return damage;
+        target.invulnerableTime=0;
+        if(target.getHealth()>0){
+            var scale=target.getHealth()/target.getMaxHealth();
+            return damage * (1+scale);
+        }
+        return damage;
     }
 }

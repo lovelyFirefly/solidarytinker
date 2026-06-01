@@ -10,8 +10,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WaltzManager {
     private static final Map<UUID, WaltzSession> SESSIONS = new ConcurrentHashMap<>();
 
-    public static void start(Player player, LivingEntity target, int count) {
-        SESSIONS.put(player.getUUID(), new WaltzSession(target.getUUID(), count));
+    public static void start(Player player, LivingEntity target, int count,int perStage) {
+        SESSIONS.put(player.getUUID(), new WaltzSession(target.getUUID(), count,perStage));
     }
 
     public static void terminate(Player player) {

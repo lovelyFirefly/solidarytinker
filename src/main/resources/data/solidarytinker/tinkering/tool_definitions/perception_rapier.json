@@ -7,11 +7,11 @@
           "item": "tconstruct:small_blade",
           "scale": 0.6
         },
+        "solidarytinker:perception_core",
         {
          "item": "tconstruct:small_blade",
           "scale": 0.6
         },
-        "solidarytinker:perception_core",
         "tconstruct:tool_binding",
         "tconstruct:tough_handle"
       ]

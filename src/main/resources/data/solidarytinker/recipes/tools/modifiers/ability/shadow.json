@@ -1,0 +1,35 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "biomancy:exotic_dust",
+      "amount_needed": 16
+    },
+    {
+      "item": "biomancy:volatile_fluid",
+      "amount_needed": 32
+    },
+    {
+      "item": "biomancy:exotic_dust",
+      "amount_needed": 16
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "amount_needed": 2
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "amount_needed": 2
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:chasing_shadow",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:perception_rapier"
+  }
+}

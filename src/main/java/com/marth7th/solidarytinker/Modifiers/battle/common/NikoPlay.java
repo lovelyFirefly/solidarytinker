@@ -29,7 +29,7 @@ public class NikoPlay extends NoLevelsModifier implements MeleeDamageModifierHoo
                 return damage * 0.25f;
             }
         } else {
-            float bonusMultiplier = 1.0f + (modifier.getLevel() * 0.20f);
+            float bonusMultiplier = 1.0f + (modifier.getLevel() * 0.70f);
             damage *= bonusMultiplier;
         }
         return damage;

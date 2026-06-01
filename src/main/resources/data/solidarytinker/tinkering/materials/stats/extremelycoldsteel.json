@@ -97,7 +97,8 @@
     },
     "solidarytinker:perception_core": {
       "max_level": 35,
-      "perception_count": 1000
+      "perception_count": 12,
+      "perception_cooldown": 16
     }
   }
 }

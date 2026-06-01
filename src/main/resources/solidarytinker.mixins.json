@@ -12,7 +12,8 @@
     "LivingEntityMixin",
     "MobMixin",
     "ToolAttackUtilMixin",
-    "WolfMixin"
+    "WolfMixin",
+    "TargetDummyEntityMixin"
   ],
   "client": [
     "LightTextureMixin"

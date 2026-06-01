@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem;
 
 
+import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
@@ -312,9 +313,13 @@ public class SoulGe extends ModifiableItem {
             }
         }
         for (Mob mob : mobList) {
+
             var persistentData = mob.getPersistentData();
             var targetedTimes = persistentData.getInt("targeted");
             if (targetedTimes > 0 && livingEntity instanceof Player player && !persistentData.contains("ready_to_die")) {
+                if(mob instanceof LocateSoulgeKiller killer){
+                    killer.solidarytinker$setLastSoulgeHurtPlayer(player);
+                }
                 ToolAttackUtil.attackEntity(view, player, mob);
                 ToolDamageUtil.damageAnimated(view, 1, player);
                 if (mob.getLevel().isClientSide()) {

@@ -1,0 +1,35 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "tinkerscalibration:fazelle_ingot",
+      "amount_needed": 16
+    },
+    {
+      "item": "biomancy:rejuvenation_serum",
+      "amount_needed": 8
+    },
+    {
+      "item": "l2hostility:speedy",
+      "amount_needed": 4
+    },
+    {
+      "item": "l2complements:captured_wind",
+      "amount_needed": 2
+    },
+    {
+      "item": "powah:charged_snowball",
+      "amount_needed": 16
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:comfortablehold",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:perception_rapier"
+  }
+}

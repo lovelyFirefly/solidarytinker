@@ -25,6 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 @Mixin(value = LivingEntity.class ,priority = 10086)
@@ -54,6 +55,7 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
                     int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(player);
                     if (stagnationTime > 0) return;
                     for (ItemStack armor : player.getInventory().armor) {
+                        if(!(armor.getItem() instanceof ModifiableArmorItem))continue;
                         var view = ToolStack.from(armor);
                         int stagnationCD = AbsoluteJustice.getHoshinoStagnationWaitTime(view);
                         if (view.getModifierLevel(solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) == 0)

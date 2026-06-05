@@ -5,13 +5,13 @@
       "durability": 0.6,
       "mining_speed": 1.6,
       "melee_speed": 0.6,
-      "melee_damage": 0.2
+      "melee_damage": 0.75
     },
     "tconstruct:head": {
       "durability": 1666,
       "mining_speed": 6,
       "mining_tier": "minecraft:netherite",
-      "melee_attack": 6
+      "melee_attack": 35
     },
     "etshtinker:fluid_chamber": {
       "fluid_capacity": 166666
@@ -38,7 +38,7 @@
     "solidarytinker:soulge_heart": {
       "detection_range": 36,
       "exert_times": 36,
-      "attack_frequency": 4,
+      "attack_frequency": 6,
       "kill_threshold": 0.36
     },
     "solidarytinker:core_battery": {
@@ -49,7 +49,7 @@
     "solidarytinker:perception_core": {
       "max_level": 30,
       "perception_count": 12,
-      "perception_cooldown": 15
+      "perception_cooldown": 6
     }
   }
 }

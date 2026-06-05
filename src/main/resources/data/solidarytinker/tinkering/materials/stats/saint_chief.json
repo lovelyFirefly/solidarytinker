@@ -11,7 +11,7 @@
       "durability": 1920,
       "mining_speed": 5,
       "mining_tier": "minecraft:diamond",
-      "melee_attack": 8
+      "melee_attack": 5.5
     },
     "tconstruct:limb": {
       "durability": 1680,
@@ -51,7 +51,7 @@
     "solidarytinker:perception_core": {
       "max_level": 25,
       "perception_count": 16,
-      "perception_cooldown": 8
+      "perception_cooldown": 7
     }
   }
 }

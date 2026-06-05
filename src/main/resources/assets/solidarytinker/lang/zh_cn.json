@@ -162,16 +162,16 @@
   "modifier.solidarytinker.cleancurio.description": "今天也要元气满满",
   "modifier.solidarytinker.cleancurio.flavor": "免疫除正面效果以外的所有效果的施加,同时身上每有一种正面效果,受到伤害降低6%,至高降低60%",
   "modifier.solidarytinker.coldfetters": "弗雷尔卓德血脉",
-  "modifier.solidarytinker.coldfetters.description": "你周围有怪物时候，部分怪物在你跳一跳3下后有概率会选择和你组队，但是有78%几率会背刺你\n你每隔3秒会获得一面寒霜护盾，当伤害高于自身生命20%时候会破碎并且抵消这次伤害，如果低于则免疫",
+  "modifier.solidarytinker.coldfetters.description": "你周围有怪物时候，部分怪物在你跳一跳3下后有概率会选择和你组队，但是有78%几率会背刺你",
   "modifier.solidarytinker.coldfetters.flavor": "那还说啥了兄弟",
 
   "modifier.solidarytinker.coldshield": "霜结护盾",
-  "modifier.solidarytinker.coldshield.description": "你每隔10秒会获得两面寒霜护盾，当伤害高于自身生命20%时候会破碎并且抵消这次伤害,如果低于则免疫",
-  "modifier.solidarytinker.coldshield.flavor": "持续伤害的克星",
+  "modifier.solidarytinker.coldshield.description": "你每隔10秒会获得2点寒霜护盾(期间受到伤害重置),至多获得2 * 等级面,当伤害高于自身生命20%时候会破碎并且抵消这次伤害,如果低于则免疫",
+  "modifier.solidarytinker.coldshield.flavor": "持续伤害克星",
 
 
   "modifier.solidarytinker.collapse": "焱御",
-  "modifier.solidarytinker.collapse.description": "获得一面5秒充能一次的次数盾,次数盾存在时,获得99%的免伤,单次伤害低于最大生命20%的伤害不会触发次数盾,每级增加8最大次数盾",
+  "modifier.solidarytinker.collapse.description": "获得一面6秒充能一次的次数盾,次数盾存在时,获得99%的免伤,单次伤害低于最大生命20%的伤害不会触发次数盾,每级增加8最大次数盾",
   "modifier.solidarytinker.collapse.flavor": "所谓永恒,对于恒星漫长生命周期不过一瞬",
 
   "modifier.solidarytinker.tremblestaff": "抖杖术",
@@ -291,7 +291,7 @@
   "modifier.solidarytinker.absolutejustice.flavor": "还有第二关",
 
   "modifier.solidarytinker.tacticsprotect": "战术防御",
-  "modifier.solidarytinker.tacticsprotect.description": "获得额外等同于该词条等级数量的升级槽,能力槽和防御槽。护甲不再损失耐久.获得可叠加的单级至多20次的次数盾,次数盾每隔10秒可恢复1格,次数盾可以完全免疫受到的单次伤害,次数盾在伤害吸收之后结算,小于1点的伤害不会触发次数盾",
+  "modifier.solidarytinker.tacticsprotect.description": "获得额外等同于该词条等级数量的升级槽,能力槽和防御槽。护甲不再损失耐久.获得可叠加的单级至多20次的次数盾,次数盾每隔2秒即可恢复1格,次数盾可以完全免疫受到的单次伤害,次数盾在伤害吸收之后结算,小于1点的伤害不会触发次数盾",
   "modifier.solidarytinker.tacticsprotect.flavor": "还有第三关",
 
   "modifier.solidarytinker.watery": "水着",
@@ -391,8 +391,7 @@
   "modifier.solidarytinker.crawl.flavor": "你逃不出去的",
   "key.category.solidarytinker": "solidarytinker",
   "key.solidarytinker.digging_speed": "开拓者工具调速按键",
-  "key.solidarytinker.soulge_config": "魂戈配置按键",
-  "key.solidarytinker.waltz_config": "刺剑配置按键",
+  "key.solidarytinker.weapon_config": "魂戈/刺剑配置按键",
   "modifier.solidarytinker.yidefuren": "以德服人",
   "modifier.solidarytinker.yidefuren.flavor": "0.1mm超薄护盾",
   "modifier.solidarytinker.yidefuren.description": "右键释放，立刻获得高达1点的伤害吸收，并且获得6秒 * 词条等级的'仁义'期间不会被施加负面药水效果，并且伤害增加50%,冷却时间60秒,在黄心存在的时候会根据已造成的伤害增加黄心，最多150",
@@ -493,7 +492,7 @@
 
   "modifier.solidarytinker.healhalo": "治愈光环",
   "modifier.solidarytinker.healhalo.flavor": "队友呢队友呢",
-  "modifier.solidarytinker.healhalo.description":"每隔3秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的8% * 全身词条等级的最大生命，玩家受到的该治疗效果为友好生物的双倍.",
+  "modifier.solidarytinker.healhalo.description":"每隔1.5秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的4% * 全身词条等级的最大生命，玩家受到的该治疗效果为友好生物的双倍.",
 
   "modifier.solidarytinker.heallight": "治愈圣光",
   "modifier.solidarytinker.heallight.flavor": "我去，闪死我了",
@@ -505,7 +504,7 @@
 
   "modifier.solidarytinker.overloadheal": "过量治疗",
   "modifier.solidarytinker.overloadheal.flavor": "要溢出来了",
-  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 200% * 全身该词条等级(至高生效2级)",
+  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 100% * 全身该词条等级(至高生效2级)",
 
   "modifier.solidarytinker.deepfear": "深度怖惧",
   "modifier.solidarytinker.deepfear.flavor": "其不可名状之物，神明亦为之颤抖",
@@ -676,7 +675,7 @@
 
   "modifier.solidarytinker.luckmari": "招财猫",
   "modifier.solidarytinker.luckmari.flavor": "这个会带来好运",
-  "modifier.solidarytinker.luckmari.description":"刺剑强化所得到的属性的期望值会更高40%",
+  "modifier.solidarytinker.luckmari.description":"刺剑强化所得到的属性的期望值会更高30%",
 
   "modifier.solidarytinker.thtwe": "游刃有余",
   "modifier.solidarytinker.thtwe.flavor": "虽然是钢化玻璃拉的丝,但韧性实际上很好",

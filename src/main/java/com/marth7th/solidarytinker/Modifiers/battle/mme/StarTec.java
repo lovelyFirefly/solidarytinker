@@ -37,6 +37,7 @@ public class StarTec extends Modifier implements MeleeDamageModifierHook{
             var offsetX = (random.nextFloat() * 10f) - 5f;
             var offsetZ = (random.nextFloat() * 10f) - 5f;
             var fireball = new SpecialFireBall(attacker.level, attacker, 0, 0, 0, damage * 1.5f * modifier.getLevel());
+            fireball.setNoGravity(true);
             fireball.setPos(target.getX() + offsetX, target.getY() + 6f, target.getZ() + offsetZ);
 
             Vec3 targetPos = target.position().add(0, target.getBbHeight() * 0.5, 0);

@@ -3,14 +3,13 @@ package com.marth7th.solidarytinker.event.client;
 import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.client.KeyBinding;
 import com.marth7th.solidarytinker.client.Screen.SoulgeSettingScreen;
-import com.marth7th.solidarytinker.client.Screen.WaltzKillDetailsScreen;
 import com.marth7th.solidarytinker.client.Screen.WaltzMainScreen;
 import com.marth7th.solidarytinker.shelf.Network.Packet.MekaKeyBoardPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.tools.tinkeritem.MekaTool;
-import com.marth7th.solidarytinker.tools.tinkeritem.PerceptionRapier;
-import com.marth7th.solidarytinker.tools.tinkeritem.SoulGe;
-import com.marth7th.solidarytinker.util.ToolDataNBTCache;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.PerceptionRapier;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.minecraft.client.Minecraft;
@@ -124,27 +123,14 @@ public class ClientEventHandler {
         Player player = Minecraft.getInstance().player;
         if (player != null) {
             if (player.level.isClientSide()) {
-                if (KeyBinding.SOULGE_CONFIG.consumeClick()) {
+                if (KeyBinding.WEAPON_CONFIG.consumeClick()) {
                     var stack = player.getMainHandItem();
                     if (stack.getItem() instanceof SoulGe) {
                         var view = ToolStack.from(stack);
                         Minecraft.getInstance().setScreen(new SoulgeSettingScreen(view));
-                    }
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onWaltzConfig(InputEvent.Key event) {
-        Player player = Minecraft.getInstance().player;
-        if (player != null) {
-            if (player.level.isClientSide()) {
-                if (KeyBinding.WALTZ_KILL_DETAIL.consumeClick()) {
-                    var stack = player.getMainHandItem();
-                    if (stack.getItem() instanceof PerceptionRapier) {
-                        ToolStack tool = ToolStack.from(stack);
-                        CompoundTag killsTag = tool.getPersistentData().getCompound(ToolDataNBTCache.kill_stats);
+                    }else if(stack.getItem() instanceof PerceptionRapier){
+                        var view=ToolStack.from(stack);
+                        CompoundTag killsTag = view.getPersistentData().getCompound(ToolDataNBTCache.kill_stats);
                         Minecraft.getInstance().setScreen(new WaltzMainScreen(stack,killsTag));
                     }
                 }

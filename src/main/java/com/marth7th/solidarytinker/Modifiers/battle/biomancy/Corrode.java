@@ -11,9 +11,11 @@ import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.behavior.ProcessLootModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
+import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
@@ -22,7 +24,10 @@ import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 import java.util.List;
 
 public class Corrode extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook , ProcessLootModifierHook {
-
+    @Override
+    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT,ModifierHooks.PROCESS_LOOT,ModifierHooks.PROJECTILE_HIT);
+    }
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
@@ -52,7 +57,9 @@ public class Corrode extends Modifier implements MeleeHitModifierHook, Projectil
     @Override
     public void processLoot(IToolStackView tool, ModifierEntry modifier, List<ItemStack> generatedLoot, LootContext context) {
         for(ItemStack stack:generatedLoot){
-            if(stack.is(SearchTools.findItem("biomancy:mob_gland")));
+            if(stack.is(SearchTools.findItem("biomancy:mob_gland"))){
+                stack.setCount(stack.getCount() * 5);
+            }
         }
     }
 }

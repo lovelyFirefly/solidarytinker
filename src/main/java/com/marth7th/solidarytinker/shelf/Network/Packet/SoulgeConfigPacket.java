@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.shelf.Network.Packet;
 
-import com.marth7th.solidarytinker.util.method.SoulgeHelper;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;

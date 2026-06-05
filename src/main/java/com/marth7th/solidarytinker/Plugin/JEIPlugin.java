@@ -4,7 +4,7 @@ import com.marth7th.solidarytinker.register.solidarytinkerItem;
 import com.marth7th.solidarytinker.solidarytinker;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelCategory;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelRecipe;
-import com.marth7th.solidarytinker.tools.tinkeritem.SoulgeFuel;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeFuel;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;

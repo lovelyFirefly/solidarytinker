@@ -16,7 +16,7 @@
     "tconstruct:maille": {},
     "tconstruct:shield_core": {},
     "tconstruct:plating_helmet": {
-      "armor": 5,
+      "armor": 6,
       "durability": 750,
       "knockback_resistance": 0.2,
       "toughness": 2.0
@@ -28,13 +28,13 @@
       "toughness": 2.0
     },
     "tconstruct:plating_leggings": {
-      "armor": 8,
+      "armor": 9,
       "durability": 910,
       "knockback_resistance": 0.2,
       "toughness": 2.0
     },
     "tconstruct:plating_boots": {
-      "armor": 5,
+      "armor": 6,
       "durability": 890,
       "knockback_resistance": 0.2,
       "toughness": 2.0
@@ -62,17 +62,9 @@
       "slash_color": 0
     },
     "etshtinker:ionizer": {
-      "cooldown": 40,
-      "plasmarange": 50,
-      "damagemultiplier": 3.5
-    },
-    "tinkers_ingenuity:battery": {
-      "energy_capacity": 50000,
-      "durability": 0.2
-    },
-    "tinkers_ingenuity:laser_medium": {
-      "laser_range": 35,
-      "cooldown": 2
+      "cooldown": 50,
+      "plasmarange": 20,
+      "damagemultiplier": 2.2
     },
     "solidarytinker:soulge_heart": {
       "detection_range": 30,
@@ -82,13 +74,13 @@
     },
     "solidarytinker:core_battery": {
       "attack_range": 10,
-      "target_amount": 6,
+      "target_amount": 7,
       "energy_capability": 200000
     },
     "solidarytinker:perception_core": {
       "max_level": 35,
       "perception_count": 10,
-      "perception_cooldown": 15
+      "perception_cooldown": 8
     }
   }
 }

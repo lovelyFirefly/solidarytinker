@@ -11,8 +11,9 @@
     "EntityMixin",
     "LivingEntityMixin",
     "MobMixin",
-    "ToolAttackUtilMixin",
-    "TargetDummyEntityMixin"
+    "TargetDummyEntityMixin",
+    "TinkerCurioArrowFix",
+    "ToolAttackUtilMixin"
   ],
   "client": [
     "LightTextureMixin"

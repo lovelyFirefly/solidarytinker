@@ -5,7 +5,7 @@
       "durability": -0.25,
       "mining_speed": -0.05,
       "melee_speed": 0.75,
-      "melee_damage": 0.14
+      "melee_damage": 0.15
     },
     "tconstruct:head": {
       "durability": 333,
@@ -27,25 +27,25 @@
     "tconstruct:maille": {},
     "tconstruct:shield_core": {},
     "tconstruct:plating_helmet": {
-      "armor": 2.0,
+      "armor": 3.0,
       "durability": 333,
       "knockback_resistance": 0.1,
       "toughness": 2.0
     },
     "tconstruct:plating_chestplate": {
-      "armor": 5.0,
+      "armor": 6.0,
       "durability": 633,
       "knockback_resistance": 0.1,
       "toughness": 3.0
     },
     "tconstruct:plating_leggings": {
-      "armor": 3.0,
+      "armor": 5.0,
       "durability": 433,
       "knockback_resistance": 0.1,
       "toughness": 3.0
     },
     "tconstruct:plating_boots": {
-      "armor": 2.0,
+      "armor": 3.0,
       "durability": 533,
       "knockback_resistance": 0.1,
       "toughness": 2.0
@@ -69,23 +69,23 @@
     "etshtinker:ionizer": {
       "cooldown": 60,
       "plasmarange": 50,
-      "damagemultiplier": 6.5
+      "damagemultiplier": 1.5
     },
     "tinkers_ingenuity:battery": {
-      "energy_capacity": 13000,
-      "durability": 0.2
+      "energy_capacity": 35000,
+      "durability": 2.2
     },
     "tinkers_ingenuity:laser_medium": {
       "laser_range": 35,
-      "cooldown": 0.2
+      "cooldown": 5
     },
     "tinkers_ingenuity:curio_extra": {},
     "tinkers_ingenuity:curio_main": {
       "movement_speed": 0.1,
-      "armor": 0.2,
-      "toughness": 0.1,
-      "attack": 0.15,
-      "arrow_damage": 0.4
+      "armor": 0.3,
+      "toughness": 0.2,
+      "attack": 0.75,
+      "arrow_damage": -0.4
     },
     "solidarytinker:soulge_heart": {
       "detection_range": 15,

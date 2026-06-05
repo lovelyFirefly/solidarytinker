@@ -31,8 +31,7 @@ public class BusClientEvent {
     @SubscribeEvent
     public static void onKeyRegister(RegisterKeyMappingsEvent event) {
         event.register(KeyBinding.DIGGING_SPEED_KEY);
-        event.register(KeyBinding.SOULGE_CONFIG);
-        event.register(KeyBinding.WALTZ_KILL_DETAIL);
+        event.register(KeyBinding.WEAPON_CONFIG);
     }
 
     @SubscribeEvent

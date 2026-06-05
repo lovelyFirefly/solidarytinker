@@ -71,6 +71,7 @@
     "_超低温钢_": null,
     "extremelycold": "#4f9fe5",
     "brittle": "#4f9fe5",
+    "coldshield": "#4f9fe5",
     "coldfetters": "#4f9fe5",
     "_极寒彩钢_": null,
     "fluxweapon": "#aaffff",
@@ -157,7 +158,8 @@
 
     "chasing_shadow": "#7b08ff",
     "comfortablehold": "#fff4c4",
-    "verdict": "#ff9650"
+    "verdict": "#ff9650",
+    "ether": "#acfffa"
 
   },
   "harvest_tier.solidarytinker": {

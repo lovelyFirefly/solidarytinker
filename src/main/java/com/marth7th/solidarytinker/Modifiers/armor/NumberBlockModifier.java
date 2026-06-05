@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import slimeknights.tconstruct.library.modifiers.Modifier;
+import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
@@ -16,6 +17,7 @@ public class NumberBlockModifier extends Modifier {
         var armorList = player.getInventory().armor;
         int blockAmount = 0;
         for (ItemStack stack : armorList) {
+            if(stack.isEmpty()||!(stack.getItem()instanceof ModifiableArmorItem))continue;
             var view = ToolStack.from(stack);
             int eachAmount = getBlockNumber(view);
             blockAmount = blockAmount + eachAmount;

@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
-import com.marth7th.solidarytinker.util.ToolDataNBTCache;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import net.minecraft.world.entity.EntityType;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;

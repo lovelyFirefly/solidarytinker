@@ -4,18 +4,18 @@
     "tconstruct:handle": {
       "durability": 0.6,
       "mining_speed": 0.7,
-      "melee_speed": 0.8,
-      "melee_damage": 0.05
+      "melee_speed": 0.9,
+      "melee_damage": 0.13
     },
     "tconstruct:head": {
       "durability": 1920,
       "mining_speed": 10.5,
       "mining_tier": "minecraft:netherite",
-      "melee_attack": 6
+      "melee_attack": 17
     },
     "tconstruct:maille": {},
     "tconstruct:plating_helmet": {
-      "armor": 5.0,
+      "armor": 4.0,
       "durability": 750,
       "knockback_resistance": 0.2,
       "toughness": 5.0
@@ -27,13 +27,13 @@
       "toughness": 9.0
     },
     "tconstruct:plating_leggings": {
-      "armor": 3.0,
+      "armor": 5.0,
       "durability": 910,
       "knockback_resistance": 0.2,
       "toughness": 7.0
     },
     "tconstruct:plating_boots": {
-      "armor": 2.0,
+      "armor": 4.0,
       "durability": 890,
       "knockback_resistance": 0.2,
       "toughness": 5.0
@@ -45,8 +45,8 @@
     },
     "solidarytinker:perception_core": {
       "max_level": 25,
-      "perception_count": 16,
-      "perception_cooldown": 25
+      "perception_count": 20,
+      "perception_cooldown": 2
     }
   }
 }

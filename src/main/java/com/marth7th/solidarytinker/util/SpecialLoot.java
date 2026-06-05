@@ -3,6 +3,7 @@ package com.marth7th.solidarytinker.util;
 import com.github.alexthe666.iceandfire.entity.EntityFireDragon;
 import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
 import com.github.alexthe666.iceandfire.entity.EntityLightningDragon;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.DragonRewardCategory;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
@@ -31,7 +32,7 @@ public class SpecialLoot {
         }
         var level=attacker.level;
         if(target instanceof EntityIceDragon){
-            generateLoot(level,target.getOnPos(),DragonRewardCategory.ice);
+            generateLoot(level,target.getOnPos(), DragonRewardCategory.ice);
         }
         if(target instanceof EntityFireDragon){
             generateLoot(level,target.getOnPos(),DragonRewardCategory.fire);

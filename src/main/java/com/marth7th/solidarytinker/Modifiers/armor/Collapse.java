@@ -15,7 +15,7 @@ public class Collapse extends Modifier {
 
     @Override
     public Component getDisplayName(IToolStackView tool, ModifierEntry entry) {
-        return Component.translatable(getTranslationKey()).append(Component.literal(" 次数盾量:"+getBlockNumber(tool))).withStyle(style -> style.withColor(getTextColor()));
+        return Component.translatable(getTranslationKey()).append(Component.literal("  次数盾量:"+getBlockNumber(tool))).withStyle(style -> style.withColor(getTextColor()));
     }
 
     public static ResourceLocation BLOCK_NUMBER = solidarytinker.getResource("dwarf_block_number");

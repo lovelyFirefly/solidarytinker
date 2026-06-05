@@ -1,13 +1,13 @@
 {
   "type": "extendedcrafting:shaped_table",
   "pattern": [
-    "  ABA  ",
-    " ABCBA ",
-    "ABDEDBA",
-    "BFGHIFB",
-    "ABEJEBA",
-    " ABDBA ",
-    "  ABA  "
+    "  ABC  ",
+    " DBEBD ",
+    "CBFGFBA",
+    "BHIJKHB",
+    "ABGLGBC",
+    " DBFBD ",
+    "  CBA  "
   ],
   "key": {
     "A": {
@@ -17,27 +17,33 @@
       "item": "ae2:pink_lumen_paint_ball"
     },
     "C": {
-      "item": "etshtinker:activated_chroma_plate"
+      "item": "l2hostility:chaos_ingot"
     },
     "D": {
-      "item": "industrialforegoing:pink_slime_ingot"
+      "item": "l2complements:soul_flame"
     },
     "E": {
-      "item": "cherrytinker:enchantedgold"
+      "item": "etshtinker:activated_chroma_plate"
     },
     "F": {
-      "item": "tinkersinnovation:enchantment_ingot"
+      "item": "industrialforegoing:pink_slime_ingot"
     },
     "G": {
-      "item": "minecraft:iron_ingot"
+      "item": "cherrytinker:enchantedgold"
     },
     "H": {
-      "item": "botania:cosmetic_tiny_potato_mask"
+      "item": "tinkersinnovation:enchantment_ingot"
     },
     "I": {
-      "item": "botania:twig_wand"
+      "item": "minecraft:iron_ingot"
     },
     "J": {
+      "item": "botania:cosmetic_tiny_potato_mask"
+    },
+    "K": {
+      "item": "botania:twig_wand"
+    },
+    "L": {
       "item": "l2hostility:witch_droplet"
     }
   },

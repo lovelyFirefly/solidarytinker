@@ -42,6 +42,22 @@ public class Ether extends XICModifier {
                     player.removeEffect(effect);
                     break;
                 }
+                if (!player.getAbilities().mayfly && !player.getAbilities().flying && !player.isCreative() && !player.isSpectator()){
+                    if(!player.getPersistentData().contains("ether_can_fly")){
+                        player.getAbilities().flying = true;
+                        player.getAbilities().mayfly = true;
+                        player.onUpdateAbilities();
+                        player.getPersistentData().putBoolean("ether_can_fly",true);
+                    }
+                }
+            }
+            else if(!player.isCreative() && !player.isSpectator()){
+                if(player.getPersistentData().contains("ether_can_fly")){
+                    player.getAbilities().flying = false;
+                    player.getAbilities().mayfly = false;
+                    player.onUpdateAbilities();
+                    player.getPersistentData().remove("ether_can_fly");
+                }
             }
         }
     }
@@ -49,8 +65,8 @@ public class Ether extends XICModifier {
     @Override
     public void onCurioUnequip(IToolStackView curio, SlotContext context, LivingEntity entity, int level, ItemStack newStack, ItemStack stack) {
         if (entity instanceof Player player && !player.getAbilities().mayfly && !player.getAbilities().flying && !player.isCreative() && !player.isSpectator()) {
-            player.getAbilities().flying = true;
-            player.getAbilities().mayfly = true;
+            player.getAbilities().flying = false;
+            player.getAbilities().mayfly = false;
         }
     }
 

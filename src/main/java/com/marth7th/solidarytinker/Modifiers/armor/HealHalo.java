@@ -21,10 +21,9 @@ public class HealHalo extends Modifier implements InventoryTickModifierHook {
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
     }
-
     @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (world.isClientSide || !isCorrectSlot || holder.tickCount % 60 != 0) {
+        if (world.isClientSide || !isCorrectSlot || holder.tickCount % 30 != 0) {
             return;
         }
         int level = modifier.getLevel();
@@ -33,11 +32,11 @@ public class HealHalo extends Modifier implements InventoryTickModifierHook {
         List<LivingEntity> targets = world.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive);
         for (LivingEntity target : targets) {
             if (target instanceof Player player) {
-                player.heal(holderMaxHealth * 0.16f * level);
+                player.heal(holderMaxHealth * 0.08f * level);
             }
             else if (target instanceof Mob mob) {
                 if (!(mob instanceof Enemy) && !(mob instanceof NeutralMob)) {
-                    mob.heal(holderMaxHealth * 0.08f * level);
+                    mob.heal(holderMaxHealth * 0.04f * level);
                 }
             }
         }

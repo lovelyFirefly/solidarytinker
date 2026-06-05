@@ -2,8 +2,8 @@ package com.marth7th.solidarytinker.event.common;
 
 import com.marth7th.solidarytinker.register.solidarytinkerItem;
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.util.RapierAffixes;
-import com.marth7th.solidarytinker.util.ToolDataNBTCache;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.RapierAffixes;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.marth7th.solidarytinker.util.method.SearchTools;
 import net.minecraft.network.chat.Component;
@@ -17,12 +17,10 @@ import net.minecraftforge.event.ItemStackedOnOtherEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LootingLevelEvent;
-import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
-import slimeknights.tconstruct.tools.data.ModifierIds;
 
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 

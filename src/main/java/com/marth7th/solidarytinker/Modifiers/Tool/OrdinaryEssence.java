@@ -3,7 +3,7 @@ package com.marth7th.solidarytinker.Modifiers.Tool;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.util.MathUtil;
 import com.marth7th.solidarytinker.util.SpecialLoot;
-import com.marth7th.solidarytinker.util.ToolDataNBTCache;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;

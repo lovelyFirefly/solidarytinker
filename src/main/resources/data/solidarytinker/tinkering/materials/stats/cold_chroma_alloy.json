@@ -2,21 +2,21 @@
   "stats": {
     "tconstruct:binding": {},
     "tconstruct:handle": {
-      "durability": 0.2,
+      "durability": 0.6,
       "mining_speed": 0.0,
-      "melee_speed": 0.8,
-      "melee_damage": 0.2
+      "melee_speed": 0.6,
+      "melee_damage": 0.95
     },
     "tconstruct:head": {
       "durability": 3840,
       "mining_speed": 7.5,
       "mining_tier": "minecraft:netherite",
-      "melee_attack": 12
+      "melee_attack": 55
     },
     "tconstruct:limb": {
       "durability": 2650,
       "draw_speed": 0.5,
-      "velocity": 3.2,
+      "velocity": 1.2,
       "accuracy": 1.4
     },
     "tconstruct:grip": {
@@ -60,20 +60,12 @@
     "etshtinker:ionizer": {
       "cooldown": 10,
       "plasmarange": 40,
-      "damagemultiplier": 2.5
-    },
-    "tinkers_ingenuity:battery": {
-      "energy_capacity": 182000,
-      "durability": 0.8
-    },
-    "tinkers_ingenuity:laser_medium": {
-      "laser_range": 40,
-      "cooldown": 0.2
+      "damagemultiplier": 2.2
     },
     "solidarytinker:soulge_heart": {
       "detection_range": 40,
       "exert_times": 40,
-      "attack_frequency": 4,
+      "attack_frequency": 7,
       "kill_threshold": 0.32
     },
     "solidarytinker:core_battery": {
@@ -84,7 +76,7 @@
     "solidarytinker:perception_core": {
       "max_level": 55,
       "perception_count": 18,
-      "perception_cooldown": 26
+      "perception_cooldown": 5
     }
   }
 }

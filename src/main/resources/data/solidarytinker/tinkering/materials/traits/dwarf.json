@@ -8,6 +8,14 @@
       {
         "name": "solidarytinker:superblazing",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      },
+      {
+        "name": "etshtinker:solidex",
+        "level": 1
       }
     ],
     "tconstruct:ranged": [
@@ -18,17 +26,41 @@
       {
         "name": "solidarytinker:superblazing",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      },
+      {
+        "name": "etshtinker:solidex",
+        "level": 1
       }
     ],
     "tconstruct:armor": [
       {
         "name": "solidarytinker:collapse",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      },
+      {
+        "name": "etshtinker:solidex",
+        "level": 1
       }
     ],
     "tinkersinnovation:shield": [
       {
         "name": "solidarytinker:collapse",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      },
+      {
+        "name": "etshtinker:solidex",
         "level": 1
       }
     ],
@@ -40,6 +72,14 @@
       {
         "name": "solidarytinker:superblazing",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      },
+      {
+        "name": "etshtinker:solidex",
+        "level": 1
       }
     ],
     "etshtinker:plasma_generator": [
@@ -49,6 +89,14 @@
       },
       {
         "name": "solidarytinker:superblazing",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
+      },
+      {
+        "name": "etshtinker:solidex",
         "level": 1
       }
     ]

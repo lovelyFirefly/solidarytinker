@@ -1,6 +1,5 @@
 package com.marth7th.solidarytinker.shelf.Network.Packet;
 
-import com.marth7th.solidarytinker.shelf.energy.Cache.BlockAmountData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.EquipmentSlot;

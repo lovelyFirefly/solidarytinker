@@ -10,10 +10,8 @@ import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
-
 public class HoshinoNumberBlockOverlay {
-    public static final ResourceLocation GemIcon_LeftHalf = new ResourceLocation(solidarytinker.MOD_ID, "textures/hud/gem_icon_left.png");
-    public static final ResourceLocation GemIcon_RightHalf = new ResourceLocation(solidarytinker.MOD_ID, "textures/hud/gem_icon_right.png");
+    public static final ResourceLocation GEM_ICONS = new ResourceLocation(solidarytinker.MOD_ID, "textures/hud/gem_icon_full.png");
 
     private static final float[][] COLOR_LEVELS = new float[][] {
             {0.431F, 0.803F, 1.00F, 1.0F},
@@ -32,47 +30,60 @@ public class HoshinoNumberBlockOverlay {
         Font font = minecraft.font;
 
         int currentTotalAmount = BlockAmountData.getPlayerBlockNumber();
-        if(currentTotalAmount==0)return;
-        int currentLevel = currentTotalAmount / 20;
-        int levelsToDraw = currentLevel + 1;
+        if (currentTotalAmount == 0) return;
+
         int x = screenWidth / 2 - 91;
         int y = screenHeight - gui.leftHeight + 2;
-        if(ClientEnergyData.getPlayerEnergyLevel()>0){
-            y=y-10;
+        if (ClientEnergyData.getPlayerEnergyLevel() > 0) {
+            y -= 10;
         }
+
+        gui.leftHeight += 10;
         String levelString = String.valueOf(currentTotalAmount);
         int textX = x - font.width(levelString) - 2;
-        int textY = y + (8 / 2) - (font.lineHeight / 2);
+        int textY = y + 4 - (font.lineHeight / 2);
         poseStack.pushPose();
         poseStack.translate(textX, textY, 0);
         font.drawShadow(poseStack, levelString, 0, 0, 0xDFAAFF);
         poseStack.popPose();
 
-        RenderSystem.setShaderTexture(0, GemIcon_LeftHalf);
-        for (int level = 0; level < levelsToDraw; level++) {
-            int colorIndex = Math.min(level, COLOR_LEVELS.length - 1);
-            float[] color = COLOR_LEVELS[colorIndex];
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
-            RenderSystem.setShaderColor(color[0], color[1], color[2], color[3]);
-            int healthInThisLevel;
-            int startPoint = level * 20;
-            int endPoint = Math.min((level + 1) * 20, currentTotalAmount);
-            healthInThisLevel = endPoint - startPoint;
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, GEM_ICONS);
+
+        int currentLevel = currentTotalAmount / 20;
+        int healthInTopLevel = currentTotalAmount % 20;
+
+        if (healthInTopLevel == 0 && currentTotalAmount > 0) {
+            currentLevel -= 1;
+            healthInTopLevel = 20;
+        }
+        if (currentLevel > 0) {
+            int bgColorIndex = Math.min(currentLevel - 1, COLOR_LEVELS.length - 1);
+            float[] bgColor = COLOR_LEVELS[bgColorIndex];
+            RenderSystem.setShaderColor(bgColor[0], bgColor[1], bgColor[2], bgColor[3]);
+
             for (int i = 0; i < 10; i++) {
                 int iconX = x + (i * 8);
-                int requiredHealthLeft = (i * 2);
-                int requiredHealthRight = (i * 2) + 1;
-                if (healthInThisLevel > requiredHealthLeft) {
-                    RenderSystem.setShaderTexture(0, GemIcon_LeftHalf);
-                    GuiComponent.blit(poseStack, iconX, y, 0, 0, 8, 8, 8, 8);
-                }
-                if (healthInThisLevel > requiredHealthRight) {
-                    RenderSystem.setShaderTexture(0, GemIcon_RightHalf);
-                    GuiComponent.blit(poseStack, iconX, y, 0, 0, 8, 8, 8, 8);
-                }
+                GuiComponent.blit(poseStack, iconX, y, 0, 0, 4, 8, 8, 8);
+                GuiComponent.blit(poseStack, iconX + 4, y, 4, 0, 4, 8, 8, 8);
             }
         }
+        int topColorIndex = Math.min(currentLevel, COLOR_LEVELS.length - 1);
+        float[] topColor = COLOR_LEVELS[topColorIndex];
+        RenderSystem.setShaderColor(topColor[0], topColor[1], topColor[2], topColor[3]);
 
+        for (int i = 0; i < 10; i++) {
+            int iconX = x + (i * 8);
+            int requiredHealthLeft = i * 2;
+            int requiredHealthRight = i * 2 + 1;
+
+            if (healthInTopLevel > requiredHealthLeft) {
+                GuiComponent.blit(poseStack, iconX, y, 0, 0, 4, 8, 8, 8);
+            }
+            if (healthInTopLevel > requiredHealthRight) {
+                GuiComponent.blit(poseStack, iconX + 4, y, 4, 0, 4, 8, 8, 8);
+            }
+        }
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     });
 }

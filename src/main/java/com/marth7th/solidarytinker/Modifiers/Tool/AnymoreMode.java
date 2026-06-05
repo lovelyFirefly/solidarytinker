@@ -2,9 +2,9 @@ package com.marth7th.solidarytinker.Modifiers.Tool;
 
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
-import com.marth7th.solidarytinker.tools.tinkeritem.SoulGe;
-import com.marth7th.solidarytinker.tools.tinkeritem.SoulgeFuel;
-import com.marth7th.solidarytinker.util.method.SoulgeHelper;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeFuel;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;

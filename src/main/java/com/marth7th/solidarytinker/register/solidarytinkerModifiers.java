@@ -60,7 +60,8 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Injured> INJURED_STATIC_MODIFIER = COMMON_MODIFIERS.register("injured", Injured::new);   //重伤
     public static final StaticModifier<ExtremelyCold> EXTREMELYCOLD_STATIC_MODIFIER = COMMON_MODIFIERS.register("extremelycold", ExtremelyCold::new);   //极寒
     public static final StaticModifier<Brittle> BRITTLE_STATIC_MODIFIER = COMMON_MODIFIERS.register("brittle", Brittle::new);   //脆质化
-    public static final StaticModifier<ColdFetters> COLDFETTERS_STATIC_MODIFIER = COMMON_MODIFIERS.register("coldfetters", ColdFetters::new);   //寒冰血脉
+    public static final StaticModifier<ColdFetters> COLDFETTERS_STATIC_MODIFIER = COMMON_MODIFIERS.register("coldfetters", ColdFetters::new);
+    public static final StaticModifier<ColdShield> COLD_SHIELD_STATIC_MODIFIER = COMMON_MODIFIERS.register("coldshield", ColdShield::new);
     public static final StaticModifier<Loyal> LOYAL_STATIC_MODIFIER = COMMON_MODIFIERS.register("loyal", Loyal::new);   //忠诚
     public static final StaticModifier<Lightningbolt> LIGHTNINGBOLT_STATIC_MODIFIER = COMMON_MODIFIERS.register("lightningbolt", Lightningbolt::new);   //引雷
     public static final StaticModifier<test> TEST_STATIC_MODIFIER = COMMON_MODIFIERS.register("test", test::new);   //测试

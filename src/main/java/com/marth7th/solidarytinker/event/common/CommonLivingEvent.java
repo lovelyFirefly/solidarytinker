@@ -14,8 +14,8 @@ import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.solidarytinker;
-import com.marth7th.solidarytinker.tools.tinkeritem.PerceptionRapier;
-import com.marth7th.solidarytinker.util.ToolDataNBTCache;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.PerceptionRapier;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
 import net.minecraft.nbt.CompoundTag;
@@ -45,12 +45,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
-import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -268,6 +266,7 @@ public class CommonLivingEvent {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void LivingDeathEvent(LivingDeathEvent event) {
         if (event.getEntity() instanceof Player player && player.isDeadOrDying()) {
+            if(event.isCanceled())return;
             List<ServerPlayer> haveDarkStar = new ArrayList<>();
             if (player.getLevel() instanceof ServerLevel serverLevel) {
                 List<ServerPlayer> playerList = serverLevel.players();
@@ -295,6 +294,7 @@ public class CommonLivingEvent {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void hoshinoPreventDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        if(event.isCanceled())return;
         if (ModifierLevel.getTotalArmorModifierlevel(serverPlayer, solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) > 0) {
             int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
             if (stagnationTime > 0) return;
@@ -378,7 +378,7 @@ public class CommonLivingEvent {
             int max = level * 5;
             int per = blockNumber / max;
             if (blockNumber > 0 && event.getAmount() >= player.getMaxHealth() * 0.2f) {
-                event.setAmount(event.getAmount() * 0.05f);
+                event.setAmount(0);
                 if (player.level.isClientSide) {
                     player.level.playSound(null, player.getOnPos(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.AMBIENT, 1, per);
                 }
@@ -484,42 +484,43 @@ public class CommonLivingEvent {
 
     @SubscribeEvent
     public static void runPlayerStagnationUpdate(TickEvent.PlayerTickEvent event) {
-        var player = event.player;
-        if (event.side.isServer() && event.phase == TickEvent.Phase.END) {
-            if (player instanceof ServerPlayer serverPlayer) {
-                if (serverPlayer.tickCount % 4 == 0) {
-                    int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
-                    if (serverPlayer.tickCount % 20 == 0) {
-                        if (stagnationTime == 1) {
-                            AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, 0);
-                            serverPlayer.setHealth(serverPlayer.getMaxHealth());
-                        }
-                        if (stagnationTime > 0) {
-                            AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, stagnationTime - 1);
-                        }
-                    }
-                    var modifierID = solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId();
-                    if (ModifierLevel.getTotalArmorModifierlevel(serverPlayer, modifierID) > 0) {
-                        if (serverPlayer.tickCount % 40 == 0) {
-                            float abAmount = serverPlayer.getAbsorptionAmount();
-                            if (abAmount < serverPlayer.getMaxHealth() * 2) {
-                                serverPlayer.setAbsorptionAmount(abAmount + serverPlayer.getMaxHealth() * 0.04f);
-                            }
-                            serverPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 1, false, false));
-                        }
-                    }
-                    int[] cdArray = new int[]{0, 0, 0, 0};
-                    EquipmentSlot[] armorSlots = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-                    for (int i = 0; i < armorSlots.length; i++) {
-                        var armor = serverPlayer.getItemBySlot(armorSlots[i]);
-                        var view = ToolStack.from(armor);
-                        int currentCD = AbsoluteJustice.getHoshinoStagnationWaitTime(view);
-                        if (currentCD == 0) continue;
-                        cdArray[i] = currentCD;
-                    }
-                    STChannel.SendToPlayer(new StagnationUpdatePacket(cdArray[0], cdArray[1], cdArray[2], cdArray[3], stagnationTime), serverPlayer);
+        if (event.side.isClient() || event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (event.player instanceof ServerPlayer serverPlayer) {
+            int tickCount = serverPlayer.tickCount;
+            if (tickCount % 20 == 0) {
+                int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
+                if (stagnationTime == 1) {
+                    AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, 0);
+                    serverPlayer.setHealth(serverPlayer.getMaxHealth());
+                } else if (stagnationTime > 0) {
+                    AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, stagnationTime - 1);
                 }
-                STChannel.sendToClient(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer)));
+            }
+            if (tickCount % 40 == 0) {
+                var modifierID = solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId();
+                if (ModifierLevel.getTotalArmorModifierlevel(serverPlayer, modifierID) > 0) {
+                    float abAmount = serverPlayer.getAbsorptionAmount();
+                    float maxHealth = serverPlayer.getMaxHealth();
+                    if (abAmount < maxHealth * 2) {
+                        serverPlayer.setAbsorptionAmount(abAmount + maxHealth * 0.04f);
+                    }
+                    serverPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 1, false, false));
+                }
+            }
+
+            if (tickCount % 4 == 0) {
+                int[] cdArray = new int[]{0, 0, 0, 0};
+                EquipmentSlot[] armorSlots = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+                for (int i = 0; i < armorSlots.length; i++) {
+                    var armor = serverPlayer.getItemBySlot(armorSlots[i]);
+                    var view = ToolStack.from(armor);
+                    cdArray[i] = AbsoluteJustice.getHoshinoStagnationWaitTime(view);
+                }
+                int currentStagnation = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
+                STChannel.SendToPlayer(new StagnationUpdatePacket(cdArray[0], cdArray[1], cdArray[2], cdArray[3], currentStagnation), serverPlayer);
+                STChannel.SendToPlayer(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer)), serverPlayer);
             }
         }
     }
@@ -545,6 +546,7 @@ public class CommonLivingEvent {
     @SubscribeEvent
     public static void onEntityKilledByRapier(LivingDeathEvent event) {
         var killer=event.getSource().getEntity();
+        if(event.isCanceled())return;
         if(killer instanceof Player player){
             var stack =player.getMainHandItem();
             if (!stack.isEmpty() && stack.getItem() instanceof PerceptionRapier) {

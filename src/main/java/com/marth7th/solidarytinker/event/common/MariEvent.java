@@ -89,7 +89,7 @@ public class MariEvent {
                 float abAmount=(healAmount - needHealAmount) * 0.8f;
                 if(abAmount>0){
                     var currentAbsAmount=player.getAbsorptionAmount();
-                    if(currentAbsAmount>player.getMaxHealth() * 2 * overloadHealLevel)return;
+                    if(currentAbsAmount>player.getMaxHealth()  * overloadHealLevel)return;
                     player.setAbsorptionAmount(player.getAbsorptionAmount() + abAmount);
                 }
             }

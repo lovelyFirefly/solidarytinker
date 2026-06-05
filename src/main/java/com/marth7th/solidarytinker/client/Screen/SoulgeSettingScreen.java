@@ -3,7 +3,7 @@ package com.marth7th.solidarytinker.client.Screen;
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SoulgeConfigPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
-import com.marth7th.solidarytinker.util.method.SoulgeHelper;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractSliderButton;

@@ -8,10 +8,10 @@
       "melee_damage": 0.35
     },
     "tconstruct:head": {
-      "durability": 1120,
+      "durability": 1350,
       "mining_speed": 7.5,
       "mining_tier": "minecraft:netherite",
-      "melee_attack": 4.5
+      "melee_attack": 8
     },
     "tconstruct:limb": {
       "durability": 1052,
@@ -26,25 +26,25 @@
     },
     "tconstruct:maille": {},
     "tconstruct:plating_helmet": {
-      "armor": 5,
+      "armor": 6,
       "durability": 536,
       "knockback_resistance": 0.1,
-      "toughness": 1.0
+      "toughness": 2.0
     },
     "tconstruct:plating_chestplate": {
       "armor": 9,
       "durability": 890,
       "knockback_resistance": 0.1,
-      "toughness": 1.0
+      "toughness": 2.0
     },
     "tconstruct:plating_leggings": {
-      "armor": 6,
+      "armor": 8,
       "durability": 756,
       "knockback_resistance": 0.1,
-      "toughness": 1.0
+      "toughness": 2.0
     },
     "tconstruct:plating_boots": {
-      "armor": 5,
+      "armor": 6,
       "durability": 632,
       "knockback_resistance": 0.1,
       "toughness": 1.0
@@ -69,14 +69,6 @@
       "cooldown": 10,
       "plasmarange": 40,
       "damagemultiplier": 3.5
-    },
-    "tinkers_ingenuity:battery": {
-      "energy_capacity": 84000,
-      "durability": 0.4
-    },
-    "tinkers_ingenuity:laser_medium": {
-      "laser_range": 40,
-      "cooldown": 0.1
     },
     "solidarytinker:perception_core": {
       "max_level": 25,

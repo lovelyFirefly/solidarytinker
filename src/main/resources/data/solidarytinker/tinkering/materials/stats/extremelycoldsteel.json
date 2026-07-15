@@ -22,7 +22,7 @@
     "tconstruct:grip": {
       "durability": 1.1,
       "accuracy": 3.0,
-      "melee_damage": 1.0
+      "melee_damage": 25.0
     },
     "tconstruct:maille": {},
     "tconstruct:shield_core": {},
@@ -33,13 +33,13 @@
       "toughness": 2.0
     },
     "tconstruct:plating_chestplate": {
-      "armor": 17.0,
+      "armor": 16.0,
       "durability": 756,
       "knockback_resistance": 0.1,
       "toughness": 2.0
     },
     "tconstruct:plating_leggings": {
-      "armor": 15.0,
+      "armor": 14.0,
       "durability": 621,
       "knockback_resistance": 0.1,
       "toughness": 2.0
@@ -78,15 +78,15 @@
       "slash_color": 6
     },
     "solidarytinker:soulge_heart": {
-      "detection_range": 20,
+      "detection_range": 30,
       "exert_times": 18,
-      "attack_frequency": 5,
-      "kill_threshold": 0.22
+      "attack_frequency": 14,
+      "kill_threshold": 0.36
     },
     "solidarytinker:core_battery": {
       "attack_range": 6,
       "target_amount": 12,
-      "energy_capability": 956000
+      "energy_capability": 9560000
     },
     "solidarytinker:perception_core": {
       "max_level": 35,

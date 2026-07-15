@@ -1,7 +1,7 @@
 {
   "type": "tconstruct:material_melting",
   "input": "solidarytinker:lochi_mari",
-  "temperature": 1900,
+  "temperature": 4653,
   "result": {
     "fluid": "solidarytinker:molten_lochi_mari",
     "amount": 90

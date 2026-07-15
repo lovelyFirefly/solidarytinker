@@ -22,33 +22,33 @@
     "tconstruct:grip": {
       "durability": 2.0,
       "accuracy": 3.0,
-      "melee_damage": 25.0
+      "melee_damage": 150.0
     },
     "tconstruct:maille": {},
     "tconstruct:shield_core": {},
     "tconstruct:plating_helmet": {
-      "armor": 9.0,
+      "armor": 45.0,
       "durability": 23675,
       "knockback_resistance": 1,
-      "toughness": 9.0
+      "toughness": 100
     },
     "tconstruct:plating_chestplate": {
-      "armor": 19.0,
+      "armor": 55.0,
       "durability": 32684,
       "knockback_resistance": 1,
-      "toughness": 9.0
+      "toughness": 100
     },
     "tconstruct:plating_leggings": {
-      "armor": 17.0,
+      "armor": 50.0,
       "durability": 30254,
       "knockback_resistance": 1,
-      "toughness": 9.0
+      "toughness": 100
     },
     "tconstruct:plating_boots": {
-      "armor": 8.0,
+      "armor": 45.0,
       "durability": 24057,
       "knockback_resistance": 1,
-      "toughness": 9.0
+      "toughness": 100
     },
     "tconstruct:plating_shield": {
       "durability": 30254,

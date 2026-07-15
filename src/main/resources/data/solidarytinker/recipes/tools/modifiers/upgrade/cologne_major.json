@@ -1,0 +1,32 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "etshtinker:lightless_alloy"
+    },
+    {
+      "item": "lootr:trophy"
+    },
+    {
+      "item": "undergarden:regalium_crystal"
+    },
+    {
+      "item": "tconstruct:pig_iron_ingot"
+    },
+    {
+      "item": "iceandfire:dragonbone"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "solidarytinker:cologne_major",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/melee"
+  }
+}

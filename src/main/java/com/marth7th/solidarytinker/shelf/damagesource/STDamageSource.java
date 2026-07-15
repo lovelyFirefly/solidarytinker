@@ -9,7 +9,7 @@ public class STDamageSource {
     public static final DamageSource MercuryPoisoning = new DamageSource("mercurypoisoning").bypassArmor().bypassMagic();
 
     public static DamageSource tinker(LivingEntity entity) {
-        return new EntityDamageSource("tinker", entity).bypassArmor().bypassMagic().bypassEnchantments();
+        return new EntityDamageSource("tinker", entity).bypassArmor().bypassMagic().bypassEnchantments().bypassInvul();
     }
     public static final DamageSource blade = new DamageSource("blade").bypassArmor().bypassMagic().setMagic();
     public static DamageSource blade(LivingEntity entity) {

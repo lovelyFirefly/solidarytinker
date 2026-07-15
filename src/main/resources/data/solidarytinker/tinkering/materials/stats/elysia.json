@@ -38,7 +38,7 @@
     "solidarytinker:soulge_heart": {
       "detection_range": 36,
       "exert_times": 36,
-      "attack_frequency": 6,
+      "attack_frequency": 8,
       "kill_threshold": 0.36
     },
     "solidarytinker:core_battery": {

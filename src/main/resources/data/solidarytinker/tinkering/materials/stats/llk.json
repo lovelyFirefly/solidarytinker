@@ -22,7 +22,7 @@
     "tconstruct:grip": {
       "durability": 1.2,
       "accuracy": 1.0,
-      "melee_damage": 3.0
+      "melee_damage": 15.0
     },
     "tconstruct:maille": {},
     "tconstruct:shield_core": {},

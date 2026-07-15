@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "item": "solidarytinker:key_cast"
+  },
+  "cast_consumed": false,
+  "fluid": {
+    "name": "tcintegrations:cloggrum",
+    "amount": 360
+  },
+  "result": "aether:bronze_dungeon_key",
+  "cooling_time": 200
+}

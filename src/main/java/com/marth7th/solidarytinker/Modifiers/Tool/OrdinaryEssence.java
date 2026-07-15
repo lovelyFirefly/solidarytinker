@@ -71,10 +71,6 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
                 }
             }
         }
-        var killLine = ToolDataNBTCache.getInstantKill(tool);
-        if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine && target.isAlive()) {
-            SpecialLoot.runSpecialKill(target, attacker);
-        }
     }
 
     @Override
@@ -86,13 +82,16 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
         var damage1=ToolDataNBTCache.getDamage1(tool);
         var damage2=ToolDataNBTCache.getDamage2(tool);
 
-        var finalDamage=(damage+damage1 * (1+damage2));
+        var finalDamage=(damage+damage1+baseDamage * (1+damage2));
         ATTACK_DAMAGE_CACHE.put(attacker.getUUID(), finalDamage);
         var vp=ToolDataNBTCache.getVP(tool);
         if(context.isFullyCharged()&&vp>0){
             attacker.heal(attacker.getMaxHealth() * vp);
         }
-
+        var killLine = ToolDataNBTCache.getInstantKill(tool);
+        if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine) {
+            SpecialLoot.runSpecialKill(target, attacker);
+        }
         return finalDamage;
     }
 

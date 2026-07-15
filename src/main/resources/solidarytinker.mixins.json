@@ -11,9 +11,12 @@
     "EntityMixin",
     "LivingEntityMixin",
     "MobMixin",
+    "ProjectileMixin",
+    "ProjectileUtilMixin",
     "TargetDummyEntityMixin",
     "TinkerCurioArrowFix",
-    "ToolAttackUtilMixin"
+    "ToolAttackUtilMixin",
+    "Invoker.InventoryAccessor"
   ],
   "client": [
     "LightTextureMixin"

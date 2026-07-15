@@ -4,6 +4,6 @@
     "name": "solidarytinker:molten_heavy_armor_steel",
     "amount": 90
   },
-  "temperature": 1400,
+  "temperature": 1725,
   "output": "solidarytinker:heavy_armor_steel"
 }

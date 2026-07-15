@@ -4,11 +4,19 @@
       {
         "name": "solidarytinker:removeradition",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
       }
     ],
     "tconstruct:ranged": [
       {
         "name": "solidarytinker:removeradition",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
         "level": 1
       }
     ],
@@ -16,11 +24,19 @@
       {
         "name": "solidarytinker:clean",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
       }
     ],
     "tinkersinnovation:shield": [
       {
         "name": "solidarytinker:clean",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
         "level": 1
       }
     ],
@@ -28,11 +44,19 @@
       {
         "name": "solidarytinker:clean",
         "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 1
       }
     ],
     "tinkers_ingenuity:curio": [
       {
         "name": "solidarytinker:cleancurio",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
         "level": 1
       }
     ]

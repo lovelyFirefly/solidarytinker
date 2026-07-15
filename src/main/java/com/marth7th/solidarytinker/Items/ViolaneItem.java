@@ -11,6 +11,7 @@ import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 import pyre.tinkerslevellingaddon.ImprovableModifier;
 import pyre.tinkerslevellingaddon.util.ToolLevellingUtil;
+import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -41,6 +42,7 @@ public class ViolaneItem extends Item {
     }
 
     private void checkAndUpdate(ServerPlayer serverPlayer, ItemStack stack) {
+        if(!stack.is(TinkerTags.Items.MODIFIABLE))return;
         ToolStack tool = ToolStack.from(stack);
         int currentLevel = tool.getPersistentData().getInt(ImprovableModifier.LEVEL_KEY);
         boolean isBroadTool = ToolLevellingUtil.isBroadTool(tool);

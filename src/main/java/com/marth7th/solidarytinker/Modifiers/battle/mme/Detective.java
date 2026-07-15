@@ -11,29 +11,36 @@ import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class Detective extends Modifier implements MeleeDamageModifierHook, InventoryTickModifierHook {
+public class Detective extends Modifier implements MeleeDamageModifierHook, InventoryTickModifierHook , MeleeHitModifierHook {
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK,ModifierHooks.MELEE_DAMAGE);
+        hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK,ModifierHooks.MELEE_DAMAGE,ModifierHooks.MELEE_HIT);
     }
 
     @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        var attacker=context.getAttacker();
         var target=context.getLivingTarget();
         if(target == null||!context.isFullyCharged())return damage;
-        var source= DamageSource.indirectMagic(attacker,attacker);
-        target.invulnerableTime=0;
-        target.hurt(source,attacker.getMaxHealth() * 0.4f * modifier.getLevel());
         if(target.hasEffect(MobEffects.GLOWING)){
             return damage * (1 + (0.3f* modifier.getLevel()));
         }
         return damage;
+    }
+
+    @Override
+    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
+        var attacker=context.getAttacker();
+        var target=context.getLivingTarget();
+        if(target == null||!context.isFullyCharged())return;
+        var source= DamageSource.indirectMagic(attacker,attacker);
+        target.invulnerableTime=0;
+        target.hurt(source,attacker.getMaxHealth() * 0.4f * modifier.getLevel());
     }
 
     @Override

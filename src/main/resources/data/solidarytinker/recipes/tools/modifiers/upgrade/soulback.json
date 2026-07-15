@@ -1,0 +1,36 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "minecraft:sculk_vein",
+      "amount_needed": 5
+    },
+    {
+      "item": "meetyourfight:phantoplasm"
+    },
+    {
+      "item": "minecraft:sculk_vein",
+      "amount_needed": 5
+    },
+    {
+      "item": "tinkers_thinking:spectre_ingot",
+      "amount_needed": 16
+    },
+    {
+      "item": "tinkerscalibration:soulgold_ingot",
+      "amount_needed": 16
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "solidarytinker:soulback",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

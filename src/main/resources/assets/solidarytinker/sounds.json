@@ -78,5 +78,15 @@
         "stream": "true"
       }
     ]
+  },
+  "head_shot": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.head_shot",
+    "sounds": [
+      {
+        "name": "solidarytinker:head_shot",
+        "stream": "true"
+      }
+    ]
   }
 }

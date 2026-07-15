@@ -29,6 +29,7 @@ import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
@@ -127,7 +128,9 @@ public class ClientEventHandler {
                     var stack = player.getMainHandItem();
                     if (stack.getItem() instanceof SoulGe) {
                         var view = ToolStack.from(stack);
-                        Minecraft.getInstance().setScreen(new SoulgeSettingScreen(view));
+                        if(view.getModifierLevel(new ModifierId("solidarytinker:inferno"))>0){
+                            Minecraft.getInstance().setScreen(new SoulgeSettingScreen(view));
+                        }
                     }else if(stack.getItem() instanceof PerceptionRapier){
                         var view=ToolStack.from(stack);
                         CompoundTag killsTag = view.getPersistentData().getCompound(ToolDataNBTCache.kill_stats);

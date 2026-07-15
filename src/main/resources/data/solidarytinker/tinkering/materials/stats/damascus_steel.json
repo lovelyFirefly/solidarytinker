@@ -22,9 +22,10 @@
     "tconstruct:grip": {
       "durability": 0.2,
       "accuracy": 1.0,
-      "melee_damage": 5.0
+      "melee_damage": 15.0
     },
     "tconstruct:maille": {},
+    "tconstruct:shield_core": {},
     "tconstruct:plating_helmet": {
       "armor": 3.0,
       "durability": 750,

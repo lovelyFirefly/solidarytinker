@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "solidarytinker:trident_head_cast"
+    "solidarytinker:trident_head_cast",
+    "solidarytinker:key_cast"
   ]
 }

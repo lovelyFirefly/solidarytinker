@@ -23,43 +23,43 @@ import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 
 import java.util.List;
 
-public class Corrode extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook , ProcessLootModifierHook {
+public class Corrode extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook, ProcessLootModifierHook {
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT,ModifierHooks.PROCESS_LOOT,ModifierHooks.PROJECTILE_HIT);
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.PROCESS_LOOT, ModifierHooks.PROJECTILE_HIT);
     }
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        if(context.getLivingTarget()!=null&&context.getPlayerAttacker()!=null){
-            addCorrode(context.getLivingTarget(),modifier.getLevel());
-            context.getLivingTarget().hurt(DamageSource.explosion(context.getPlayerAttacker()),1);
+        if (context.getLivingTarget() != null && context.getPlayerAttacker() != null) {
+            addCorrode(context.getLivingTarget(), modifier.getLevel());
+            context.getLivingTarget().invulnerableTime=0;
+            context.getLivingTarget().hurt(DamageSource.explosion(context.getPlayerAttacker()), 1);
         }
     }
 
     @Override
     public boolean onProjectileHitEntity(ModifierNBT modifiers, NamespacedNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        if(target!=null){
-            addCorrode(target,modifier.getLevel());
-            target.hurt(DamageSource.explosion(attacker),1);
+        if (target != null) {
+            addCorrode(target, modifier.getLevel());
+            target.invulnerableTime=0;
+            target.hurt(DamageSource.explosion(attacker), 1);
         }
         return false;
     }
 
-    private void addCorrode(LivingEntity entity, int amount){
-        var nbt=entity.getPersistentData();
-        int current=nbt.getInt("corrode_amount");
-        if(current<200){
-            nbt.putInt("corrode_amount",current+amount);
+    private void addCorrode(LivingEntity entity, int amount) {
+        var nbt = entity.getPersistentData();
+        int current = nbt.getInt("corrode_amount");
+        if (current < 200) {
+            nbt.putInt("corrode_amount", current + amount);
         }
     }
 
     @Override
     public void processLoot(IToolStackView tool, ModifierEntry modifier, List<ItemStack> generatedLoot, LootContext context) {
-        for(ItemStack stack:generatedLoot){
-            if(stack.is(SearchTools.findItem("biomancy:mob_gland"))){
-                stack.setCount(stack.getCount() * 5);
-            }
-        }
+        var item = SearchTools.findItem("biomancy:mob_gland");
+        var stack = new ItemStack(item, 4);
+        generatedLoot.add(stack);
     }
 }

@@ -4,6 +4,6 @@
     "name": "solidarytinker:molten_dwarf",
     "amount": 90
   },
-  "temperature": 6300,
+  "temperature": 8192,
   "output": "solidarytinker:dwarf"
 }

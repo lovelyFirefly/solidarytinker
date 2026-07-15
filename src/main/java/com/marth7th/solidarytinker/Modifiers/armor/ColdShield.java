@@ -16,6 +16,7 @@ import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.armor.ProtectionModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
@@ -26,7 +27,7 @@ public class ColdShield extends Modifier implements InventoryTickModifierHook, M
 
     @Override
     public int getPriority() {
-        return 2147483647;
+        return 25601440;
     }
 
     @Override
@@ -65,6 +66,8 @@ public class ColdShield extends Modifier implements InventoryTickModifierHook, M
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         LivingEntity entity = context.getEntity();
         Level world = entity.level;
+        var sourceID=source.getMsgId();
+        if(sourceID.equals("dementor")||sourceID.equals("dispell"))return amount;
 
         int shields = getShieldCount(tool);
         if (amount <= 0 || shields <= 0) {

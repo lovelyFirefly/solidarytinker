@@ -65,7 +65,7 @@ public enum RapierAffixes {
         }
     }
 
-    RapierAffixes(ResourceLocation location, float max, float min, String back, boolean isPer, int roll,float maxVal){
+    RapierAffixes(ResourceLocation location, float min, float max, String back, boolean isPer, int roll,float maxVal){
          this.location = location;
          this.max = max;
          this.min = min;

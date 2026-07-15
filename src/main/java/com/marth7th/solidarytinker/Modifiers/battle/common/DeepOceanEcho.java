@@ -65,7 +65,7 @@ public class DeepOceanEcho extends BattleModifier {
             list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("当前回声点数", String.valueOf(a),new int[] {0x99b1ff},60,1000,false));
             list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("每点回声所增幅的伤害", level * 0.5f + "攻击力",new int[] {0x99b1ff},60,1000,false));
             list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("实际提升的总伤害", Math.min((level * 0.5f) * a, MaxValue()) + "攻击力",new int[] {0x99b1ff},60,1000,false));
-            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("你已是完全之龙，足以审判众神", "你已经掌握" + level + "层权能",new int[] {0x99b1ff},60,1000,false));
+            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("迄今为止", "你已经掌握" + level + "层权能",new int[] {0x99b1ff},60,1000,false));
         }
     }
 }

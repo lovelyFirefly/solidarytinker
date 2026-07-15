@@ -22,21 +22,22 @@ public class HunterPlay extends Modifier implements MeleeDamageModifierHook{
     @Override
     public float getMeleeDamage(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
         var target = context.getLivingTarget();
+        var level=modifier.getLevel();
 
         if (target instanceof Mob mob) {
             float multiplier = 1.0f;
             boolean hasArmor = StreamSupport.stream(mob.getArmorSlots().spliterator(), false)
                     .anyMatch(stack -> !stack.isEmpty());
             if (!hasArmor) {
-                multiplier += 1.0f;
+                multiplier += 0.125f * level;
             }
             var capOptional = mob.getCapability(MobTraitCap.CAPABILITY);
             int tankLevel = capOptional.map(cap -> cap.getTraitLevel(LHTraits.TANK.get())).orElse(0);
             if (tankLevel < 3) {
-                multiplier += 0.5f;
+                multiplier += 0.225f* level;
             }
             if (mob.getArmorValue() < 10) {
-                multiplier += 0.25f;
+                multiplier += 0.175f* level;
             }
             return damage * multiplier;
         }

@@ -9,7 +9,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.function.Supplier;
 
 public class SolidarytinkerSound {
-    public static final DeferredRegister<SoundEvent> sound = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, solidarytinker.MOD_ID);
+    private static final DeferredRegister<SoundEvent> sound = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, solidarytinker.MOD_ID);
     public static final Supplier<SoundEvent> electric_hit = sound.register("electric_hit", () -> new SoundEvent(solidarytinker.getResource("electric_hit")));
     public static final Supplier<SoundEvent> electric_not_full = sound.register("electric_not_full", () -> new SoundEvent(solidarytinker.getResource("electric_not_full")));
     public static final Supplier<SoundEvent> electric_cooldown = sound.register("electric_cooldown", () -> new SoundEvent(solidarytinker.getResource("electric_cooldown")));
@@ -18,6 +18,7 @@ public class SolidarytinkerSound {
     public static final Supplier<SoundEvent> mika_star_explosion = sound.register("mika_star_explosion", () -> new SoundEvent(solidarytinker.getResource("mika_star_explosion")));
     public static final Supplier<SoundEvent> lurk = sound.register("lurk", () -> new SoundEvent(solidarytinker.getResource("lurk")));
     public static final Supplier<SoundEvent> delta_die = sound.register("delta_die", () -> new SoundEvent(solidarytinker.getResource("delta_die")));
+    public static final Supplier<SoundEvent> head_shot = sound.register("head_shot", () -> new SoundEvent(solidarytinker.getResource("head_shot")));
     public static void register(IEventBus bus){
         sound.register(bus);
     }

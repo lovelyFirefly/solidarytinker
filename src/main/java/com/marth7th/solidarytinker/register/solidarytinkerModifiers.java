@@ -2,6 +2,8 @@ package com.marth7th.solidarytinker.register;
 
 import com.marth7th.solidarytinker.Modifiers.Both.*;
 import com.marth7th.solidarytinker.Modifiers.Tool.*;
+import com.marth7th.solidarytinker.Modifiers.Tool.OrdinaryEssence;
+import com.marth7th.solidarytinker.Modifiers.Tool.Soulge.*;
 import com.marth7th.solidarytinker.Modifiers.armor.*;
 import com.marth7th.solidarytinker.Modifiers.battle.Uncategorized.Pilgrimage;
 import com.marth7th.solidarytinker.Modifiers.battle.biomancy.Corrode;
@@ -22,8 +24,8 @@ import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
 import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
 
 public class solidarytinkerModifiers {
-    private static ModifierDeferredRegister COMMON_MODIFIERS = ModifierDeferredRegister.create(MOD_ID);
-    private static ModifierDeferredRegister L2 = ModifierDeferredRegister.create(MOD_ID);
+    private static final ModifierDeferredRegister COMMON_MODIFIERS = ModifierDeferredRegister.create(MOD_ID);
+    private static final ModifierDeferredRegister L2 = ModifierDeferredRegister.create(MOD_ID);
     public static final StaticModifier<nos> NOS_STATIC_MODIFIER = COMMON_MODIFIERS.register("nos", nos::new);   //测试
     public static final StaticModifier<Protonation> PROTONATION_STATIC_MODIFIER = COMMON_MODIFIERS.register("protonation", Protonation::new);   //测试
     public static final StaticModifier<DarkStar> DARKSTAR_STATIC_MODIFIER = COMMON_MODIFIERS.register("darkstar", DarkStar::new);   //暗星
@@ -85,23 +87,14 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<Wtf> WTF_STATIC_MODIFIER = COMMON_MODIFIERS.register("wtf", Wtf::new);
     public static final StaticModifier<StartEnd> START_END_STATIC_MODIFIER = COMMON_MODIFIERS.register("startend", StartEnd::new);
     public static final StaticModifier<Hve> HVE_STATIC_MODIFIER = COMMON_MODIFIERS.register("hve", Hve::new);
-    public static final StaticModifier<AnymoreMode> ANYMORE_MODE_STATIC_MODIFIER = COMMON_MODIFIERS.register("anymoremode", AnymoreMode::new);
-    public static final StaticModifier<OverloadBurn> OVERLOAD_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("overloadburn", OverloadBurn::new);
-    public static final StaticModifier<ExtraBurn> EXTRA_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("extraburn", ExtraBurn::new);
 
     public static final StaticModifier<Detective> DETECTIVE_STATIC_MODIFIER = COMMON_MODIFIERS.register("detective", Detective::new);
     public static final StaticModifier<MagicShield> MAGIC_SHIELD_STATIC_MODIFIER = COMMON_MODIFIERS.register("magicshield", MagicShield::new);
-
-
-
     public static final StaticModifier<HealHalo> HEAL_HALO_STATIC_MODIFIER = COMMON_MODIFIERS.register("healhalo", HealHalo::new);
-    public static final StaticModifier<HealLight> HEAL_LIGHT_STATIC_MODIFIER = COMMON_MODIFIERS.register("heallight", HealLight::new);
     public static final StaticModifier<OverLoadHeal> OVER_LOAD_HEAL_STATIC_MODIFIER = COMMON_MODIFIERS.register("overloadheal", OverLoadHeal::new);
     public static final StaticModifier<Liberation> LIBERATION_STATIC_MODIFIER = COMMON_MODIFIERS.register("liberation", Liberation::new);
     public static final StaticModifier<LightShield> LIGHT_SHIELD_STATIC_MODIFIER = COMMON_MODIFIERS.register("lightshield", LightShield::new);
     public static final StaticModifier<LittleCat> LITTLE_CAT_STATIC_MODIFIER = COMMON_MODIFIERS.register("littlecat", LittleCat::new);
-
-    public static final StaticModifier<TrembleStaff> TREMBLE_STAFF_STATIC_MODIFIER = COMMON_MODIFIERS.register("tremblestaff", TrembleStaff::new);
 
     public static final StaticModifier<VoidTouch> VOID_TOUCH_STATIC_MODIFIER = COMMON_MODIFIERS.register("voidtouch", VoidTouch::new);
     public static final StaticModifier<MikaStar> MIKA_STAR_STATIC_MODIFIER = COMMON_MODIFIERS.register("mikastar", MikaStar::new);
@@ -131,6 +124,23 @@ public class solidarytinkerModifiers {
     public static final StaticModifier<NoLevelsModifier> CHASING_SHADOW = COMMON_MODIFIERS.register("chasing_shadow", NoLevelsModifier::new);
     public static final StaticModifier<NoLevelsModifier> comfortablehold = COMMON_MODIFIERS.register("comfortablehold", NoLevelsModifier::new);
     public static final StaticModifier<NoLevelsModifier> VERDICT = COMMON_MODIFIERS.register("verdict", NoLevelsModifier::new);
+
+    public static final StaticModifier<Warped> WARPED_STATIC_MODIFIER = COMMON_MODIFIERS.register("warped", Warped::new);
+    public static final StaticModifier<NiaoMa> NIAO_MA_STATIC_MODIFIER = COMMON_MODIFIERS.register("niaoma", NiaoMa::new);
+    public static final StaticModifier<HeadShot> HEAD_SHOT_STATIC_MODIFIER = COMMON_MODIFIERS.register("headshot", HeadShot::new);
+    public static final StaticModifier<SomatizationDemon> SOMATIZATION_DEMON_STATIC_MODIFIER = COMMON_MODIFIERS.register("somatizationdemon", SomatizationDemon::new);
+    public static final StaticModifier<CologneMajor> COLOGNE_MAJOR_STATIC_MODIFIER = COMMON_MODIFIERS.register("cologne_major", CologneMajor::new);
+
+    public static final StaticModifier<ZywooPlay> ZYWOOPLAY_STATIC_MODIFIER = COMMON_MODIFIERS.register("zywooplay", ZywooPlay::new);
+    public static final StaticModifier<Soulback> SOULBACK_STATIC_MODIFIER = COMMON_MODIFIERS.register("soulback", Soulback::new);
+    public static final StaticModifier<InfernoCore> INFERNO_CORE_STATIC_MODIFIER = COMMON_MODIFIERS.register("inferno_core", InfernoCore::new);
+    public static final StaticModifier<TrembleStaff> TREMBLE_STAFF_STATIC_MODIFIER = COMMON_MODIFIERS.register("tremblestaff", TrembleStaff::new);
+    public static final StaticModifier<RealityRuler> REALITY_RULER_STATIC_MODIFIER = COMMON_MODIFIERS.register("reality_ruler", RealityRuler::new);
+    public static final StaticModifier<AnymoreMode> ANYMORE_MODE_STATIC_MODIFIER = COMMON_MODIFIERS.register("anymoremode", AnymoreMode::new);
+    public static final StaticModifier<OverloadBurn> OVERLOAD_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("overloadburn", OverloadBurn::new);
+    public static final StaticModifier<ExtraBurn> EXTRA_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("extraburn", ExtraBurn::new);
+    public static final StaticModifier<NoLevelsModifier> FOCUS_STATIC_MODIFIER = COMMON_MODIFIERS.register("focus", NoLevelsModifier::new);
+
     public static void register(IEventBus bus){
         COMMON_MODIFIERS.register(bus);
         if(ModloadCotext.isLoadedL2){

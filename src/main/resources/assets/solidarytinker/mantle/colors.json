@@ -21,7 +21,8 @@
     "sport_lochi_mari": "#ffaa7f",
     "llk": "#ce6cff",
     "mika": "#fbbeff",
-    "alid": "#9d0002"
+    "alid": "#9d0002",
+    "warped_wood": "#4fe3cb"
   },
   "modifier.solidarytinker": {
     "_白矮星_": null,
@@ -44,6 +45,7 @@
     "deepoceanblessing": "#7e96ff",
     "deepoceanecho": "#1a3fc2",
     "deepoceanprotect": "#495bc2",
+    "somatizationdemon": "#9dc4ff",
     "deepoceanchew": "#1a3fc2",
     "_血肉_": null,
     "corrode": "#cc483f",
@@ -124,7 +126,6 @@
 
     "littlecat": "#ffaa7f",
     "healhalo": "#ffaa7f",
-    "heallight": "#ffaa7f",
     "overloadheal": "#ffaa7f",
     "liberation": "#ffaa7f",
     "lightshield": "#ffaa7f",
@@ -159,10 +160,15 @@
     "chasing_shadow": "#7b08ff",
     "comfortablehold": "#fff4c4",
     "verdict": "#ff9650",
-    "ether": "#acfffa"
+    "ether": "#acfffa",
+    "warped": "#4fe3cb",
+    "niaoma": "#4fe3cb",
+    "headshot": "#5d1111",
+    "cologne_major": "#52ff97"
 
   },
   "harvest_tier.solidarytinker": {
-    "momo": "#ffc9ff"
+    "momo": "#ffc9ff",
+   "niaoma": "#4fe3cb"
   }
 }

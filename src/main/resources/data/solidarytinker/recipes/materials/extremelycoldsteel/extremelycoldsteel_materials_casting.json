@@ -4,6 +4,6 @@
     "name": "solidarytinker:molten_extremelycoldsteel",
     "amount": 90
   },
-  "temperature": 1400,
+  "temperature": 4200,
   "output": "solidarytinker:extremelycoldsteel"
 }

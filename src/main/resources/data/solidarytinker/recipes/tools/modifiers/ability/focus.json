@@ -1,0 +1,37 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "solidarytinker:damascus_steel_ingot",
+      "amount_needed": 3
+    },
+    {
+      "item": "create:precision_mechanism",
+      "amount_needed": 6
+    },
+    {
+      "item": "immersiveengineering:homing",
+      "amount_needed": 4
+    },
+    {
+      "item": "cloudertinker:forest_gem",
+      "amount_needed": 2
+    },
+    {
+      "item": "cloudertinker:forest_gem",
+      "amount_needed": 2
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "solidarytinker:focus",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

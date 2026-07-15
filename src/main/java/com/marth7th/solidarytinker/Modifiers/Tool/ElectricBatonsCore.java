@@ -60,7 +60,7 @@ public class ElectricBatonsCore extends Modifier implements ValidateModifierHook
     public int getCapacity(IToolContext context, ModifierEntry modifier) {
         int add = context.getModifierLevel(solidarytinkerModifierMekEtsh.energyadd.getId());
         int mu = context.getModifierLevel(solidarytinkerModifierMekEtsh.energymultiple.getId());
-        return (int) ((100000 * modifier.getLevel() + add * 40000) * (1 + mu * 0.6F));
+        return (int) ((100000 * modifier.getLevel() + add * 60000) * (1 + mu * 0.8F));
     }
 
     public Boolean showDurabilityBar(IToolStackView tool, ModifierEntry modifier) {

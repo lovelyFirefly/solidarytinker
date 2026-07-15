@@ -9,6 +9,7 @@ import com.marth7th.solidarytinker.register.*;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.shelf.tier.Momo;
+import com.marth7th.solidarytinker.shelf.tier.NiaoMaTier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Tiers;
 import net.minecraftforge.common.MinecraftForge;
@@ -79,7 +80,11 @@ public class solidarytinker {
                 TierSortingRegistry.registerTier(Momo.instance, new ResourceLocation("solidarytinker:momo"), List.of(ToolMaterialTiers.END_GOBBER), List.of());
             } else {
                 TierSortingRegistry.registerTier(Momo.instance, new ResourceLocation("solidarytinker:momo"), List.of(Tiers.NETHERITE), List.of());
+
             }
+        }
+        if(!TierSortingRegistry.isTierSorted(NiaoMaTier.instance)){
+            TierSortingRegistry.registerTier(NiaoMaTier.instance, new ResourceLocation("solidarytinker:niaoma"), List.of(Momo.instance), List.of());
         }
     }
 

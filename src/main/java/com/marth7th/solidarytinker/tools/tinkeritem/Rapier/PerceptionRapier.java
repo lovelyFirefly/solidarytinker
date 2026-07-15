@@ -86,7 +86,6 @@ public class PerceptionRapier extends ModifiableItem {
     public void inventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
         super.inventoryTick(stack, worldIn, entityIn, itemSlot, isSelected);
         if (worldIn.isClientSide || !(entityIn instanceof Player player)) return;
-        WaltzSession session = WaltzManager.getSession(player);
         if (player.tickCount % 10 == 0) {
             var tool = ToolStack.from(stack);
             var data = tool.getPersistentData();
@@ -95,23 +94,17 @@ public class PerceptionRapier extends ModifiableItem {
                 data.putInt(ToolDataNBTCache.COOL_DOWN, currentCooldown - 1);
             }
         }
+        WaltzSession session = WaltzManager.getSession(player);
         if (session == null) return;
         if (player.getMainHandItem() != stack) {
-            if (isSelected) {
-                ToolStack tool = ToolStack.from(stack);
-                session.tick(player, (ServerLevel) worldIn, tool);
-                if (session.isFinished()) {
-                    player.heal(player.getMaxHealth() * 0.05f * session.attackCount);
-                    WaltzManager.terminate(player);
-                }
-            }
-        } else {
-            ToolStack tool = ToolStack.from(stack);
-            session.tick(player, (ServerLevel) worldIn, tool);
-            if (session.isFinished()) {
-                player.heal(player.getMaxHealth() * 0.05f * session.attackCount);
-                WaltzManager.terminate(player);
-            }
+            WaltzManager.terminate(player);
+            return;
+        }
+        ToolStack tool = ToolStack.from(stack);
+        session.tick(player, (ServerLevel) worldIn, tool);
+        if (session.isFinished()) {
+            player.heal(player.getMaxHealth() * 0.05f * session.attackCount);
+            WaltzManager.terminate(player);
         }
     }
 

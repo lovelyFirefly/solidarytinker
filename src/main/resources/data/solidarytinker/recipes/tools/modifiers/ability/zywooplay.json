@@ -1,0 +1,36 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "l2complements:void_eye",
+      "amount_needed": 5
+    },
+    {
+      "item": "enigmaticlegacy:eye_of_nebula"
+    },
+    {
+      "item": "l2complements:void_eye",
+      "amount_needed": 5
+    },
+    {
+      "item": "tinkersinnovation:void_crystal_ingot",
+      "amount_needed": 8
+    },
+    {
+      "item": "tinkersinnovation:void_crystal_ingot",
+      "amount_needed": 8
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "solidarytinker:zywooplay",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

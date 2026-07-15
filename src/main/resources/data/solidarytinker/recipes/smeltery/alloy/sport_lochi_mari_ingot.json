@@ -20,17 +20,17 @@
       "amount": 360
     },
     {
-      "name": "tinkersinnovation:molten_experience",
-      "amount": 810
+      "name": "cherrytinker:molten_cherrygem",
+      "amount": 400
     },
     {
-      "name": "cherrytinker:molten_cherrygem",
-      "amount": 1000
+      "name": "tinkersinnovation:molten_experience",
+      "amount": 810
     }
   ],
   "result": {
     "fluid": "solidarytinker:molten_sport_lochi_mari",
     "amount": 90
   },
-  "temperature": 4200
+  "temperature": 6950
 }

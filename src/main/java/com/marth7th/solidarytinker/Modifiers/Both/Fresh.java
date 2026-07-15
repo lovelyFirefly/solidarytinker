@@ -22,12 +22,12 @@ public class Fresh extends NoLevelsModifier implements InventoryTickModifierHook
     @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if(holder.tickCount%20==0){
-            ToolDamageUtil.repair(tool,2);
+            ToolDamageUtil.repair(tool,4);
         }
     }
 
     @Override
     public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, @Nullable LivingEntity holder) {
-        return (int) (amount * 0.4f);
+        return (int) (amount * 0.1f);
     }
 }

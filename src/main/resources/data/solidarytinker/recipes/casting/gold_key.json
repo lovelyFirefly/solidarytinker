@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "cost": 4,
+  "material": "solidarytinker:regalium_crystal",
+  "pattern": "solidarytinker:key",
+  "pattern_item": [
+    {
+      "item": "solidarytinker:key_cast"
+    }
+  ],
+  "result": "aether:gold_dungeon_key"
+}

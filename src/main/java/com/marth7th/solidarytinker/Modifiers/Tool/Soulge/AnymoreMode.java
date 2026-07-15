@@ -1,4 +1,4 @@
-package com.marth7th.solidarytinker.Modifiers.Tool;
+package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
 import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
@@ -36,20 +36,16 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
     @Override
     public int getPriority() {
-        return 100;
+        return 105;
     }
 
 
     @Override
     public float getMeleeDamage(@NotNull IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        var attackSpeed=Math.min (9.99f,tool.getStats().get(ToolStats.ATTACK_SPEED));
+        var attackSpeed=Math.min (10f,tool.getStats().get(ToolStats.ATTACK_SPEED));
         var attackFrequency=Math.max(tool.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY),1);
 
         float finalDamageMultiple=attackSpeed/(20f/attackFrequency);
-
-        if(tool.getModifierLevel(solidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
-            finalDamageMultiple=finalDamageMultiple * 0.9f;
-        }
 
         if (!SoulgeHelper.isSingleMode(tool)) return damage * finalDamageMultiple;
 
@@ -67,8 +63,8 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
         boolean hasCorrectFluid = false;
         boolean hasEnoughFluid = false;
 
-        float commonSecond = 1.05f;
-        float commonThird = 1.5f;
+        float commonSecond = 1.15f;
+        float commonThird = 1.35f;
 
         int overloadFuelScale = 1;
         float overloadDamageScale = 1;

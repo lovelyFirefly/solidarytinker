@@ -1,84 +1,111 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
 import com.marth7th.solidarytinker.solidarytinker;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
+import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class MagicShield extends Modifier implements ModifyDamageModifierHook, InventoryTickModifierHook {
-    private static final ResourceLocation DAMAGE_AB_AMOUNT = solidarytinker.getResource("llk_damage_ab_amount");
-    private static final ResourceLocation AB_COOLDOWN = solidarytinker.getResource("llk_ab_cooldown");
+import java.util.List;
+
+public class MagicShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook {
+    private static final ResourceLocation LLK_SHIELD_AMOUNT = solidarytinker.getResource("llk_shield_amount");
+    private static final ResourceLocation COMPACT_TIME = solidarytinker.getResource("llk_ab_cooldown");
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE, ModifierHooks.INVENTORY_TICK);
+        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE, ModifierHooks.ON_ATTACKED, ModifierHooks.INVENTORY_TICK, ModifierHooks.TOOLTIP);
     }
 
     @Override
-    public int getPriority() {
-        return 120;
-    }
-
-    private float getDamageAB(IToolStackView view) {
-        return view.getPersistentData().getFloat(DAMAGE_AB_AMOUNT);
-    }
-
-    private void setDamageAbAmount(IToolStackView view, float amount) {
-        view.getPersistentData().putFloat(DAMAGE_AB_AMOUNT, amount);
-    }
-
-    private boolean canProtect(IToolStackView view, LivingEntity living) {
-        return !(getDamageAB(view) >= living.getMaxHealth() * 1.2f);
-    }
-
-    private int getCooldown(IToolStackView view) {
-        return view.getPersistentData().getInt(AB_COOLDOWN);
-    }
-
-    private void setCooldown(IToolStackView view, int amount) {
-        view.getPersistentData().putInt(AB_COOLDOWN, amount);
-    }
-
-    @Override
-    public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        var living = context.getEntity();
-        var world = living.level;
-        setCooldown(tool, 10);
-        if (canProtect(tool, living)) {
-            setDamageAbAmount(tool, getDamageAB(tool) + amount * 0.9f);
-            if (!world.isClientSide && world instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(ParticleTypes.WITCH, living.getX(), living.getY(0.5), living.getZ(), 10, 0.3, 0.5, 0.3, 0.05);
-                return amount * 0.1f;
+    public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float amount, boolean isDirectDamage) {
+        var living = equipmentContext.getEntity();
+        var sourceID=damageSource.getMsgId();
+        if(sourceID.equals("dementor")||sourceID.equals("dispell"))return amount;
+        if (canProtect(tool)) {
+            float lastAmount = getShieldAmount(tool);
+            float currentAmount = amount;
+            if (damageSource.isBypassMagic()) {
+                currentAmount *= 2;
             }
-            return amount;
+            if (currentAmount > lastAmount) {
+                setShieldAmount(tool, 0);
+            } else {
+                setShieldAmount(tool, lastAmount - currentAmount);
+                living.level.playSound(null, living.getOnPos(), SoundEvents.ITEM_BREAK, SoundSource.AMBIENT, 1, 1.5f);
+            }
+            return 0;
         }
         return amount;
     }
 
     @Override
-    public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (world.isClientSide) return;
-        if (holder.tickCount % 20 != 0) return;
-        int cooldown = getCooldown(tool);
+    public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
+        setCooldown(iToolStackView, 15);
+    }
+
+    @Override
+    public void onInventoryTick(IToolStackView iToolStackView, ModifierEntry modifierEntry, Level level, LivingEntity livingEntity, int i, boolean b, boolean b1, ItemStack itemStack) {
+        if (livingEntity.tickCount % 20 != 0) return;
+        var modifierLevel = modifierEntry.getLevel();
+        int cooldown = getCooldown(iToolStackView);
         if (cooldown > 0) {
-            setCooldown(tool, cooldown - 1);
+            setCooldown(iToolStackView, cooldown - 1);
         } else {
-            if (getDamageAB(tool) > 0) {
-                setDamageAbAmount(tool, 0);
+            if (getShieldAmount(iToolStackView) < getMaxShieldAmount(livingEntity, modifierLevel)) {
+                setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.7f * modifierLevel);
             }
         }
+    }
+
+    private int getCooldown(IToolStackView view) {
+        return view.getPersistentData().getInt(COMPACT_TIME);
+    }
+
+    private void setCooldown(IToolStackView view, int amount) {
+        view.getPersistentData().putInt(COMPACT_TIME, amount);
+    }
+
+    private float getShieldAmount(IToolStackView view) {
+        return view.getPersistentData().getFloat(LLK_SHIELD_AMOUNT);
+    }
+
+    private float getMaxShieldAmount(LivingEntity living, int modifierLevel) {
+        return living.getMaxHealth() * modifierLevel * 0.7f;
+    }
+
+    private void setShieldAmount(IToolStackView view, float amount) {
+        view.getPersistentData().putFloat(LLK_SHIELD_AMOUNT, amount);
+    }
+
+    private boolean canProtect(IToolStackView view) {
+        return getShieldAmount(view) > 0;
+    }
+
+    @Override
+    public void addTooltip(IToolStackView iToolStackView, ModifierEntry modifierEntry, @Nullable Player player, List<Component> list, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
+        if (player == null) return;
+        float amount = getShieldAmount(iToolStackView);
+        var stringAmount = String.format("%.2f", amount);
+        list.add(Component.literal("魔力护盾剩余量:" + stringAmount).withStyle(style -> style.withColor(0xd682ff)));
     }
 }

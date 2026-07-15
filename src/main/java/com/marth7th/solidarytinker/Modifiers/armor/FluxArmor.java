@@ -32,6 +32,9 @@ public class FluxArmor extends FluxArmorModifier {
 
     public void LivingDamageEvent(LivingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            var source=event.getSource();
+            var sourceID=source.getMsgId();
+            if(sourceID.equals("dementor")||sourceID.equals("dispell"))return;
             float originalDamage = event.getAmount();
             if (originalDamage <= 0) return;
             float originalMultiple = 1;

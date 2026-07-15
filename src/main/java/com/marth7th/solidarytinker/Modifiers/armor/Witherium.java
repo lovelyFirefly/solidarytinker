@@ -72,7 +72,7 @@ public class Witherium extends Modifier implements InventoryTickModifierHook, Mo
 
     @Override
     public void addAttributes(IToolStackView tool, ModifierEntry modifier, EquipmentSlot slot, BiConsumer<Attribute, AttributeModifier> consumer) {
-        var attModifier=new AttributeModifier(MathUtil.UUIDFromSlot(slot,this.getId()), Attributes.MAX_HEALTH.getDescriptionId(), 0.5f * modifier.getLevel(), AttributeModifier.Operation.MULTIPLY_BASE);
+        var attModifier=new AttributeModifier(MathUtil.UUIDFromSlot(slot,this.getId()), Attributes.MAX_HEALTH.getDescriptionId(), 0.4f * modifier.getLevel(), AttributeModifier.Operation.MULTIPLY_BASE);
         consumer.accept(Attributes.MAX_HEALTH,attModifier);
     }
 }

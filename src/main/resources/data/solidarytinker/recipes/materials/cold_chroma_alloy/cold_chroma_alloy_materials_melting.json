@@ -1,7 +1,7 @@
 {
   "type": "tconstruct:material_melting",
   "input": "solidarytinker:cold_chroma_alloy",
-  "temperature": 4320,
+  "temperature": 7582,
   "result": {
     "fluid": "solidarytinker:molten_cold_chroma_alloy",
     "amount": 90

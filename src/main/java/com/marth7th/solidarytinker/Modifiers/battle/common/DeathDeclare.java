@@ -27,6 +27,7 @@ public class DeathDeclare extends Modifier implements ProcessLootModifierHook , 
     @Override
     public void processLoot(IToolStackView tool, ModifierEntry modifier, List<ItemStack> generatedLoot, LootContext context) {
         var rose=new ItemStack(Items.WITHER_ROSE,3);
+
         generatedLoot.add(rose);
     }
 
@@ -37,9 +38,9 @@ public class DeathDeclare extends Modifier implements ProcessLootModifierHook , 
             int modifierLevel=modifier.getLevel();
             if(target==null)return;
             if(target.getMobType()== MobType.UNDEAD){
-                target.addEffect(new MobEffectInstance(MobEffects.WITHER,10 * 20 * modifierLevel,3+modifierLevel));
+                target.addEffect(new MobEffectInstance(MobEffects.WITHER,10 * 20 * modifierLevel,1+modifierLevel));
             }
-            target.addEffect(new MobEffectInstance(solidarytinkerEffects.healhysteresis.get(),15 * 20 * modifierLevel,3+modifierLevel));
+            target.addEffect(new MobEffectInstance(solidarytinkerEffects.healhysteresis.get(),45 * 20 * modifierLevel, modifierLevel));
         }
     }
 }

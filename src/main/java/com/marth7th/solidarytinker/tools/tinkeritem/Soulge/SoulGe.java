@@ -25,8 +25,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
@@ -35,6 +37,7 @@ import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.capability.fluid.ToolTankHelper;
 import slimeknights.tconstruct.library.tools.definition.ToolDefinition;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
@@ -95,11 +98,17 @@ public class SoulGe extends ModifiableItem {
 
     }
     public static int getAttackFrequency(IToolStackView view){
-        var baseAttackFrequency=view.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
+        float baseAttackFrequency=view.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
         if(view.getModifierLevel(solidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
-            baseAttackFrequency= (int)(baseAttackFrequency * 0.7f);
+            baseAttackFrequency= baseAttackFrequency * 0.7f;
         }
-        return baseAttackFrequency;
+        if(view.getModifierLevel(new ModifierId("solidarytinker:reality_ruler"))>0){
+            baseAttackFrequency=(int) (baseAttackFrequency * 0.65f);
+        }
+        if(baseAttackFrequency<=2){
+            baseAttackFrequency=2;
+        }
+        return (int)baseAttackFrequency;
     }
 
     @Override
@@ -157,10 +166,10 @@ public class SoulGe extends ModifiableItem {
                 ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE).intValue()), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.exert_times",
-                ":" + String.format("%d", getAttackFrequency(tool)), color, textStep, textSpeed, true));
+                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.EXERT_TIMES).intValue()), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.attack_frequency",
-                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY).intValue()), color, textStep, textSpeed, true));
+                ":" + String.format("%d", getAttackFrequency(tool)), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.kill_threshold",
                 ":" + String.format("%d", Math.round(tool.getStats().get(solidarytinkerToolstats.KILLTHRESHOLD) * 100)) + "%", color, textStep, textSpeed, true));
@@ -239,9 +248,11 @@ public class SoulGe extends ModifiableItem {
             }
         } else {
             if (pointedEntity != null && pointedEntity.isAlive()) {
-                var targetedTimes = pointedEntity.getPersistentData().getInt("targeted");
-                if (targetedTimes < exertTimes * 3) {
-                    pointedEntity.getPersistentData().putInt("targeted", Math.min(exertTimes * 3, exertTimes + targetedTimes));
+                if(!isBlockedByBlock(attacker,pointedEntity)||tool.getModifierLevel(new ModifierId("solidarytinker:zywooplay"))>0){
+                    var targetedTimes = pointedEntity.getPersistentData().getInt("targeted");
+                    if (targetedTimes < exertTimes * 3) {
+                        pointedEntity.getPersistentData().putInt("targeted", Math.min(exertTimes * 3, exertTimes + targetedTimes));
+                    }
                 }
             }
             if (attacker.tickCount % attackFrequency == 0) {
@@ -312,7 +323,7 @@ public class SoulGe extends ModifiableItem {
             }
         }
         for (Mob mob : mobList) {
-
+            if(isBlockedByBlock(livingEntity,mob)&&view.getModifierLevel(new ModifierId("solidarytinker:zywooplay"))<1)continue;
             var persistentData = mob.getPersistentData();
             var targetedTimes = persistentData.getInt("targeted");
             if (targetedTimes > 0 && livingEntity instanceof Player player && !persistentData.contains("ready_to_die")) {
@@ -328,7 +339,7 @@ public class SoulGe extends ModifiableItem {
                 }
                 persistentData.putInt("targeted", targetedTimes - 1);
 
-                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die")&&mob.getMaxHealth() < livingEntity.getMaxHealth() * 30f) {
+                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die")&&view.getModifierLevel(new ModifierId("solidarytinker:soulback"))>0) {
                     boolean loadedDummy = ModList.get().isLoaded("dummmmmmy");
                     if(!loadedDummy ||!(mob instanceof TargetDummyEntity)){
                         mob.getActiveEffects().removeAll(mob.getActiveEffects());
@@ -346,10 +357,20 @@ public class SoulGe extends ModifiableItem {
             }
         }
     }
+    public static boolean isBlockedByBlock(Entity start, Entity end) {
+        if (start == null || end == null) return true;
+        Level level = start.level;
+        Vec3 startVec = start.getEyePosition(1.0F);
+        Vec3 endVec = end.getEyePosition(1.0F);
+        ClipContext context = new ClipContext(startVec, endVec, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, start);
+        HitResult result = level.clip(context);
+        return result.getType() != HitResult.Type.MISS;
+    }
 
     public void attackSingleTargets(LivingEntity attacker, IToolStackView view, LivingEntity target) {
         if (!(target instanceof Mob mob)) return;
         if (!(attacker instanceof Player player)) return;
+        if(isBlockedByBlock(player,mob)&&view.getModifierLevel(new ModifierId("solidarytinker:zywooplay"))<1)return;
         ToolAttackUtil.attackEntity(view, player, mob);
         var temperatureTick = getTemperatureRiseTick(view);
         if (temperatureTick >= 32) {

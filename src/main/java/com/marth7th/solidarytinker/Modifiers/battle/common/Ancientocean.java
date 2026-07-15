@@ -30,8 +30,4 @@ public class Ancientocean extends BattleModifier {
         return 0;
     }
 
-    @Override
-    public void onEquip(IToolStackView tool, ModifierEntry modifier, EquipmentChangeContext context) {
-        super.onEquip(tool, modifier, context);
-    }
 }

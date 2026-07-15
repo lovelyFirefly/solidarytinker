@@ -10,11 +10,11 @@ public enum RapierInjectConsume {
     c(new ResourceLocation("tinkersinnovation:enchantment_ingot"),21,30,2),
     d(new ResourceLocation("tconstruct:slimesteel_ingot"),31,40,8),
     e(new ResourceLocation("solidarytinker:bloodmeat_ingot"),41,50,5),
-    f(new ResourceLocation("solidarytinker:extremelycoldsteel_ingot"),51,60,12),
-    g(new ResourceLocation("l2hostility:miracle_ingot"),61,70,32),
+    f(new ResourceLocation("solidarytinker:extremelycoldsteel_ingot"),51,60,16),
+    g(new ResourceLocation("l2hostility:miracle_ingot"),61,70,8),
     h(new ResourceLocation("avaritia:neutron_ingot"),71,80,32),
-    i(new ResourceLocation("solidarytinker:dwarf_ingot"),81,90,32),
-    j(new ResourceLocation("kubejs:atherium_alloy"),91,2147483647,32);
+    i(new ResourceLocation("solidarytinker:dwarf_ingot"),81,90,5),
+    j(new ResourceLocation("kubejs:atherium_alloy"),91,2147483647,12);
     @Getter
     private final ResourceLocation itemLocation;
     private final int min;

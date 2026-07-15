@@ -6,25 +6,17 @@
         "level": 1
       },
       {
-        "name": "solidarytinker:nikoplay",
-        "level": 1
-      },
-      {
         "name": "solidarytinker:vitality",
         "level": 1
       },
       {
         "name": "cti:the_relic",
-        "level": 1
+        "level": 2
       }
     ],
     "tconstruct:armor": [
       {
         "name": "solidarytinker:littlecat",
-        "level": 1
-      },
-      {
-        "name": "solidarytinker:heallight",
         "level": 1
       },
       {
@@ -36,17 +28,17 @@
         "level": 1
       },
       {
+        "name": "solidarytinker:lightshield",
+        "level": 3
+      },
+      {
         "name": "cti:the_relic",
-        "level": 1
+        "level": 2
       }
     ],
     "solidarytinker:perception_core": [
       {
         "name": "solidarytinker:liberation",
-        "level": 1
-      },
-      {
-        "name": "solidarytinker:nikoplay",
         "level": 1
       },
       {
@@ -59,7 +51,7 @@
       },
       {
         "name": "cti:the_relic",
-        "level": 1
+        "level": 2
       }
     ]
   }

@@ -41,7 +41,7 @@ public class RemoveRadition extends BattleModifier {
 
     Random random = new Random();
     String[] array = {
-            "每次清除都会消耗我500耐久喵",
+            "每次清除都会消耗我50耐久喵",
             "注意不要再乱挖管道了喵",
     };
 
@@ -61,14 +61,14 @@ public class RemoveRadition extends BattleModifier {
                 for (Chunk3D chunk3D : chunkPosList) {
                     MekanismAPI.getRadiationManager().removeRadiationSources(chunk3D);
                 }
-                ToolDamageUtil.damageAnimated(tool, 500, entity);
+                ToolDamageUtil.damageAnimated(tool, 50, entity);
                 if(entity.level.isClientSide()){
                     player.sendSystemMessage(Component.literal(array[randomIndex]));
                 }
             }
         } else {
             if(entity.level.isClientSide()){
-                entity.sendSystemMessage(Component.literal("唔嘿，没有力气再去清除了，先恢复点耐久吧"));
+                entity.sendSystemMessage(Component.literal("没有力气再去清除了，先恢复点耐久吧"));
             }
         }
     }

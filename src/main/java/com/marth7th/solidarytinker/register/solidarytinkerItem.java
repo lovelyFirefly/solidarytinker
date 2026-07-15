@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.register;
 
+import com.marth7th.solidarytinker.Items.CrystalBrain;
 import com.marth7th.solidarytinker.Items.ViolaneItem;
 import com.marth7th.solidarytinker.Items.common.FirstAddItem;
 import com.marth7th.solidarytinker.Items.ingot.*;
@@ -45,6 +46,7 @@ public class solidarytinkerItem {
     private static final Item.Properties PART = (new Item.Properties()).tab(solidarytinkerTab.TOOL).stacksTo(64);
     private static final Item.Properties CASTS = (new Item.Properties()).tab(solidarytinkerTab.CASTS).stacksTo(64);
     public static final CastItemObject trident_head_cast = OTHER_ITEM.registerCast("trident_head", CASTS);
+    public static final CastItemObject key_cast = OTHER_ITEM.registerCast("key", CASTS);
     public static final RegistryObject<Item> leadamalgamation_ingot = ITEMS.register("leadamalgamation_ingot", () -> new Item(INGOT));
     public static final RegistryObject<ModifiableItem> trident = ITEMS.register("trident", () -> new trident(TOOL, toolDefinitions.TRIDENT));
     public static final RegistryObject<ModifiableItem> soulge = ITEMS.register("soulge", () -> new SoulGe(TOOL, toolDefinitions.Soulge));
@@ -66,6 +68,7 @@ public class solidarytinkerItem {
     public static final RegistryObject<Item> magicuranium_ingot = ITEMS.register("magicuranium_ingot", () -> new Item(INGOT));
     public static final RegistryObject<Item> heavy_armor_steel_ingot = ITEMS.register("heavy_armor_steel_ingot", () -> new Item(INGOT));
     public static final RegistryObject<Item> violane = ITEMS.register("violane", ViolaneItem::new);
+    public static final RegistryObject<Item> crystal_brain = ITEMS.register("crystal_brain", CrystalBrain::new);
     public static final RegistryObject<Item> damascus_steel_ingot = ITEMS.register("damascus_steel_ingot", () -> new Item(INGOT));
     public static final RegistryObject<Item> saint_chief_ingot = ITEMS.register("saint_chief_ingot", () -> new Item(INGOT));
     public static final RegistryObject<Item> experience_steel_ingot = ITEMS.register("experience_steel_ingot", () -> new Item(INGOT));
@@ -76,6 +79,7 @@ public class solidarytinkerItem {
     public static final RegistryObject<Item> basePattern = ITEMS.register("basepattern",()-> new Item(INGOT));
     public static final RegistryObject<Item> perception_gem = ITEMS.register("perception_gem",()-> new Item(INGOT));
     public static final RegistryObject<Item> alid_ingot = ITEMS.register("alid_ingot",()-> new Item(INGOT));
+
     public static final RegistryObject<Item> blast_burner = ITEMS.register("blast_burner", () -> new Item(INGOT) {
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
@@ -96,8 +100,8 @@ public class solidarytinkerItem {
     public static final RegistryObject<ToolTipedIngot> lochi_mari_ingot = ITEMS.register("lochi_mari_ingot", () -> new ToolTipedIngot(INGOT, 0xffaa7f,
             List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
                     Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
-            List.of(Component.literal("如你所见,这是一只橘猫,莱特兰的生命精华和生命块似乎有某种奇特的能力可以提取灵魂").withStyle(style -> style.withColor(0xffc89b)),
-                    Component.literal("你或许需要像信标摆放一样燃尽一只猫儿").withStyle(style -> style.withColor(0xffc89b))),
+            List.of(Component.literal("如你所见,这是一只橘猫,莱特兰的生命精华和生命块,还有奇迹锭似乎有某种奇特的能力可以提取灵魂").withStyle(style -> style.withColor(0xffc89b)),
+                    Component.literal("你或许需要像信标摆放一样摆放生命块,在副手携带奇迹锭,并且对一只红虎斑猫使用生命精华").withStyle(style -> style.withColor(0xffc89b))),
             List.of(Component.literal("其实这只猫只是短暂虚弱一会,才不是草帽小子,别瞎想！").withStyle(style -> style.withColor(0xcafbff))
             )));
     public static final RegistryObject<ToolTipedIngot> sport_lochi_mari_ingot = ITEMS.register("sport_lochi_mari_ingot", () -> new ToolTipedIngot(INGOT, 0xffaa7f,
@@ -116,7 +120,7 @@ public class solidarytinkerItem {
             List.of(Component.literal("苏茶茶 贡献者材料").withStyle(style -> style.withColor(0xfbbeff)),
                     Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0xfbbeff))),
             List.of(),
-            List.of(Component.literal("这个贡献者是个llk").withStyle(style -> style.withColor(0xfbbeff))
+            List.of(Component.literal("这个贡献者是个sbllk").withStyle(style -> style.withColor(0xfbbeff))
             )));
 
     public solidarytinkerItem() {

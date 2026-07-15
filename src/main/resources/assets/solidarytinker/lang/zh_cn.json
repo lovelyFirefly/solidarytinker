@@ -35,12 +35,13 @@
   "fluid.solidarytinker.molten_hoshino": "熔融星野",
   "fluid.solidarytinker.molten_sulfur": "熔融硫",
   "fluid.solidarytinker.molten_takeru": "熔融takeru",
-  "fluid.solidarytinker.super_dt": "浓缩超能氘氚燃料",
+  "fluid.solidarytinker.super_dt": "暗星燃料",
   "gas.solidarytinker.fluorine": "氟气",
   "item.solidarytinker.bloodmeat_ingot": "腐坏的血肉",
   "item.solidarytinker.heavy_armor_steel_ingot": "装甲钢锭",
   "item.solidarytinker.cold_chroma_alloy_ingot": "极寒彩钢锭",
   "item.solidarytinker.damascus_steel_ingot": "大马士革钢锭",
+  "item.solidarytinker.crystal_brain": "结晶化之脑",
   "item.solidarytinker.dwarf_ingot": "白矮星物质锭",
   "item.solidarytinker.experience_steel_ingot": "经验钢锭",
   "item.solidarytinker.extremelycoldsteel_ingot": "超低温钢锭",
@@ -88,7 +89,8 @@
   "item.solidarytinker.molten_takeru_bucket": "熔融takeru桶",
   "item.solidarytinker.saint_chief_ingot": "厨神锭",
   "item.solidarytinker.hoshino_ingot": "星野锭",
-  "item.solidarytinker.super_dt_bucket": "浓缩超能氘氚燃料桶",
+  "item.solidarytinker.super_dt_bucket": "浓缩暗星燃料桶",
+  "item.solidarytinker.key_cast": "钥匙金质铸膜",
   "item.solidarytinker.takeru": "takeru",
   "item.solidarytinker.trident": "三叉戟",
   "item.solidarytinker.trident.description": "和原版三叉戟相差无几,但却拥有更高的基础伤害。基础攻速更低",
@@ -159,8 +161,8 @@
   "modifier.solidarytinker.clean.description": "免疫一切负面和中性药水效果，同时保护你身上的正面效果免受移除.身上每有一种药水效果,就获得6%全伤害免伤，至高60%",
   "modifier.solidarytinker.clean.flavor": "今天也要元气满满",
   "modifier.solidarytinker.cleancurio": "净化",
-  "modifier.solidarytinker.cleancurio.description": "今天也要元气满满",
-  "modifier.solidarytinker.cleancurio.flavor": "免疫除正面效果以外的所有效果的施加,同时身上每有一种正面效果,受到伤害降低6%,至高降低60%",
+  "modifier.solidarytinker.cleancurio.description": "免疫除正面效果以外的所有效果的施加,同时身上每有一种正面效果,受到伤害降低6%,至高降低60%",
+  "modifier.solidarytinker.cleancurio.flavor": "今天也要元气满满",
   "modifier.solidarytinker.coldfetters": "弗雷尔卓德血脉",
   "modifier.solidarytinker.coldfetters.description": "你周围有怪物时候，部分怪物在你跳一跳3下后有概率会选择和你组队，但是有78%几率会背刺你",
   "modifier.solidarytinker.coldfetters.flavor": "那还说啥了兄弟",
@@ -169,18 +171,12 @@
   "modifier.solidarytinker.coldshield.description": "你每隔10秒会获得2点寒霜护盾(期间受到伤害重置),至多获得2 * 等级面,当伤害高于自身生命20%时候会破碎并且抵消这次伤害,如果低于则免疫",
   "modifier.solidarytinker.coldshield.flavor": "持续伤害克星",
 
-
   "modifier.solidarytinker.collapse": "焱御",
-  "modifier.solidarytinker.collapse.description": "获得一面6秒充能一次的次数盾,次数盾存在时,获得99%的免伤,单次伤害低于最大生命20%的伤害不会触发次数盾,每级增加8最大次数盾",
+  "modifier.solidarytinker.collapse.description": "获得一面6秒充能一次的次数盾,次数盾存在时,获得99%的免伤,单次伤害低于最大生命10%的伤害不会触发次数盾,每级增加8最大次数盾",
   "modifier.solidarytinker.collapse.flavor": "所谓永恒,对于恒星漫长生命周期不过一瞬",
 
-  "modifier.solidarytinker.tremblestaff": "抖杖术",
-  "modifier.solidarytinker.tremblestaff.description": "魂戈攻击频率提高30%但是降低20%造成的伤害,并且在主手副手时候受到的治疗效果降低20%",
-  "modifier.solidarytinker.tremblestaff.flavor": "屏幕地震.jpg",
-
-
   "modifier.solidarytinker.corrode": "侵蚀",
-  "modifier.solidarytinker.corrode.description": "攻击和箭矢会对目标施加持续的腐蚀层数,每层腐蚀增加目标收到的2%伤害,至高叠加200层,当层数达到50层时候目标受到的所有伤害穿透护甲,词条等级会增加单次施加的层数.目标每隔10秒消散一层.你击杀的目标的胆囊掉落数量提升4倍",
+  "modifier.solidarytinker.corrode.description": "攻击和箭矢会对目标施加持续的腐蚀层数,每层腐蚀增加目标收到的1%伤害,至高叠加200层,当层数达到100层时候目标受到的所有伤害穿透护甲,词条等级会增加单次施加的层数.目标每隔5秒消散一层.你击杀的目标的胆囊掉落数量提升4倍",
   "modifier.solidarytinker.corrode.flavor": "似乎和酸液作用相似",
   "modifier.solidarytinker.crcs": "风雨无阻",
   "modifier.solidarytinker.crcs.description": "让你不再依赖于水,可以自由冲刺,并且手上持有时完全免疫摔落伤害",
@@ -194,15 +190,55 @@
   "modifier.solidarytinker.deepoceanblessing": "深海恩惠",
   "modifier.solidarytinker.deepoceanblessing.description": "在水中时获得水下呼吸效果,并且在你拥有黄心的时候每次攻击都会恢复10%已损生命",
   "modifier.solidarytinker.deepoceanblessing.flavor": "深洋之下,别有洞天",
+
   "modifier.solidarytinker.deepoceanchew": "深海之噬",
-  "modifier.solidarytinker.deepoceanchew.description": "",
-  "modifier.solidarytinker.deepoceanchew.flavor": "",
+  "modifier.solidarytinker.deepoceanchew.description": "对生物造成的第一次伤害会永久剥夺其50%最大生命和护甲",
+  "modifier.solidarytinker.deepoceanchew.flavor": "就像是被深渊吞噬",
+
   "modifier.solidarytinker.deepoceanecho": "深海的回声",
-  "modifier.solidarytinker.deepoceanecho.description": "基于（最大生命值的30% * 护甲值的60% + 总经验点数的10000分之1【这个至少为1】 ）获得回声点数,回声点数 * 0.5 * 词条等级将会转化为你的实际伤害。你不再对玩家造成基础伤害",
+  "modifier.solidarytinker.deepoceanecho.description": "基于(最大生命值的30% * 护甲值的60% + 总经验点数的10000分之1[这个至少为1])获得回声点数,回声点数 * 0.5 * 词条等级将会转化为你的实际伤害。你不再对玩家造成基础伤害",
   "modifier.solidarytinker.deepoceanecho.flavor": "你听到了吗",
-  "modifier.solidarytinker.deepoceanprotect": "深海加护",
-  "modifier.solidarytinker.deepoceanprotect.description": "基于（最大生命值的30% * 护甲值的60% + 总经验点数的10000分之1【这个至少为1】 * 词条等级）获得回声点数,回声点数会转化为你的伤害减免,每10点回声增加1%伤害减免。至高90%,每搁12秒受击会获得最大生命值50% * 词条等级的伤害吸收,可以叠加,当数值回声点数的十分之一时不再触发",
-  "modifier.solidarytinker.deepoceanprotect.flavor": "深洋之下,如有神助",
+
+  "modifier.solidarytinker.deepoceanprotect": "深海之护",
+  "modifier.solidarytinker.deepoceanprotect.description": "\n•受到的伤害不会超过最大生命的10%\n•完全免疫魔法/爆炸/反伤/窒息类伤害",
+  "modifier.solidarytinker.deepoceanprotect.flavor": "深洋之下",
+
+  "modifier.solidarytinker.somatizationdemon": "躯体化恶魔",
+  "modifier.solidarytinker.somatizationdemon.description": "•每级增加500点基础生命\n•这个数值会随着你穿着这件盔甲的时长变的越来越高\n•至多增加至原本的100倍",
+  "modifier.solidarytinker.somatizationdemon.flavor": "科妮利亚船长的低语在你耳边游荡",
+
+  "modifier.solidarytinker.inferno_core": "炼狱核心",
+  "modifier.solidarytinker.inferno_core.description": "•可以通过按键配置来切换至单头塔模式了,单头塔模式在持续攻击目标时候伤害会越来越高，但是无法斩杀,也无法攻击多个目标,基础变档倍率为二档1.15,三档1.35\n•攻击间隔-10%",
+  "modifier.solidarytinker.inferno_core.flavor": "10本开放的地狱塔",
+
+  "modifier.solidarytinker.soulback": "魂归忘忧",
+  "modifier.solidarytinker.soulback.description": "•你的魂戈现在可以根据斩杀线属性在攻击时斩杀目标\n•抢夺等级+2\n•攻击间隔-20%",
+  "modifier.solidarytinker.soulback.flavor": "永续状态",
+
+  "modifier.solidarytinker.zywooplay": "真视之眼",
+  "modifier.solidarytinker.zywooplay.description": "•你的魂戈现在可以隔墙攻击到目标\n•+30%面板最终攻击速度\n•+25%面板最终攻击伤害",
+  "modifier.solidarytinker.zywooplay.flavor": "zyw0o玩耍",
+
+  "modifier.solidarytinker.focus": "狙击手的专注",
+  "modifier.solidarytinker.focus.flavor": "距离把控的神",
+  "modifier.solidarytinker.focus.description":"•在主手时,根据你与目标的绝对距离,影响最终的伤害\n•3格内-20%攻击伤害\n•5-20格,每增加1格提升3%所有伤害\n•20格以上,每增加1格提升1%伤害",
+
+  "modifier.solidarytinker.extraburn": "加力燃烧",
+  "modifier.solidarytinker.extraburn.flavor": "烧，给我狠狠的烧",
+  "modifier.solidarytinker.extraburn.description":"•[仅单头]增加40000mb容量,你的工具现在可以填充燃料\n•当有燃料时,基础变档倍率提升至1.2,2.5倍\n•你的工具总伤害还会额外×燃料倍率,不同燃料倍率不同",
+
+  "modifier.solidarytinker.overloadburn": "超载燃烧",
+  "modifier.solidarytinker.overloadburn.flavor": "升级！",
+  "modifier.solidarytinker.overloadburn.description":"•开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率\n•燃烧效率的算术平分根会转化为独立伤害乘区再次提高你的魂戈单头模式伤害",
+
+  "modifier.solidarytinker.tremblestaff": "抖杖术",
+  "modifier.solidarytinker.tremblestaff.description": "•魂戈最终攻击间隔-30%\n•击杀完目标后会小恢复5%最大生命,此恢复不受诅咒影响和其他增幅\n•+3抢夺等级",
+  "modifier.solidarytinker.tremblestaff.flavor": "屏幕地震.jpg",
+
+  "modifier.solidarytinker.reality_ruler": "支配者",
+  "modifier.solidarytinker.reality_ruler.description": "•魂戈最终攻击间隔-35%\n•在主手,击杀生物时,额外翻7倍目标掉落物的掉落量\n•+8抢夺等级\n•+45%面板攻击",
+  "modifier.solidarytinker.reality_ruler.flavor": "超越生死",
+
   "modifier.solidarytinker.despoil": "抽筋脱骨",
   "modifier.solidarytinker.despoil.description": "能获取额外的血肉重铸战利品",
   "modifier.solidarytinker.despoil.flavor": "同血肉重铸",
@@ -358,6 +394,8 @@
   "pattern.solidarytinker.trident_head": "三叉戟头",
   "recipe.solidarytinker.modifier.crcs": "需要任意等级激流强化作为前置哦宝贝",
   "stat.tconstruct.harvest_tier.solidarytinker.momo": "牢墨",
+  "stat.tconstruct.harvest_tier.solidarytinker.niaoma": "鸟妈",
+
   "stat.tconstruct.slot.display.flux": "通量",
   "stat.tconstruct.slot.prefix.flux": "通量槽：",
   "tooltip.bloodmeat_ingot.desc1": "殷红色的背后不知道隐藏着多少秘密......",
@@ -418,6 +456,7 @@
   "subtitles.solidarytinker.electric_not_full": "电棍:不行",
   "subtitles.solidarytinker.electric_cooldown": "电棍:冷却中",
   "subtitles.solidarytinker.beam_up": "升档",
+  "subtitles.solidarytinker.head_shot": "爆头",
 
   "subtitles.solidarytinker.mika_star_explosion": "未花流星-爆炸",
   "subtitles.solidarytinker.mika_gather": "未花流星-蓄力",
@@ -488,15 +527,11 @@
 
   "modifier.solidarytinker.lightshield": "圣光护盾",
   "modifier.solidarytinker.lightshield.flavor": "少女祈祷中.png",
-  "modifier.solidarytinker.lightshield.description":"为自身施加一层圣光护盾,护盾会在护甲值后结算,数值为最大生命40%,对魔法伤害的吸收效果则为双倍,30秒内如果没有受到过攻击则会重置护盾,被击碎同理也需要30秒后才能获得护盾,此护盾至少能抵挡一次伤害",
+  "modifier.solidarytinker.lightshield.description":"为自身施加一层圣光护盾,护盾会在护甲值后结算,数值为每级最大生命80%,对魔法/爆炸伤害的吸收效果则为双倍,15秒内如果没有受到过攻击则会重置护盾,被击碎也需要15秒后才能获得护盾,此护盾至少能完全抵挡一次伤害",
 
   "modifier.solidarytinker.healhalo": "治愈光环",
   "modifier.solidarytinker.healhalo.flavor": "队友呢队友呢",
-  "modifier.solidarytinker.healhalo.description":"每隔1.5秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的4% * 全身词条等级的最大生命，玩家受到的该治疗效果为友好生物的双倍.",
-
-  "modifier.solidarytinker.heallight": "治愈圣光",
-  "modifier.solidarytinker.heallight.flavor": "我去，闪死我了",
-  "modifier.solidarytinker.heallight.description":"玩家本体受到所有治疗效果为1.5倍,诅咒层和诅咒药水效果对你无影响.免疫反胃,失明,漂浮和缓慢",
+  "modifier.solidarytinker.healhalo.description":"•增加100点最大生命\n•每隔1.5秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的4% * 全身词条等级的最大生命,玩家受到的该治疗效果为友好生物的双倍.\n•玩家本体受到所有治疗效果为1.5倍\n•诅咒层和诅咒药水效果对你无影响.免疫反胃,失明,漂浮和缓慢",
 
   "modifier.solidarytinker.liberation": "超度者",
   "modifier.solidarytinker.liberation.flavor": "下地狱去吧",
@@ -504,7 +539,11 @@
 
   "modifier.solidarytinker.overloadheal": "过量治疗",
   "modifier.solidarytinker.overloadheal.flavor": "要溢出来了",
-  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 100% * 全身该词条等级(至高生效2级)",
+  "modifier.solidarytinker.overloadheal.description":"对所有来源的额外的治疗值可以转化其80%作为伤害吸收施加给玩家,上限最大生命 * 50% * 全身该词条等级(至高生效3级)",
+
+  "modifier.solidarytinker.headshot": "爆头",
+  "modifier.solidarytinker.headshot.flavor": "手感听没了",
+  "modifier.solidarytinker.headshot.description":"打中目标头部会视为爆头伤害,倍率提升四倍",
 
   "modifier.solidarytinker.deepfear": "深度怖惧",
   "modifier.solidarytinker.deepfear.flavor": "其不可名状之物，神明亦为之颤抖",
@@ -516,11 +555,11 @@
 
   "modifier.solidarytinker.witherium": "凋灵流动",
   "modifier.solidarytinker.witherium.flavor": "凋灵的力量在你体内流淌",
-  "modifier.solidarytinker.witherium.description":"穿戴时额外获得30%面板的护甲和韧性加成,增加30%最大生命,每秒恢复2%最大生命.\n免疫凋零药水效果,血量下降到一半时免疫弹射物伤害和爆炸伤害,额外获得33%免伤",
+  "modifier.solidarytinker.witherium.description":"穿戴时额外获得30%面板的护甲和韧性加成,增加40%最大生命,每秒恢复2%最大生命.\n免疫凋零药水效果,血量下降到一半时免疫弹射物伤害和爆炸伤害,额外获得33%免伤",
 
   "modifier.solidarytinker.fresh": "鲜活觉醒",
   "modifier.solidarytinker.fresh.flavor": "灵魂沙中残存的灵魂，被唤醒了",
-  "modifier.solidarytinker.fresh.description":"该工具会更耐用,减少60%耐久损耗的同时,每秒还会恢复2点耐久",
+  "modifier.solidarytinker.fresh.description":"该工具会更耐用,减少90%耐久损耗的同时,每秒还会恢复4点耐久",
 
   "item.solidarytinker.alid_ingot": "影袭锭",
   "item.solidarytinker.molten_alid_bucket": "熔融影袭桶",
@@ -546,6 +585,10 @@
   "modifier.solidarytinker.voidtouch.flavor": "来自深渊的呼唤",
   "modifier.solidarytinker.voidtouch.description":"工具可以挖掘无法破坏的方块",
 
+  "material.solidarytinker.regalium_crystal": "贵豪",
+  "material.solidarytinker.regalium_crystal.flavor": "豪到你了?",
+  "material.solidarytinker.regalium_crystal.encyclopedia": "其实这就是个占位的材料，用来做钥匙的",
+
   "item.solidarytinker.llk_ingot": "露露卡锭",
   "item.solidarytinker.molten_llk_bucket": "熔融露露卡桶",
   "fluid.solidarytinker.molten_llk": "熔融露露卡",
@@ -556,11 +599,27 @@
 
   "modifier.solidarytinker.detective": "侦探",
   "modifier.solidarytinker.detective.flavor": "我看到你了小耗子",
-  "modifier.solidarytinker.detective.description":"手持时为周围7格内怪物施加发光效果，对带有发光效果的敌人伤害提升30% * 词条等级。\n完整的蓄力攻击也会附带40% * 词条等级最大生命的魔法伤害",
+  "modifier.solidarytinker.detective.description":"手持时为周围7格内怪物施加发光效果，对带有发光效果的敌人伤害提升30% * 词条等级。\n完整的蓄力攻击也会附带40% x 词条等级x自身最大生命的魔法伤害",
 
-  "modifier.solidarytinker.magicshield": "奥秘天使影",
-  "modifier.solidarytinker.magicshield.flavor": "何意味",
-  "modifier.solidarytinker.magicshield.description":"吸收90%受到的伤害,受到的伤害会累计，当受到的伤害达到最大生命120%时,护盾会破裂,护盾在10秒后未受到伤害则会重置,不会吸收穿魔伤害",
+  "modifier.solidarytinker.magicshield": "法力护盾",
+  "modifier.solidarytinker.magicshield.flavor": "依旧爱魔TV",
+  "modifier.solidarytinker.magicshield.description":"间歇性生成护盾,吸收受到的伤害,护盾的量为最大生命70%x词条等级,达到阈值护盾会破裂\n•护盾在10秒后未受到伤害则会重置,穿魔伤害则护盾效果减半\n词条每提升1级这个护盾吸收量增加70%",
+
+  "material.solidarytinker.warped_wood": "诡异木",
+  "material.solidarytinker.warped_wood.flavor": "这数值很诡异你知道吗",
+  "material.solidarytinker.warped_wood.encyclopedia": "无心之作",
+
+  "modifier.solidarytinker.warped": "诡异",
+  "modifier.solidarytinker.warped.flavor": "可是我认为这很这数值很用心啊",
+  "modifier.solidarytinker.warped.description":"每级提升20点基础伤害,词条等级＞3这个加成翻倍",
+
+  "modifier.solidarytinker.cologne_major": "克服",
+  "modifier.solidarytinker.cologne_major.flavor": "再见了,烂小梗😭",
+  "modifier.solidarytinker.cologne_major.description":"心魔已除,你不再受到背身打不死人的负面影响\n正面的伤害加成额外翻倍",
+
+  "modifier.solidarytinker.niaoma": "奶妈的鸟",
+  "modifier.solidarytinker.niaoma.flavor": "妈妈我要喝奶奶",
+  "modifier.solidarytinker.niaoma.description":"喝奶后会恢复24%最大生命,并且给护甲充能,至多充能3层，每层增加13.6%治疗力",
 
   "item.solidarytinker.xuagou": "翻云覆雨炒饭",
   "item.solidarytinker.xuagou.tooltip": "吃下它,当前维度会强制下雨持续5分钟",
@@ -600,14 +659,6 @@
   "modifier.solidarytinker.anymoremode": "棱镜变换",
   "modifier.solidarytinker.anymoremode.flavor": "人形地狱塔",
   "modifier.solidarytinker.anymoremode.description":"打开按键配置可在界面调整单头多头模式\n[单头模式] 只能对一个目标造成攻击，并且隔2秒后会升温，工具伤害为1.05倍，6秒后为二档温度，工具伤害倍率提升至1.5倍，失去目标0.5秒后，你将降低至最低温度\n同时你的魂戈不再能标记敌人\n[多头模式] 魂戈可以标记目标，攻击范围内至多标记11名敌人，按右键会自动索敌",
-
-  "modifier.solidarytinker.extraburn": "加力燃烧",
-  "modifier.solidarytinker.extraburn.flavor": "烧，给我狠狠的烧",
-  "modifier.solidarytinker.extraburn.description":"[仅单头] 增加40000mb容量,你的工具现在可以填充燃料,当有燃料时,基础变档倍率提升至1.2,2.5倍,你的工具总伤害还会额外×燃料倍率,不同燃料倍率不同",
-
-  "modifier.solidarytinker.overloadburn": "超载燃烧",
-  "modifier.solidarytinker.overloadburn.flavor": "外骨骼启动",
-  "modifier.solidarytinker.overloadburn.description":"开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率,燃烧效率的开平方会转化为独立伤害乘区再次提高你的魂戈单头模式伤害",
 
   "modifier.solidarytinker.chasing_shadow": "逐影",
   "modifier.solidarytinker.chasing_shadow.flavor": "挂！",
@@ -661,13 +712,13 @@
   "modifier.solidarytinker.corruption.flavor": "寂静",
   "modifier.solidarytinker.corruption.description":"你的刺剑获取经验不再受到击杀累计数量的限制,\n你的工具最大等级+5",
 
-  "modifier.solidarytinker.nikoplay": "沙鹰诅咒",
-  "modifier.solidarytinker.nikoplay.flavor": "是妮可抢走了我的武器",
-  "modifier.solidarytinker.nikoplay.description":"你对怪物正面造成的伤害更高(每级提升70%),但是如果为背身时则有75%概率攻击只造成原25%伤害,判定点积为0.5",
+  "modifier.solidarytinker.nikoplay": "背身梦魇",
+  "modifier.solidarytinker.nikoplay.flavor": "尼古拉玩耍",
+  "modifier.solidarytinker.nikoplay.description":"你对怪物正面造成的伤害更高(每级提升35%),但是如果为背身时则有三分之二概率攻击只造成原25%伤害,判定点积为0.5",
 
   "modifier.solidarytinker.hunterplay": "猎人",
   "modifier.solidarytinker.hunterplay.flavor": "你们ECO了,对吧",
-  "modifier.solidarytinker.hunterplay.description":"检测目标三项指标\n•没穿着任何装备,伤害翻倍\n•重装词条小于3级,伤害提升50%\n总护甲值＜10,伤害额外再提升25%",
+  "modifier.solidarytinker.hunterplay.description":"检测目标三项指标\n•没穿着任何装备,伤害提升12.5%\n•总护甲值＜10,伤害额外提升17.5%\n•重装词条小于3级,伤害额外再提升22.5%",
 
   "modifier.solidarytinker.vitality": "活力",
   "modifier.solidarytinker.vitality.flavor": "已王朝",
@@ -696,6 +747,10 @@
   "modifier.solidarytinker.ether": "伊瑟尔",
   "modifier.solidarytinker.ether.flavor": "舍命奉陪,抵不过天公不作美",
   "modifier.solidarytinker.ether.description":"•每级增加50点基础生命\n•每隔1秒清除掉一个负面药水效果\n•佩戴时可以创造飞行\n•额外减免10%来自摄魂/破魔的额外伤害",
+
+  "modifier.solidarytinker.haoqingzaitian": "豪情在天",
+  "modifier.solidarytinker.haoqingzaitian.flavor": "豪到你了？",
+  "modifier.solidarytinker.haoqingzaitian.description":"[作为护甲]穿戴时可以飞行，并且不会被净化词条击落\n在空中时会消耗空聚力,空聚力消耗干净时造成的所有伤害提升25%",
 
   "perception.affix.extra_p": "追加穿甲攻击触发率",
   "perception.affix.extra_d": "追加穿甲攻击的伤害",

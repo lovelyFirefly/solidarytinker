@@ -41,7 +41,7 @@ public class SpecialFireBall extends SmallFireball {
     @Override
     public void tick() {
         super.tick();
-        if(tickCount>200){
+        if(tickCount>100){
             discard();
         }
     }

@@ -1,0 +1,34 @@
+{
+  "perStat": {
+    "tconstruct:melee_harvest": [
+      {
+        "name": "solidarytinker:warped",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:niaoma",
+        "level": 1
+      }
+    ],
+    "tconstruct:ranged": [
+      {
+        "name": "solidarytinker:warped",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:niaoma",
+        "level": 1
+      }
+    ],
+    "tconstruct:armor": [
+      {
+        "name": "solidarytinker:warped",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:niaoma",
+        "level": 1
+      }
+    ]
+  }
+}

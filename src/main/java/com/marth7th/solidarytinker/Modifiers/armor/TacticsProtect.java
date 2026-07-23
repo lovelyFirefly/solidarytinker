@@ -1,6 +1,9 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.util.DynamicColor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -17,5 +20,9 @@ public class TacticsProtect extends NumberBlockModifier implements ToolDamageMod
     @Override
     public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, @Nullable LivingEntity holder) {
         return 0;
+    }
+    @Override
+    public @NotNull Component getDisplayName(int level) {
+        return DynamicColor.HOSHINO_REMIX.buildNameComponent(getTranslationKey(),level,null, true);
     }
 }

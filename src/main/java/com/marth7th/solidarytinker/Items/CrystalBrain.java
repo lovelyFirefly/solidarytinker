@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Items;
 
-import com.marth7th.solidarytinker.register.solidarytinkerTab;
+import com.marth7th.solidarytinker.register.SolidarytinkerTab;
 import com.marth7th.solidarytinker.util.compound.CrystalBrainHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,7 +30,7 @@ public class CrystalBrain extends Item {
                         .saturationMod(6)
                         .fast()
                         .build()
-                ).tab(solidarytinkerTab.MATERIALS).stacksTo(64)
+                ).tab(SolidarytinkerTab.MATERIALS).stacksTo(64)
         );
     }
 

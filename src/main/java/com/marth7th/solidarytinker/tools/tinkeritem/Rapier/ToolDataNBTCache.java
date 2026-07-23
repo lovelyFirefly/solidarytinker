@@ -1,30 +1,30 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
 
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.resources.ResourceLocation;
 import slimeknights.tconstruct.library.tools.nbt.IToolContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class ToolDataNBTCache {
-    public static final ResourceLocation total_exp = solidarytinker.getResource("total_exp");
-    public static final ResourceLocation COOL_DOWN = solidarytinker.getResource("cool_down");
-    public static final ResourceLocation kill_stats = solidarytinker.getResource("kill_stats");
+    public static final ResourceLocation total_exp = Solidarytinker.getResource("total_exp");
+    public static final ResourceLocation COOL_DOWN = Solidarytinker.getResource("cool_down");
+    public static final ResourceLocation kill_stats = Solidarytinker.getResource("kill_stats");
 
-    public static final ResourceLocation extra_p = solidarytinker.getResource("extra_p");
-    public static final ResourceLocation extra_d = solidarytinker.getResource("extra_d");
-    public static final ResourceLocation statDamage1 = solidarytinker.getResource("statdamage1");
-    public static final ResourceLocation statDamage2 = solidarytinker.getResource("statdamage2");
-    public static final ResourceLocation vp = solidarytinker.getResource("vp");
-    public static final ResourceLocation damage1 = solidarytinker.getResource("damage1");
-    public static final ResourceLocation damage2 = solidarytinker.getResource("damage2");
-    public static final ResourceLocation instantkill = solidarytinker.getResource("instantkill");
-    public static final ResourceLocation INJECT_COUNT = solidarytinker.getResource("inject_count");
+    public static final ResourceLocation extra_p = Solidarytinker.getResource("extra_p");
+    public static final ResourceLocation extra_d = Solidarytinker.getResource("extra_d");
+    public static final ResourceLocation statDamage1 = Solidarytinker.getResource("statdamage1");
+    public static final ResourceLocation statDamage2 = Solidarytinker.getResource("statdamage2");
+    public static final ResourceLocation vp = Solidarytinker.getResource("vp");
+    public static final ResourceLocation damage1 = Solidarytinker.getResource("damage1");
+    public static final ResourceLocation damage2 = Solidarytinker.getResource("damage2");
+    public static final ResourceLocation instantkill = Solidarytinker.getResource("instantkill");
+    public static final ResourceLocation INJECT_COUNT = Solidarytinker.getResource("inject_count");
 
     public static int getRepairLevel(IToolStackView view) {
         var point=view.getPersistentData().getInt(total_exp);
-        var maxLevel=view.getStats().getInt(solidarytinkerToolstats.MAX_LEVEL);
+        var maxLevel=view.getStats().getInt(SolidarytinkerToolstats.MAX_LEVEL);
         int level = point / 100;
         return Math.min(level, maxLevel);
     }

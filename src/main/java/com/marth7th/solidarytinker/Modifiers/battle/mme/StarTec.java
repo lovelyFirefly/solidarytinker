@@ -1,10 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
 import com.marth7th.solidarytinker.entity.Any.SpecialFireBall;
-import com.marth7th.solidarytinker.solidarytinker;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.projectile.LargeFireball;
 import net.minecraft.world.phys.Vec3;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;

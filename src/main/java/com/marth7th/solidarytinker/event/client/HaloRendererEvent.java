@@ -3,8 +3,6 @@ package com.marth7th.solidarytinker.event.client;
 import com.marth7th.solidarytinker.client.Renderer.Halo.HaloClientCache;
 import com.marth7th.solidarytinker.client.Renderer.Halo.HaloRegistry;
 import com.marth7th.solidarytinker.client.Renderer.Halo.HaloRendererUtil;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -14,7 +12,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
-import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
+import static com.marth7th.solidarytinker.Solidarytinker.MOD_ID;
 
 @Mod.EventBusSubscriber(modid = MOD_ID,value = Dist.CLIENT)
 public class HaloRendererEvent {

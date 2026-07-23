@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -28,8 +28,8 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.List;
 
 public class MagicShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook {
-    private static final ResourceLocation LLK_SHIELD_AMOUNT = solidarytinker.getResource("llk_shield_amount");
-    private static final ResourceLocation COMPACT_TIME = solidarytinker.getResource("llk_ab_cooldown");
+    private static final ResourceLocation LLK_SHIELD_AMOUNT = Solidarytinker.getResource("llk_shield_amount");
+    private static final ResourceLocation COMPACT_TIME = Solidarytinker.getResource("llk_ab_cooldown");
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {

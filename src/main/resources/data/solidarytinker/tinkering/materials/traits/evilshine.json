@@ -1,0 +1,18 @@
+{
+  "perStat": {
+    "tconstruct:melee_harvest": [
+      {
+        "name": "solidarytinker:sin",
+        "level": 1
+      },
+      {
+        "name": "solidarytinker:soul_sublimate",
+        "level": 1
+      },
+      {
+        "name": "cti:the_relic",
+        "level": 2
+      }
+    ]
+  }
+}

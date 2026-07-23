@@ -1,0 +1,13 @@
+package com.marth7th.solidarytinker.register;
+
+import mekanism.api.chemical.gas.Gas;
+import mekanism.common.registration.impl.GasDeferredRegister;
+import mekanism.common.registration.impl.GasRegistryObject;
+
+import static com.marth7th.solidarytinker.Solidarytinker.MOD_ID;
+
+public class SolidarytinkerGas {
+    public static final GasDeferredRegister GAS = new GasDeferredRegister(MOD_ID);
+    public static final GasRegistryObject<Gas> FLUORINE = GAS.register("fluorine", 0xadc739);
+
+}

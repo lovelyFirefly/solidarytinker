@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.MobType;
@@ -40,7 +40,7 @@ public class DeathDeclare extends Modifier implements ProcessLootModifierHook , 
             if(target.getMobType()== MobType.UNDEAD){
                 target.addEffect(new MobEffectInstance(MobEffects.WITHER,10 * 20 * modifierLevel,1+modifierLevel));
             }
-            target.addEffect(new MobEffectInstance(solidarytinkerEffects.healhysteresis.get(),45 * 20 * modifierLevel, modifierLevel));
+            target.addEffect(new MobEffectInstance(SolidarytinkerEffects.healhysteresis.get(),45 * 20 * modifierLevel, modifierLevel));
         }
     }
 }

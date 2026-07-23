@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.util.MathUtil;
 import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
 import net.minecraft.network.chat.Component;
@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 
 public class SomatizationDemon extends Modifier implements InventoryTickModifierHook, AttributesModifierHook, TooltipModifierHook {
-    public static ResourceLocation Time = solidarytinker.getResource("demon_time");
+    public static ResourceLocation Time = Solidarytinker.getResource("demon_time");
     private int getTime(IToolStackView view){
         return view.getPersistentData().getInt(Time);
     }
@@ -68,7 +68,7 @@ public class SomatizationDemon extends Modifier implements InventoryTickModifier
         float scale=current/10f;
         var string=String.format("%.2f",scale);
         if(player==null)return;
-        var com= DynamicComponentUtil.BreathColorfulText.getColorfulText("目前的躯体化程度", ":" + string+"%",new int[] {0x99b1ff},60,1000,false);
+        var com= DynamicComponentUtil.BreathColorfulText.getColorfulText("目前的躯体化程度", ":" + string+"%",new int[] {0x99b1ff},60,1000,0.3f,false);
         tooltip.add(com);
     }
 }

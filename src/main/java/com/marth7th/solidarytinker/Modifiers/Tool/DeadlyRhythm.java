@@ -1,9 +1,13 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
-import net.minecraft.world.effect.MobEffects;
+import com.marth7th.solidarytinker.util.DynamicColor;
+import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.Modifier;
-import slimeknights.tconstruct.library.module.ModuleHookMap;
 
 public class DeadlyRhythm extends Modifier {
-
+    @Override
+    public @NotNull Component getDisplayName(int level) {
+        return DynamicColor.HOSHINO_REMIX.buildNameComponent(getTranslationKey(),level, null, true);
+    }
 }

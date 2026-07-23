@@ -1,7 +1,10 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.marth7th.solidarytinker.util.DynamicColor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.behavior.EnchantmentModifierHook;
@@ -33,5 +36,9 @@ public class NeverEnd extends NoLevelsModifier implements EnchantmentModifierHoo
             EnchantmentModifierHook.addEnchantment(map, Enchantments.BLOCK_FORTUNE,bonus);
             EnchantmentModifierHook.addEnchantment(map, Enchantments.MOB_LOOTING,bonus);
         }
+    }
+    @Override
+    public @NotNull Component getDisplayName(int level) {
+        return DynamicColor.HOSHINO_REMIX.buildNameComponent(getTranslationKey(), 0,null, true);
     }
 }

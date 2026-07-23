@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -24,9 +24,9 @@ public class SharpBlade extends Modifier implements MeleeHitModifierHook {
         if (target == null||!context.isFullyCharged()||attacker==null)return;
         float c=target.getRandom().nextFloat();
         if(c>0.6f){
-            target.addEffect(new MobEffectInstance(solidarytinkerEffects.blade.get(),400 * modifierLevel,0,false,false,true));
+            target.addEffect(new MobEffectInstance(SolidarytinkerEffects.blade.get(),400 * modifierLevel,0,false,false,true));
         }
-        if(target.hasEffect(solidarytinkerEffects.blade.get())){
+        if(target.hasEffect(SolidarytinkerEffects.blade.get())){
             target.invulnerableTime=0;
             target.hurt(DamageSource.indirectMagic(attacker,attacker),attacker.getMaxHealth() * 0.4f * modifierLevel);
         }

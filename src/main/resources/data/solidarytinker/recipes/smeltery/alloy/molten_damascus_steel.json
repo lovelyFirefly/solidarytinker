@@ -2,21 +2,21 @@
   "type": "tconstruct:alloy",
   "inputs": [
     {
+      "name": "tconstruct:molten_amethyst_bronze",
+      "amount": 180
+    },
+    {
       "name": "tconstruct:molten_steel",
-      "amount": 360
+      "amount": 270
     },
     {
-      "name": "tconstruct:molten_hepatizon",
-      "amount": 180
-    },
-    {
-      "name": "tinkers_ingenuity:molten_lefigaro",
-      "amount": 180
+      "name": "tconstruct:seared_stone",
+      "amount": 500
     }
   ],
   "result": {
     "fluid": "solidarytinker:molten_damascus_steel",
-    "amount": 90
+    "amount": 180
   },
   "temperature": 1450
 }

@@ -24,7 +24,7 @@ public class DeepOceanChew extends XICModifier {
     @Override
     public void addCurioAttribute(IToolStackView curio, SlotContext context, LivingEntity entity, int level, ItemStack stack, CurioAttributeContext attr) {
         attr.map().put(Attributes.LUCK, new AttributeModifier(UUID.fromString("3367bbc2-913d-4b6b-9229-6cc3ff6f4bc6"), Attributes.LUCK.getDescriptionId(), 2, AttributeModifier.Operation.MULTIPLY_BASE));
-        attr.map().put(Attributes.LUCK, new AttributeModifier(UUID.fromString("3367bbc2-913d-4b6b-9229-6cc3ff6f4bc6"), Attributes.ATTACK_SPEED.getDescriptionId(), 0.4, AttributeModifier.Operation.MULTIPLY_BASE));
+        attr.map().put(Attributes.ATTACK_SPEED, new AttributeModifier(UUID.fromString("3367bbc2-913d-4b6b-9229-6cc3ff6f4bc6"), Attributes.ATTACK_SPEED.getDescriptionId(), 0.4, AttributeModifier.Operation.MULTIPLY_BASE));
         attr.map().put(Attributes.MAX_HEALTH, new AttributeModifier(UUID.fromString("3367bbc2-913d-4b6b-9229-6cc3ff6f4bc6"), Attributes.MAX_HEALTH.getDescriptionId(), 0.8 * level, AttributeModifier.Operation.MULTIPLY_TOTAL));
     }
 
@@ -38,7 +38,7 @@ public class DeepOceanChew extends XICModifier {
                 var maxHealthAttr = target.getAttribute(Attributes.MAX_HEALTH);
                 if (maxHealthAttr == null) return;
                 var modifierId = MathUtil.UUIDFromString("cutter");
-                var attModifier = new AttributeModifier(modifierId, "cutter", -0.5f, AttributeModifier.Operation.MULTIPLY_TOTAL);
+                var attModifier = new AttributeModifier(modifierId, "cutter", -0.75f, AttributeModifier.Operation.MULTIPLY_TOTAL);
                 if (maxHealthAttr.hasModifier(attModifier)) return;
                 maxHealthAttr.addTransientModifier(attModifier);
             }

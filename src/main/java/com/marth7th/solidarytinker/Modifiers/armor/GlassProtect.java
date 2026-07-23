@@ -28,10 +28,10 @@ public class GlassProtect extends Modifier implements DamageBlockModifierHook , 
     @Override
     public boolean isDamageBlocked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount) {
         if(source.getEntity()!=null){
-            return amount<4;
+            return amount<3;
         }
         else if(source.isMagic())return false;
-        else return amount<4;
+        else return amount<3;
     }
 
     @Override

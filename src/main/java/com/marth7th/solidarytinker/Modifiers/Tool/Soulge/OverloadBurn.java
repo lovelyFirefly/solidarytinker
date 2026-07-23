@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -18,7 +18,7 @@ public class OverloadBurn extends NoLevelsModifier implements ValidateModifierHo
 
     @Override
     public @Nullable Component validate(IToolStackView tool, ModifierEntry modifier) {
-        if(!(tool.getModifierLevel(solidarytinkerModifiers.EXTRA_BURN_STATIC_MODIFIER.getId())>0)){
+        if(!(tool.getModifierLevel(SolidarytinkerModifiers.EXTRA_BURN_STATIC_MODIFIER.getId())>0)){
             return Component.literal("需要加力燃烧作为前置");
         }else return null;
     }

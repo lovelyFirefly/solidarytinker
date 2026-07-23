@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
@@ -16,6 +16,6 @@ public class InfernoCore extends NoLevelsModifier implements ToolStatsModifierHo
     }
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
-        solidarytinkerToolstats.ATTACK_FREQUENCY.multiply(builder,0.9f);
+        SolidarytinkerToolstats.ATTACK_FREQUENCY.multiply(builder,0.9f);
     }
 }

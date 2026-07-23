@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Both;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +18,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.List;
 
 public class NiaoMa extends Modifier implements TooltipModifierHook {
-    public static final ResourceLocation naima= solidarytinker.getResource("natsu_heal");
+    public static final ResourceLocation naima= Solidarytinker.getResource("natsu_heal");
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.TOOLTIP);

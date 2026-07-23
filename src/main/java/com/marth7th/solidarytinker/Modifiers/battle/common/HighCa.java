@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,7 +31,7 @@ public class HighCa extends BattleModifier implements BlockBreakModifierHook {
     }
 
     private void MobEffectAdd(MobEffectEvent.Applicable event) {
-        if (event.getEntity().hasEffect(solidarytinkerEffects.higtca.get())) {
+        if (event.getEntity().hasEffect(SolidarytinkerEffects.higtca.get())) {
             event.setResult(Event.Result.DENY);
         }
         if (ModifierLevel.getTotalArmorModifierlevel(event.getEntity(), this.getId()) > 0 && !event.getEffectInstance().getEffect().isBeneficial()) {
@@ -45,7 +45,7 @@ public class HighCa extends BattleModifier implements BlockBreakModifierHook {
 
     @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity, int index, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
-        if (entity.tickCount % 5 > 0 && entity.hasEffect(solidarytinkerEffects.higtca.get())) {
+        if (entity.tickCount % 5 > 0 && entity.hasEffect(SolidarytinkerEffects.higtca.get())) {
             ToolDamageUtil.repair(tool, 1);
         }
     }
@@ -54,7 +54,7 @@ public class HighCa extends BattleModifier implements BlockBreakModifierHook {
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         int a = RANDOM.nextInt(10);
         if (a < 2 * modifier.getLevel()) {
-            context.getAttacker().addEffect(new MobEffectInstance(solidarytinkerEffects.higtca.get(), 200 * modifier.getLevel(), 0));
+            context.getAttacker().addEffect(new MobEffectInstance(SolidarytinkerEffects.higtca.get(), 200 * modifier.getLevel(), 0));
         }
     }
 
@@ -63,7 +63,7 @@ public class HighCa extends BattleModifier implements BlockBreakModifierHook {
         int a = RANDOM.nextInt(10);
         if (a < 2 * modifierEntry.getLevel()) {
             if (toolHarvestContext.getPlayer() != null) {
-                toolHarvestContext.getPlayer().addEffect(new MobEffectInstance(solidarytinkerEffects.higtca.get(), 200 * modifierEntry.getLevel(), 0));
+                toolHarvestContext.getPlayer().addEffect(new MobEffectInstance(SolidarytinkerEffects.higtca.get(), 200 * modifierEntry.getLevel(), 0));
             }
         }
     }

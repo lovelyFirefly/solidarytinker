@@ -1,12 +1,10 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import com.marth7th.solidarytinker.util.MathUtil;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -14,7 +12,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.ForgeMod;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook;
@@ -36,7 +33,7 @@ public class LurkAction extends NoLevelsModifier implements InventoryTickModifie
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity holder, int itemSlot, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if(!isCorrectSlot)return;
         if(holder.tickCount%20!=0)return;
-        holder.addEffect(new MobEffectInstance(solidarytinkerEffects.lurk.get(),400,0,false,false,true));
+        holder.addEffect(new MobEffectInstance(SolidarytinkerEffects.lurk.get(),400,0,false,false,true));
     }
 
     @Override

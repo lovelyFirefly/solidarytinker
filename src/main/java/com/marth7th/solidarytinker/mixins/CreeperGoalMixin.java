@@ -1,7 +1,6 @@
 package com.marth7th.solidarytinker.mixins;
 
 import com.marth7th.solidarytinker.entity.DynamicAvoidGoal;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PowerableMob;
@@ -14,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
-import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 
 @Mixin(Creeper.class)
 public abstract class CreeperGoalMixin extends Monster implements PowerableMob {

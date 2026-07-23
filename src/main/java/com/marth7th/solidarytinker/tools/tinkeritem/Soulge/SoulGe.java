@@ -3,11 +3,11 @@ package com.marth7th.solidarytinker.tools.tinkeritem.Soulge;
 
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SoulGeAttackPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.core.particles.ParticleTypes;
@@ -60,10 +60,10 @@ public class SoulGe extends ModifiableItem {
     }
 
     private final Random rand = new Random();
-    public static ResourceLocation IS_SINGLE_MODE = solidarytinker.getResource("is_single_mode");
-    public static ResourceLocation TEMPERATURE_RISE_TICK = solidarytinker.getResource("temperature_rise_tick");
-    public static ResourceLocation TEMPERATURE_COOLDOWN_TICK = solidarytinker.getResource("temperature_cooldown_tick");
-    public static ResourceLocation EXTRA_BURN_SCALE = solidarytinker.getResource("extra_burn_scale");
+    public static ResourceLocation IS_SINGLE_MODE = Solidarytinker.getResource("is_single_mode");
+    public static ResourceLocation TEMPERATURE_RISE_TICK = Solidarytinker.getResource("temperature_rise_tick");
+    public static ResourceLocation TEMPERATURE_COOLDOWN_TICK = Solidarytinker.getResource("temperature_cooldown_tick");
+    public static ResourceLocation EXTRA_BURN_SCALE = Solidarytinker.getResource("extra_burn_scale");
 
     @Override
     public @NotNull UseAnim getUseAnimation(@NotNull ItemStack stack) {
@@ -98,8 +98,8 @@ public class SoulGe extends ModifiableItem {
 
     }
     public static int getAttackFrequency(IToolStackView view){
-        float baseAttackFrequency=view.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
-        if(view.getModifierLevel(solidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
+        float baseAttackFrequency=view.getStats().get(SolidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
+        if(view.getModifierLevel(SolidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
             baseAttackFrequency= baseAttackFrequency * 0.7f;
         }
         if(view.getModifierLevel(new ModifierId("solidarytinker:reality_ruler"))>0){
@@ -143,7 +143,7 @@ public class SoulGe extends ModifiableItem {
 
         boolean hasCorrectFluid = false;
         boolean enoughFluid = fluidStack.getAmount() > 10f;
-        boolean hasOverloadModifier = tool.getModifierLevel(solidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0;
+        boolean hasOverloadModifier = tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0;
 
         var array = SoulgeFuel.values();
         for (SoulgeFuel fuel : array) {
@@ -163,16 +163,16 @@ public class SoulGe extends ModifiableItem {
                 ":" + mode, color, textStep, textSpeed, false));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.detection_range",
-                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE).intValue()), color, textStep, textSpeed, true));
+                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE).intValue()), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.exert_times",
-                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.EXERT_TIMES).intValue()), color, textStep, textSpeed, true));
+                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.EXERT_TIMES).intValue()), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.attack_frequency",
                 ":" + String.format("%d", getAttackFrequency(tool)), color, textStep, textSpeed, true));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.kill_threshold",
-                ":" + String.format("%d", Math.round(tool.getStats().get(solidarytinkerToolstats.KILLTHRESHOLD) * 100)) + "%", color, textStep, textSpeed, true));
+                ":" + String.format("%d", Math.round(tool.getStats().get(SolidarytinkerToolstats.KILLTHRESHOLD) * 100)) + "%", color, textStep, textSpeed, true));
         if (isSingleMode) {
             builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                     "流体名称",
@@ -226,9 +226,9 @@ public class SoulGe extends ModifiableItem {
 
         if(!attacker.isAlive())return;
 
-        int dist = Math.round(tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE));
+        int dist = Math.round(tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE));
         int attackFrequency = getAttackFrequency(tool);
-        int exertTimes = Math.round(tool.getStats().get(solidarytinkerToolstats.EXERT_TIMES));
+        int exertTimes = Math.round(tool.getStats().get(SolidarytinkerToolstats.EXERT_TIMES));
 
         var pointedEntity = this.getPointedEntity(attacker, level, dist);
         if (pointedEntity instanceof Player) return;
@@ -311,7 +311,7 @@ public class SoulGe extends ModifiableItem {
     }
 
     public void attackMultipleTargets(LivingEntity livingEntity, IToolStackView view, int dist, boolean shouldDrawParticleBeam) {
-        float killThreshold = view.getStats().get(solidarytinkerToolstats.KILLTHRESHOLD);
+        float killThreshold = view.getStats().get(SolidarytinkerToolstats.KILLTHRESHOLD);
         var x = livingEntity.getX();
         var y = livingEntity.getY();
         var z = livingEntity.getZ();

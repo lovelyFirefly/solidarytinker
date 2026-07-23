@@ -11,10 +11,10 @@ public class Sophisticated extends BattleModifier {
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
         ToolStats.DURABILITY.add(builder, 300 * modifier.getLevel());
         if (builder.getStat(ToolStats.ARMOR) > 0) {
-            ToolStats.ARMOR.add(builder, modifier.getLevel());
-            ToolStats.ARMOR_TOUGHNESS.add(builder, modifier.getLevel());
+            ToolStats.ARMOR.add(builder, modifier.getLevel()*2);
+            ToolStats.ARMOR_TOUGHNESS.add(builder, modifier.getLevel()*2);
         } else {
-            ToolStats.ATTACK_SPEED.add(builder, 0.08 * modifier.getLevel());
+            ToolStats.ATTACK_SPEED.add(builder, 0.16 * modifier.getLevel());
         }
     }
 }

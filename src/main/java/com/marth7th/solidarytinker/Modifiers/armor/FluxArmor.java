@@ -3,7 +3,7 @@ package com.marth7th.solidarytinker.Modifiers.armor;
 
 import com.c2h6s.etshtinker.Modifiers.modifiers.etshmodifierfluxed;
 import com.marth7th.solidarytinker.extend.superclass.FluxArmorModifier;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.Packet.EnergyChangePacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
@@ -55,7 +55,7 @@ public class FluxArmor extends FluxArmorModifier {
                 originalMultiple *= 0.45f;
             }
             float absorbDamage = originalDamage * (1 - originalMultiple);
-            int shouldCostFlux = (int) (absorbDamage / armorCount * 200f);
+            int shouldCostFlux = (int) (absorbDamage / armorCount * 400f);
             for (ToolStack tool:correctArmor) {
                 var currentStorage=FluxStorage.getEnergyStored(tool);
                 if (currentStorage>= shouldCostFlux) {
@@ -108,7 +108,7 @@ public class FluxArmor extends FluxArmorModifier {
     }
 
     private int getMaxEnergyStorage(IToolStackView view) {
-        int add = view.getStats().getInt(solidarytinkerToolstats.ENERGY_CAPACITY);
+        int add = view.getStats().getInt(SolidarytinkerToolstats.ENERGY_CAPACITY);
         int base = view.getVolatileData().getInt(FluxStorage.MAX_ENERGY);
         return add + base;
     }

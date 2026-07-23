@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Plugin;
 
-import com.marth7th.solidarytinker.register.solidarytinkerItem;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.register.SolidarytinkerItem;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelCategory;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelRecipe;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeFuel;
@@ -23,7 +23,7 @@ public class JEIPlugin implements IModPlugin {
 
     @Override
     public @NotNull ResourceLocation getPluginUid() {
-         return new ResourceLocation(solidarytinker.MOD_ID, "jei");
+         return new ResourceLocation(Solidarytinker.MOD_ID, "jei");
     }
     public static RecipeType<SoulgeFuelRecipe> SOULGE_FUEL_TYPE =
             new RecipeType<>(SoulgeFuelCategory.UID, SoulgeFuelRecipe.class);
@@ -46,6 +46,6 @@ public class JEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(solidarytinkerItem.soulge.get()), SOULGE_FUEL_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(SolidarytinkerItem.soulge.get()), SOULGE_FUEL_TYPE);
     }
 }

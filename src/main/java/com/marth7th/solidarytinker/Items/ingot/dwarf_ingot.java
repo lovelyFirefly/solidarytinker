@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Items.ingot;
 
-import com.marth7th.solidarytinker.register.solidarytinkerTab;
+import com.marth7th.solidarytinker.register.SolidarytinkerTab;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -14,7 +14,7 @@ import java.util.List;
 
 public class dwarf_ingot extends Item {
     public dwarf_ingot(Properties properties) {
-        super(properties.tab(solidarytinkerTab.MATERIALS).stacksTo(64));
+        super(properties.tab(SolidarytinkerTab.MATERIALS).stacksTo(64));
     }
 
     @Override

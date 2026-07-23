@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.event.common;
 
-import com.marth7th.solidarytinker.register.solidarytinkerItem;
+import com.marth7th.solidarytinker.register.SolidarytinkerItem;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import com.marth7th.solidarytinker.util.method.SearchTools;
 import net.minecraft.core.BlockPos;
@@ -26,7 +26,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 
-import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
+import static com.marth7th.solidarytinker.Solidarytinker.MOD_ID;
 
 @Mod.EventBusSubscriber(modid = MOD_ID)
 public class MariEvent {
@@ -67,7 +67,7 @@ public class MariEvent {
                         cat.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 1000, 4));
 
                         if (serverLevel.random.nextFloat() < successChance) {
-                            ItemEntity ingotEntity = new ItemEntity(level, cat.getX(), cat.getY(), cat.getZ(), new ItemStack(solidarytinkerItem.lochi_mari_ingot.get()));
+                            ItemEntity ingotEntity = new ItemEntity(level, cat.getX(), cat.getY(), cat.getZ(), new ItemStack(SolidarytinkerItem.lochi_mari_ingot.get()));
                             serverLevel.addFreshEntity(ingotEntity);
                             serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 1.0f);
                             serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, cat.getX(), cat.getY() + 0.5, cat.getZ(), 20, 0.5, 0.5, 0.5, 0.1);

@@ -1,8 +1,9 @@
 package com.marth7th.solidarytinker.shelf.energy;
 
-import com.marth7th.solidarytinker.register.solidarytinkerItem;
-import com.marth7th.solidarytinker.register.solidarytinkerModifierMekEtsh;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerItem;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifierMekEtsh;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.Capability;
@@ -17,7 +18,7 @@ import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 
 import java.util.function.Supplier;
 
-import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
+import static com.marth7th.solidarytinker.Solidarytinker.MOD_ID;
 
 
 public class FluxStorage implements IEnergyStorage, ToolCapabilityProvider.IToolCapabilityProvider {
@@ -45,10 +46,11 @@ public class FluxStorage implements IEnergyStorage, ToolCapabilityProvider.ITool
         return toReceive;
     }
     public static int checkTransport(IToolStackView tool){
-        int level= tool.getModifierLevel(solidarytinkerModifierMekEtsh.energytransport.getId());
-        if(tool.getItem().equals(solidarytinkerItem.ElectricBatons.get())){
-            return (100000 + level * 30000);
-        } else return 2000+level* 30000;
+        int level= tool.getModifierLevel(SolidarytinkerModifierMekEtsh.energytransport.getId());
+        int fastLevel= tool.getModifierLevel(SolidarytinkerModifiers.FAST_CHARGE_STATIC_MODIFIER.getId());
+        if(tool.getItem().equals(SolidarytinkerItem.ElectricBatons.get())){
+            return (100000+fastLevel * 100000) + level * 40000;
+        } else return (10000 + fastLevel * 100000)+level* 10000;
     }
 
     public static void removeEnergy(IToolStackView tool, int energyRemoved, boolean simulate, boolean drain) {
@@ -75,7 +77,7 @@ public class FluxStorage implements IEnergyStorage, ToolCapabilityProvider.ITool
     public static int getMaxEnergyStored(IToolStackView tool) {
         IModDataView volatileData = tool.getVolatileData();
         if (volatileData.contains(MAX_ENERGY, 3)) {
-            int energy_store = tool.getStats().getInt(solidarytinkerToolstats.ENERGY_CAPACITY);
+            int energy_store = tool.getStats().getInt(SolidarytinkerToolstats.ENERGY_CAPACITY);
             return energy_store > 0 ? volatileData.getInt(MAX_ENERGY) + energy_store : volatileData.getInt(MAX_ENERGY);
         } else {
             return 0;

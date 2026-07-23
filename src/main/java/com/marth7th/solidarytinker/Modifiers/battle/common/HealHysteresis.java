@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import com.marth7th.solidarytinker.util.EffectUtil;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -24,7 +24,7 @@ public class HealHysteresis extends Modifier implements MeleeHitModifierHook {
         var level=modifier.getLevel();
         if (target == null)return;
 
-        var ing=new MobEffectInstance(solidarytinkerEffects.healhysteresis.get(),40 * 20 * level,0,false,false,true);
+        var ing=new MobEffectInstance(SolidarytinkerEffects.healhysteresis.get(),40 * 20 * level,0,false,false,true);
         var blind=new MobEffectInstance(MobEffects.BLINDNESS,40 * 20 * level,0,false,false,true);
         var weak=new MobEffectInstance(MobEffects.WEAKNESS,40 * 20 * level,0,false,false,true);
         EffectUtil.directAddMobEffect(target,ing);

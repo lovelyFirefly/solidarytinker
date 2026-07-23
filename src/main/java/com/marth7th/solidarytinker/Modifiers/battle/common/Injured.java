@@ -1,29 +1,44 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
-import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
+import org.jetbrains.annotations.Nullable;
+import slimeknights.tconstruct.library.modifiers.Modifier;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.ranged.ProjectileHitModifierHook;
+import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 import slimeknights.tconstruct.library.tools.nbt.NamespacedNBT;
 
-public class Injured extends BattleModifier {
+public class Injured extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
     @Override
-    public float staticdamage(IToolStackView tool, int level, ToolAttackContext context, LivingEntity attacker, LivingEntity livingTarget, float baseDamage, float damage) {
-        if (level <= 5) {
-            livingTarget.forceAddEffect(new MobEffectInstance(solidarytinkerEffects.seriously_injured.get(), 100, level, false, false), attacker);
-        } else
-            livingTarget.forceAddEffect(new MobEffectInstance(solidarytinkerEffects.seriously_injured.get(), 400, level, false, false), attacker);
-        return damage;
+    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT,ModifierHooks.PROJECTILE_HIT);
+    }
+    @Override
+    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
+        var modifierLevel=modifier.getLevel();
+        var target=context.getLivingTarget();
+        var attacker=context.getAttacker();
+        if(target==null)return;
+        var duration=modifierLevel * 400;
+        target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
     }
 
     @Override
-    public void arrowhurt(ModifierNBT modifiers, NamespacedNBT persistentData, int level, Projectile projectile, EntityHitResult hit, AbstractArrow arrow, LivingEntity attacker, LivingEntity target) {
-        target.forceAddEffect(new MobEffectInstance(solidarytinkerEffects.seriously_injured.get(), 100, 0, false, false), attacker);
+    public boolean onProjectileHitEntity(ModifierNBT modifiers, NamespacedNBT persistentData, ModifierEntry modifier, Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
+        var modifierLevel=modifier.getLevel();
+        if(target==null)return false;
+        if(attacker==null)return false;
+        var duration=modifierLevel * 400;
+        target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
+        return false;
     }
 }

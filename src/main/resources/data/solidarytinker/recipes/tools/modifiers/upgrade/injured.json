@@ -13,14 +13,16 @@
       "item": "tconstruct:nahuatl"
     },
     {
-      "item": "minecraft:cactus"
+      "item": "solidarytinker:leadamalgamation_ingot",
+      "amount_needed": 4
     },
     {
-      "item": "minecraft:cactus"
+      "item": "minecraft:amethyst_shard",
+      "amount_needed": 32
     }
   ],
   "level": {
-    "max": 5
+    "max": 3
   },
   "result": "solidarytinker:injured",
   "slots": {

@@ -4,8 +4,7 @@ import com.marth7th.solidarytinker.client.Renderer.Halo.HaloRegistry;
 import com.marth7th.solidarytinker.client.Renderer.Halo.HaloRendererUtil;
 import com.marth7th.solidarytinker.shelf.Network.Packet.HaloUpdatePacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
-import com.marth7th.solidarytinker.solidarytinker;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -19,7 +18,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Mod.EventBusSubscriber(modid = solidarytinker.MOD_ID)
+@Mod.EventBusSubscriber(modid = Solidarytinker.MOD_ID)
 public class HaloUpdateOnServer {
     private static final Map<UUID, Map<ModifierId, Boolean>> SERVER_PLAYER_HALO_CACHE = new ConcurrentHashMap<>();
 

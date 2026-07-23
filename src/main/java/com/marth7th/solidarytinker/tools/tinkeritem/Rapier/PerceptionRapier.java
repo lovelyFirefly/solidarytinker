@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.nbt.Tag;
@@ -45,11 +45,11 @@ public class PerceptionRapier extends ModifiableItem {
         var tool = ToolStack.from(stack);
         var data = tool.getPersistentData();
         int currentCooldown = data.getInt(ToolDataNBTCache.COOL_DOWN);
-        int shouldCooldownTick=tool.getStats().get(solidarytinkerToolstats.PERCEPTION_COOLDOWN).intValue()*2;
-        int shouldAttackCount=tool.getStats().get(solidarytinkerToolstats.PERCEPTION_COUNT).intValue();
+        int shouldCooldownTick=tool.getStats().get(SolidarytinkerToolstats.PERCEPTION_COOLDOWN).intValue()*2;
+        int shouldAttackCount=tool.getStats().get(SolidarytinkerToolstats.PERCEPTION_COUNT).intValue();
         int perStage=8;
-        boolean hasVerdict=ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.VERDICT.getId())>0;
-        boolean hasAfsl=ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.comfortablehold.getId())>0;
+        boolean hasVerdict=ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.VERDICT.getId())>0;
+        boolean hasAfsl=ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.comfortablehold.getId())>0;
 
         if(hasVerdict){
             shouldCooldownTick+=58;
@@ -124,13 +124,13 @@ public class PerceptionRapier extends ModifiableItem {
         if (tool.hasTag(TinkerTags.Items.MELEE)) {
             builder.add(ToolStats.ATTACK_DAMAGE);
             builder.add(ToolStats.ATTACK_SPEED);
-            builder.add(solidarytinkerToolstats.PERCEPTION_COUNT);
-            builder.add(solidarytinkerToolstats.PERCEPTION_COOLDOWN);
+            builder.add(SolidarytinkerToolstats.PERCEPTION_COUNT);
+            builder.add(SolidarytinkerToolstats.PERCEPTION_COOLDOWN);
         }
         int currentInjects = persistentData.getInt(ToolDataNBTCache.INJECT_COUNT);
         int currentExp = persistentData.getInt(ToolDataNBTCache.total_exp);
         int currentLevel=ToolDataNBTCache.getRepairLevel(tool);
-        int maxChance = tool.getStats().get(solidarytinkerToolstats.MAX_LEVEL).intValue();
+        int maxChance = tool.getStats().get(SolidarytinkerToolstats.MAX_LEVEL).intValue();
 
         tooltips.add(DynamicComponentUtil.scrollColorfulText.getColorfulText("当前感知等级", ": [" + currentLevel+"]"+" "+currentExp%100+"/"+"100", levelColor, textStep, textSpeed, false));
         tooltips.add(DynamicComponentUtil.scrollColorfulText.getColorfulText("当前强化进度", ": " + currentInjects + " / " + maxChance, injectColor, textStep, textSpeed, false));

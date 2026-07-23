@@ -97,7 +97,7 @@
       "detection_range": 60,
       "exert_times": 60,
       "attack_frequency": 4,
-      "kill_threshold": 0.45
+      "kill_threshold": 0.47
     },
     "solidarytinker:core_battery": {
       "attack_range": 20,

@@ -1,0 +1,8 @@
+{
+  "parent": "solidarytinker:block/custom/special_painting",
+  "textures": {
+    "back": "solidarytinker:block/painting/painting_back_default",
+    "painting_front": "solidarytinker:block/painting/mari_painting_front"
+  },
+  "render_type": "solid"
+}

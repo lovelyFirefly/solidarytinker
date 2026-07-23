@@ -1,12 +1,11 @@
 package com.marth7th.solidarytinker.shelf.Network.Packet;
 
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.RapierAffixes;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.RapierInjectConsume;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
-import com.marth7th.solidarytinker.util.method.SearchTools;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,7 +44,7 @@ public class WaltzInjectMagicPacket {
             ToolStack tool = ToolStack.from(toolStack);
             var data = tool.getPersistentData();
             int currentCount = data.getInt(ToolDataNBTCache.INJECT_COUNT);
-            int max = tool.getStats().get(solidarytinkerToolstats.MAX_LEVEL).intValue();
+            int max = tool.getStats().get(SolidarytinkerToolstats.MAX_LEVEL).intValue();
             if (currentCount >= max) return;
             RapierInjectConsume currentTier = RapierInjectConsume.getByLevel(currentCount + 1);
             if (currentTier == null) {
@@ -96,7 +95,7 @@ public class WaltzInjectMagicPacket {
                     if (remainingToDrain <= 0) break;
                 }
             }
-            boolean hasMari = tool.getModifierLevel(solidarytinkerModifiers.LUCK_MARI_STATIC_MODIFIER.getId()) > 0;
+            boolean hasMari = tool.getModifierLevel(SolidarytinkerModifiers.LUCK_MARI_STATIC_MODIFIER.getId()) > 0;
             float rolledValue = selected.getMin() + random.nextFloat() * (selected.getMax() - selected.getMin());
             if (hasMari) {
                 rolledValue = rolledValue * 1.3f;

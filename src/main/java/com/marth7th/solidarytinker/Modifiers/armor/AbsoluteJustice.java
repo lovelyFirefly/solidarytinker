@@ -1,6 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
+import com.marth7th.solidarytinker.util.DynamicColor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,6 +11,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -26,7 +30,7 @@ public class AbsoluteJustice extends NoLevelsModifier implements  DamageBlockMod
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this,ModifierHooks.DAMAGE_BLOCK,ModifierHooks.INVENTORY_TICK,ModifierHooks.TOOL_DAMAGE);
     }
-    private static final ResourceLocation StagnationWaitTime= solidarytinker.getResource("stagnation_wait_time");
+    private static final ResourceLocation StagnationWaitTime= Solidarytinker.getResource("stagnation_wait_time");
 
 
     @Override
@@ -59,5 +63,8 @@ public class AbsoluteJustice extends NoLevelsModifier implements  DamageBlockMod
     public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, @Nullable LivingEntity holder) {
         return 0;
     }
-
+    @Override
+    public @NotNull Component getDisplayName(int level) {
+        return DynamicColor.HOSHINO_REMIX.buildNameComponent(getTranslationKey(),0,null, true);
+    }
 }

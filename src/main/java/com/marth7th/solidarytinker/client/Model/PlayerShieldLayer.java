@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.client.Model;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerModelLayers;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
 
 public class PlayerShieldLayer<T extends Player, M extends PlayerModel<T>> extends RenderLayer<T, M> {
     private final ShieldModel<T> model;
-    private static final ResourceLocation WITHER_ARMOR_LOCATION = solidarytinker.getResource("textures/entity/shield.png");
+    private static final ResourceLocation WITHER_ARMOR_LOCATION = Solidarytinker.getResource("textures/entity/shield.png");
 
     public PlayerShieldLayer(RenderLayerParent<T, M> pRenderer, EntityModelSet pModelSet) {
         super(pRenderer);

@@ -3,6 +3,7 @@ package com.marth7th.solidarytinker.util;
 import com.github.alexthe666.iceandfire.entity.EntityFireDragon;
 import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
 import com.github.alexthe666.iceandfire.entity.EntityLightningDragon;
+import com.hoshino.cti.util.EntityUtil;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.DragonRewardCategory;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.core.BlockPos;
@@ -35,19 +36,7 @@ public class SpecialLoot {
         if(target instanceof Player)return;
         if(target instanceof TargetDummyEntity)return;
         if(target.isDeadOrDying())return;
-        if(target instanceof EnderDragon enderDragon){
-            enderDragon.hurt(DamageSource.playerAttack(attacker).bypassArmor().bypassMagic(), 2147483647);
-            return;
-        }
-        if(target instanceof Slime slime){
-            if(slime.getSize()==1){
-                target.die(DamageSource.playerAttack(attacker));
-                target.discard();
-                return;
-            }
-        }
-        target.hurt(source,2147483647259f);
-        target.die(source);
+        EntityUtil.constantKill(target,DamageSource.playerAttack(attacker));
     }
     public static void generateLoot(Level level, BlockPos pos, DragonRewardCategory category,DamageSource source,LivingEntity target){
         target.die(source);

@@ -1,12 +1,12 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.resources.ResourceLocation;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class MikaKeyCache {
-    private static final ResourceLocation MIKA_COMMON_ATTACK = solidarytinker.getResource("mika_common_attack");
-    private static final ResourceLocation MIKA_FIRE_BALL = solidarytinker.getResource("mika_fire_ball");
+    private static final ResourceLocation MIKA_COMMON_ATTACK = Solidarytinker.getResource("mika_common_attack");
+    private static final ResourceLocation MIKA_FIRE_BALL = Solidarytinker.getResource("mika_fire_ball");
     public static int getMikaCommonAttack(IToolStackView view){
         return view.getPersistentData().getInt(MIKA_COMMON_ATTACK);
     }

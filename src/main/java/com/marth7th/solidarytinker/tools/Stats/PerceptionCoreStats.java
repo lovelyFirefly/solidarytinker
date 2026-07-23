@@ -2,9 +2,8 @@ package com.marth7th.solidarytinker.tools.Stats;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
-import com.marth7th.solidarytinker.solidarytinker;
-import lombok.Getter;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.mantle.data.loadable.primitive.FloatLoadable;
@@ -18,7 +17,7 @@ import slimeknights.tconstruct.library.tools.stat.ModifierStatsBuilder;
 import java.util.List;
 public record PerceptionCoreStats(float perceptionCount, float maxLevel,float perception_cooldown) implements IMaterialStats {
 
-    public static final MaterialStatsId ID = new MaterialStatsId(solidarytinker.MOD_ID, "perception_core");
+    public static final MaterialStatsId ID = new MaterialStatsId(Solidarytinker.MOD_ID, "perception_core");
 
     public static final MaterialStatType<PerceptionCoreStats> TYPE = new MaterialStatType<>(ID, new PerceptionCoreStats(0.0F, 0.0F,0.0f), RecordLoadable.create(
             FloatLoadable.ANY.defaultField("perception_count", 0.0F, true, PerceptionCoreStats::perceptionCount),
@@ -26,13 +25,13 @@ public record PerceptionCoreStats(float perceptionCount, float maxLevel,float pe
             FloatLoadable.ANY.defaultField("perception_cooldown", 0.0F, true, PerceptionCoreStats::maxLevel),
             PerceptionCoreStats::new));
 
-    private static final String PERCEPTION_COUNT_KEY = IMaterialStats.makeTooltipKey(solidarytinker.getResource("perception_count"));
-    private static final String MAX_LEVEL_KEY = IMaterialStats.makeTooltipKey(solidarytinker.getResource("max_level"));
-    private static final String PERCEPTION_COOLDOWN = IMaterialStats.makeTooltipKey(solidarytinker.getResource("perception_cooldown"));
+    private static final String PERCEPTION_COUNT_KEY = IMaterialStats.makeTooltipKey(Solidarytinker.getResource("perception_count"));
+    private static final String MAX_LEVEL_KEY = IMaterialStats.makeTooltipKey(Solidarytinker.getResource("max_level"));
+    private static final String PERCEPTION_COOLDOWN = IMaterialStats.makeTooltipKey(Solidarytinker.getResource("perception_cooldown"));
     private static final List<Component> DESCRIPTION = ImmutableList.of(
-            IMaterialStats.makeTooltip(solidarytinker.getResource("perception_core.perception_count.description")),
-            IMaterialStats.makeTooltip(solidarytinker.getResource("perception_core.max_level.description")),
-            IMaterialStats.makeTooltip(solidarytinker.getResource("perception_core.perception_cooldown.description")));
+            IMaterialStats.makeTooltip(Solidarytinker.getResource("perception_core.perception_count.description")),
+            IMaterialStats.makeTooltip(Solidarytinker.getResource("perception_core.max_level.description")),
+            IMaterialStats.makeTooltip(Solidarytinker.getResource("perception_core.perception_cooldown.description")));
 
 
     public PerceptionCoreStats(float perceptionCount, float maxLevel,float perception_cooldown) {
@@ -67,8 +66,8 @@ public record PerceptionCoreStats(float perceptionCount, float maxLevel,float pe
 
     @Override
     public void apply(@NotNull ModifierStatsBuilder builder, float scale) {
-        solidarytinkerToolstats.PERCEPTION_COUNT.update(builder, this.perceptionCount * scale);
-        solidarytinkerToolstats.MAX_LEVEL.update(builder, this.maxLevel * scale);
-        solidarytinkerToolstats.PERCEPTION_COOLDOWN.update(builder, this.perception_cooldown * scale);
+        SolidarytinkerToolstats.PERCEPTION_COUNT.update(builder, this.perceptionCount * scale);
+        SolidarytinkerToolstats.MAX_LEVEL.update(builder, this.maxLevel * scale);
+        SolidarytinkerToolstats.PERCEPTION_COOLDOWN.update(builder, this.perception_cooldown * scale);
     }
 }

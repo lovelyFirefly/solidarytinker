@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.event.common;
 
-import com.marth7th.solidarytinker.register.solidarytinkerItem;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.register.SolidarytinkerItem;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.RapierAffixes;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
@@ -33,14 +33,14 @@ import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
-import static com.marth7th.solidarytinker.solidarytinker.MOD_ID;
+import static com.marth7th.solidarytinker.Solidarytinker.MOD_ID;
 
 @Mod.EventBusSubscriber(modid = MOD_ID)
 public class ModifierSubEvent {
     @SubscribeEvent
     public static void glassCostHeal(LivingHealEvent event) {
         if (event.getEntity() instanceof Player player) {
-            var level = ModifierLevel.getAllSlotModifierlevel(player, solidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
+            var level = ModifierLevel.getAllSlotModifierlevel(player, SolidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
             if (level > 1) {
                 event.setAmount(event.getAmount() * 0.4f);
             }
@@ -51,7 +51,7 @@ public class ModifierSubEvent {
     public static void glassHurtPlayer(LivingEvent.LivingTickEvent event) {
         if (event.getEntity() instanceof Player player) {
             if (player.tickCount % 20 == 0) {
-                var level = ModifierLevel.getAllSlotModifierlevel(player, solidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
+                var level = ModifierLevel.getAllSlotModifierlevel(player, SolidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
                 if (level > 3) {
                     player.addEffect(new MobEffectInstance(MobEffects.WITHER, 200, 0, false, false, true));
                 }
@@ -71,7 +71,7 @@ public class ModifierSubEvent {
         ItemStack carriedItem = event.getCarriedItem();
         ItemStack stackedOnItem = event.getStackedOnItem();
         Player player = event.getPlayer();
-        if(carriedItem.is(SearchTools.findItem("cti:heart_of_africa"))&& stackedOnItem.is(solidarytinkerItem.perception_rapier.get())){
+        if(carriedItem.is(SearchTools.findItem("cti:heart_of_africa"))&& stackedOnItem.is(SolidarytinkerItem.perception_rapier.get())){
             carriedItem.shrink(1);
             if(stackedOnItem.isEmpty()||!(stackedOnItem.is(TinkerTags.Items.MODIFIABLE)))return;
             var toolStack= ToolStack.from(stackedOnItem);
@@ -104,14 +104,14 @@ public class ModifierSubEvent {
     public static void drinkMilk(LivingEntityUseItemEvent.Finish event) {
         var entity = event.getEntity();
         if (entity.level.isClientSide()) return;
-        if (event.getItem().getItem() == Items.MILK_BUCKET && ModifierLevel.getTotalArmorModifierlevel(entity, solidarytinkerModifiers.NIAO_MA_STATIC_MODIFIER.getId()) > 0) {
+        if (event.getItem().getItem() == Items.MILK_BUCKET && ModifierLevel.getTotalArmorModifierlevel(entity, SolidarytinkerModifiers.NIAO_MA_STATIC_MODIFIER.getId()) > 0) {
             entity.heal(entity.getMaxHealth() * 0.24f);
             for (ItemStack stack:entity.getArmorSlots()){
                 if(stack.is(TinkerTags.Items.MODIFIABLE)){
                     var toolstack=ToolStack.from(stack);
-                    var current=toolstack.getPersistentData().getInt(solidarytinker.getResource("natsu_heal"));
+                    var current=toolstack.getPersistentData().getInt(Solidarytinker.getResource("natsu_heal"));
                     if(current<3){
-                        toolstack.getPersistentData().putInt(solidarytinker.getResource("natsu_heal"),current+1);
+                        toolstack.getPersistentData().putInt(Solidarytinker.getResource("natsu_heal"),current+1);
                     }
                 }
             }
@@ -124,7 +124,7 @@ public class ModifierSubEvent {
         for (ItemStack stack:entity.getArmorSlots()){
             if(stack.is(TinkerTags.Items.MODIFIABLE)){
                 var toolstack=ToolStack.from(stack);
-                var current=toolstack.getPersistentData().getInt(solidarytinker.getResource("natsu_heal"));
+                var current=toolstack.getPersistentData().getInt(Solidarytinker.getResource("natsu_heal"));
                 layer+=current;
             }
         }

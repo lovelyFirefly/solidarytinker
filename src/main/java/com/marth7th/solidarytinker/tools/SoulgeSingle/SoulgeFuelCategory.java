@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.tools.SoulgeSingle;
 
 import com.marth7th.solidarytinker.Plugin.JEIPlugin;
-import com.marth7th.solidarytinker.register.solidarytinkerItem;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.register.SolidarytinkerItem;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -18,14 +18,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class SoulgeFuelCategory implements IRecipeCategory<SoulgeFuelRecipe> {
-    public static final ResourceLocation UID = new ResourceLocation(solidarytinker.MOD_ID, "soulge_fuel");
+    public static final ResourceLocation UID = new ResourceLocation(Solidarytinker.MOD_ID, "soulge_fuel");
     private final IDrawable background;
     private final IDrawable icon;
     private final String localizedName;
 
     public SoulgeFuelCategory(IGuiHelper guiHelper) {
         this.background = guiHelper.createBlankDrawable(120, 25);
-        this.icon = guiHelper.createDrawableItemStack(new ItemStack(solidarytinkerItem.soulge.get()));
+        this.icon = guiHelper.createDrawableItemStack(new ItemStack(SolidarytinkerItem.soulge.get()));
         this.localizedName = Component.translatable("jei.solidarytinker.soulge_fuel").getString();
     }
 

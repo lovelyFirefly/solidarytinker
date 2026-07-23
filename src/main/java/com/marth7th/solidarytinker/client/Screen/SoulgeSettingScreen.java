@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.client.Screen;
 
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SoulgeConfigPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
@@ -62,7 +62,7 @@ public class SoulgeSettingScreen extends Screen {
                 }
         ));
 
-        if(tool.getModifierLevel(solidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId())>0){
+        if(tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId())>0){
             this.addRenderableWidget(new AbstractSliderButton(
                     centerX - (buttonWidth / 2),
                     centerY,

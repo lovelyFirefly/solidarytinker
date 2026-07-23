@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.register;
 
 import com.marth7th.solidarytinker.client.Particle.ParticleType.MikastarExplosionParticleType;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 
 public class SolidarytinkerParticle {
-    private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, solidarytinker.MOD_ID);
+    private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, Solidarytinker.MOD_ID);
         public static final RegistryObject<SimpleParticleType> MIKA_STAR1 = PARTICLES.register("mika_star1", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> MIKA_STAR2 = PARTICLES.register("mika_star2", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> MIKA_STAR3 = PARTICLES.register("mika_star3", () -> new SimpleParticleType(false));

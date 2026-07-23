@@ -1,9 +1,9 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
 import com.c2h6s.etshtinker.Modifiers.modifiers.etshmodifierfluxed;
-import com.marth7th.solidarytinker.register.solidarytinkerModifierMekEtsh;
-import com.marth7th.solidarytinker.register.solidarytinkerSlots;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifierMekEtsh;
+import com.marth7th.solidarytinker.register.SolidarytinkerSlots;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,7 +46,7 @@ public class ElectricBatonsCore extends Modifier implements ValidateModifierHook
     }
 
     public void addVolatileData(IToolContext context, ModifierEntry modifier, ModDataNBT volatileData) {
-        volatileData.addSlots(solidarytinkerSlots.FLUX, 3);
+        volatileData.addSlots(SolidarytinkerSlots.FLUX, 3);
         if (volatileData.contains(FluxStorage.MAX_ENERGY, 3)) {
             volatileData.putInt(FluxStorage.MAX_ENERGY, volatileData.getInt(FluxStorage.MAX_ENERGY) + this.getCapacity(context, modifier) * modifier.getLevel());
         } else {
@@ -58,8 +58,8 @@ public class ElectricBatonsCore extends Modifier implements ValidateModifierHook
     }
 
     public int getCapacity(IToolContext context, ModifierEntry modifier) {
-        int add = context.getModifierLevel(solidarytinkerModifierMekEtsh.energyadd.getId());
-        int mu = context.getModifierLevel(solidarytinkerModifierMekEtsh.energymultiple.getId());
+        int add = context.getModifierLevel(SolidarytinkerModifierMekEtsh.energyadd.getId());
+        int mu = context.getModifierLevel(SolidarytinkerModifierMekEtsh.energymultiple.getId());
         return (int) ((100000 * modifier.getLevel() + add * 60000) * (1 + mu * 0.8F));
     }
 
@@ -114,7 +114,7 @@ public class ElectricBatonsCore extends Modifier implements ValidateModifierHook
         return view.getPersistentData().getInt(FluxStorage.STORED_ENERGY);
     }
     private int getMaxEnergyStorage(IToolStackView view) {
-        int add = view.getStats().getInt(solidarytinkerToolstats.ENERGY_CAPACITY);
+        int add = view.getStats().getInt(SolidarytinkerToolstats.ENERGY_CAPACITY);
         int base = view.getVolatileData().getInt(FluxStorage.MAX_ENERGY);
         return add + base;
     }

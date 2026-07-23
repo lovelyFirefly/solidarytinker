@@ -2,7 +2,7 @@ package com.marth7th.solidarytinker.register;
 
 import com.marth7th.solidarytinker.entity.AdvancedTinkerStationBlock;
 import com.marth7th.solidarytinker.entity.AdvancedTinkerStationBlockEntity;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -29,8 +29,8 @@ import static slimeknights.tconstruct.common.TinkerModule.TAB_GENERAL;
 
 public class SolidarytinkerBlockEntity {
 
-    protected static final BlockDeferredRegisterExtension BLOCKS = new BlockDeferredRegisterExtension(solidarytinker.MOD_ID);
-    protected static final BlockEntityTypeDeferredRegister BLOCK_ENTITIES = new BlockEntityTypeDeferredRegister(solidarytinker.MOD_ID);
+    protected static final BlockDeferredRegisterExtension BLOCKS = new BlockDeferredRegisterExtension(Solidarytinker.MOD_ID);
+    protected static final BlockEntityTypeDeferredRegister BLOCK_ENTITIES = new BlockEntityTypeDeferredRegister(Solidarytinker.MOD_ID);
 
     protected static BlockBehaviour.Properties builder(Material material, SoundType soundType) {
         return Block.Properties.of(material).sound(soundType);

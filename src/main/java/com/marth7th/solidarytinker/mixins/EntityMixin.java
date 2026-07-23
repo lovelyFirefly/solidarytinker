@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.mixins;
 
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
+import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ public abstract class EntityMixin {
     @Inject(method = "dampensVibrations()Z", at = @At("HEAD"), cancellable = true)
     private void injectedDampensVibrations(CallbackInfoReturnable<Boolean> cir) {
         if ((Object) this instanceof LivingEntity livingEntity) {
-            if (livingEntity.hasEffect(solidarytinkerEffects.lurk.get())) {
+            if (livingEntity.hasEffect(SolidarytinkerEffects.lurk.get())) {
                 cir.setReturnValue(true);
             }
         }

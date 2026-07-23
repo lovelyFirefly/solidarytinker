@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +11,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 public class NumberBlockModifier extends Modifier {
 
-    public static ResourceLocation BLOCK_NUMBER = solidarytinker.getResource("hoshino_block_number");
+    public static ResourceLocation BLOCK_NUMBER = Solidarytinker.getResource("hoshino_block_number");
 
     public static int getTotalBlockNumber(Player player) {
         var armorList = player.getInventory().armor;

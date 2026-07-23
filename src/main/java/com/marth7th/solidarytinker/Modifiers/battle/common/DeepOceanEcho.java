@@ -2,14 +2,8 @@ package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
-import com.marth7th.solidarytinker.util.MathUtil;
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
-import com.marth7th.solidarytinker.util.compound.IceFantasy;
-import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.player.LocalPlayer;
+import com.marth7th.solidarytinker.util.DynamicColor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -62,10 +56,10 @@ public class DeepOceanEcho extends BattleModifier {
         if (player != null) {
             int level = modifier.getLevel();
             float a = (Math.max(player.getMaxHealth() * 0.2f, 1) * Math.max(player.getArmorValue() * 0.6f, 1) * Math.max(player.totalExperience * 0.001f, 1)) * 0.5f * level;
-            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("当前回声点数", String.valueOf(a),new int[] {0x99b1ff},60,1000,false));
-            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("每点回声所增幅的伤害", level * 0.5f + "攻击力",new int[] {0x99b1ff},60,1000,false));
-            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("实际提升的总伤害", Math.min((level * 0.5f) * a, MaxValue()) + "攻击力",new int[] {0x99b1ff},60,1000,false));
-            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("迄今为止", "你已经掌握" + level + "层权能",new int[] {0x99b1ff},60,1000,false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("当前回声点数",0,String.valueOf(a),false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("每点回声所增幅的伤害",0,level * 0.5f + "攻击力",false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("实际提升的总伤害",0,Math.min((level * 0.5f) * a, MaxValue()) + "攻击力",false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("迄今为止",0,"你已经掌握" + level + "层权能",false));
         }
     }
 }

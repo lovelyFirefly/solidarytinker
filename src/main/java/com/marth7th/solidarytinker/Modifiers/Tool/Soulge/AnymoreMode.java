@@ -1,12 +1,13 @@
 package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeFuel;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -42,15 +43,16 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
     @Override
     public float getMeleeDamage(@NotNull IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
-        var attackSpeed=Math.min (10f,tool.getStats().get(ToolStats.ATTACK_SPEED));
-        var attackFrequency=Math.max(tool.getStats().get(solidarytinkerToolstats.ATTACK_FREQUENCY),1);
-
-        float finalDamageMultiple=attackSpeed/(20f/attackFrequency);
-
-        if (!SoulgeHelper.isSingleMode(tool)) return damage * finalDamageMultiple;
-
         if (!(context.getLivingTarget() instanceof Mob mob)) return damage;
         if (!(context.getAttacker() instanceof Player player)) return damage;
+        double attackSpeed=Math.min (10f,tool.getStats().get(ToolStats.ATTACK_SPEED));
+        var attribute=player.getAttribute(Attributes.ATTACK_SPEED);
+        if(attribute!=null){
+            attackSpeed=Math.min(20f,attribute.getValue());
+        }
+        var attackFrequency=Math.max(tool.getStats().get(SolidarytinkerToolstats.ATTACK_FREQUENCY),1);
+        float finalDamageMultiple=(float)attackSpeed/(20f/attackFrequency);
+        if (!SoulgeHelper.isSingleMode(tool)) return damage * finalDamageMultiple;
 
         int tmpTick = getTemperatureRiseTick(tool);
 
@@ -59,7 +61,7 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
         float fuelDamageScale = 1;
         boolean isMagic = false;
-        boolean hasExtraBurnModifier = tool.getModifierLevel(solidarytinkerModifiers.EXTRA_BURN_STATIC_MODIFIER.getId()) > 0;
+        boolean hasExtraBurnModifier = tool.getModifierLevel(SolidarytinkerModifiers.EXTRA_BURN_STATIC_MODIFIER.getId()) > 0;
         boolean hasCorrectFluid = false;
         boolean hasEnoughFluid = false;
 
@@ -68,7 +70,7 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
         int overloadFuelScale = 1;
         float overloadDamageScale = 1;
-        if (tool.getModifierLevel(solidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0) {
+        if (tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0) {
             overloadFuelScale = SoulgeHelper.getExtraBurnScale(tool);
         }
 
@@ -95,7 +97,7 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
                 ToolTankHelper.TANK_HELPER.setFluid(tool, fluidStack);
                 commonThird = 2.5f;
                 commonSecond = 1.5f;
-                if (tool.getModifierLevel(solidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0) {
+                if (tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0) {
                     overloadFuelScale = SoulgeHelper.getExtraBurnScale(tool);
                     overloadDamageScale = (float) Math.sqrt(overloadFuelScale);
                 }

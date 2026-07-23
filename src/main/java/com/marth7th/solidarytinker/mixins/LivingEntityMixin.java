@@ -2,14 +2,10 @@ package com.marth7th.solidarytinker.mixins;
 
 import com.marth7th.solidarytinker.Modifiers.armor.AbsoluteJustice;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
-import com.marth7th.solidarytinker.register.solidarytinkerEffects;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -24,7 +20,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
@@ -51,14 +46,14 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
                 return;
             }
             if(pHealth<=0){
-                if (ModifierLevel.getTotalArmorModifierlevel(player, solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) > 0) {
+                if (ModifierLevel.getTotalArmorModifierlevel(player, SolidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) > 0) {
                     int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(player);
                     if (stagnationTime > 0) return;
                     for (ItemStack armor : player.getInventory().armor) {
                         if(!(armor.getItem() instanceof ModifiableArmorItem))continue;
                         var view = ToolStack.from(armor);
                         int stagnationCD = AbsoluteJustice.getHoshinoStagnationWaitTime(view);
-                        if (view.getModifierLevel(solidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) == 0)
+                        if (view.getModifierLevel(SolidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId()) == 0)
                             continue;
                         if (stagnationCD > 0) continue;
                         this.entityData.set(DATA_HEALTH_ID, Mth.clamp(1, 0.0F, this.getMaxHealth()));

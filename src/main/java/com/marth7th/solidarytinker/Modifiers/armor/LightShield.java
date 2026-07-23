@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -29,8 +29,8 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.List;
 
 public class LightShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook {
-    private static final ResourceLocation MARI_SHIELD_AMOUNT = solidarytinker.getResource("mari_shield_amount");
-    private static final ResourceLocation COMPACT_TIME = solidarytinker.getResource("mari_ab_cooldown");
+    private static final ResourceLocation MARI_SHIELD_AMOUNT = Solidarytinker.getResource("mari_shield_amount");
+    private static final ResourceLocation COMPACT_TIME = Solidarytinker.getResource("mari_ab_cooldown");
 
     @Override
     public int getPriority() {

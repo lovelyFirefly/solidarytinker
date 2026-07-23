@@ -22,7 +22,8 @@
     "llk": "#ce6cff",
     "mika": "#fbbeff",
     "alid": "#9d0002",
-    "warped_wood": "#4fe3cb"
+    "warped_wood": "#4fe3cb",
+    "evilshine": "#8113FF"
   },
   "modifier.solidarytinker": {
     "_白矮星_": null,
@@ -164,11 +165,25 @@
     "warped": "#4fe3cb",
     "niaoma": "#4fe3cb",
     "headshot": "#5d1111",
-    "cologne_major": "#52ff97"
+    "cologne_major": "#52ff97",
+
+    "inferno_core": "#ff7041",
+    "soulback": "#578cff",
+    "zywooplay": "#ffead4",
+    "reality_ruler": "#622eff",
+    "focus": "#b5fff1",
+    "refraction": "#d5f8ff",
+    "crystal_resonance": "#d5f8ff",
+
+    "sin": "#8113FF",
+    "soul_sublimate": "#8113FF",
+
+    "immersed_in_sin": "#ff9f5e",
+    "lighting": "#b7ff31"
 
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff",
-   "niaoma": "#4fe3cb"
+    "niaoma": "#4fe3cb"
   }
 }

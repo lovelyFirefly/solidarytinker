@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.build.ToolStatsModifierHook;
@@ -17,6 +17,6 @@ public class Corruption extends NoLevelsModifier implements ToolStatsModifierHoo
 
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
-        solidarytinkerToolstats.MAX_LEVEL.add(builder,5);
+        SolidarytinkerToolstats.MAX_LEVEL.add(builder,5);
     }
 }

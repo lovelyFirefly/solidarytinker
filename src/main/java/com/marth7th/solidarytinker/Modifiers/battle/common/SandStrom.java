@@ -1,14 +1,15 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.tools.tinkeritem.ElectricBatons;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.util.DynamicColor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
@@ -22,7 +23,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 public class SandStrom extends NoLevelsModifier implements MeleeDamageModifierHook , MeleeHitModifierHook {
-    public static ResourceLocation EXTRA_HIT_NUMBER = solidarytinker.getResource("hoshino_extra_hit");
+    public static ResourceLocation EXTRA_HIT_NUMBER = Solidarytinker.getResource("hoshino_extra_hit");
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.MELEE_DAMAGE,ModifierHooks.MELEE_HIT);
@@ -72,5 +73,9 @@ public class SandStrom extends NoLevelsModifier implements MeleeDamageModifierHo
             else ToolAttackUtil.attackEntity(stack,player,target);
         }
         return damage;
+    }
+    @Override
+    public @NotNull Component getDisplayName(int level) {
+        return DynamicColor.HOSHINO_REMIX.buildNameComponent(getTranslationKey(),0,null, true);
     }
 }

@@ -1,19 +1,18 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.marth7th.solidarytinker.util.DynamicColor;
+import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.NotNull;
+import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeDamageModifierHook;
-import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 
-public class Reliable extends NoLevelsModifier implements MeleeDamageModifierHook{
-    @Override
-    public int getPriority() {
-        return 100;
-    }
+public class Reliable extends Modifier implements MeleeDamageModifierHook{
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
@@ -30,5 +29,9 @@ public class Reliable extends NoLevelsModifier implements MeleeDamageModifierHoo
             return damage *2f;
         }
         return damage;
+    }
+    @Override
+    public @NotNull Component getDisplayName(int level) {
+        return DynamicColor.HOSHINO_REMIX.buildNameComponent(getTranslationKey(),0,null, true);
     }
 }

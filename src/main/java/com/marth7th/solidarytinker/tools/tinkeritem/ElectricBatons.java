@@ -2,10 +2,10 @@ package com.marth7th.solidarytinker.tools.tinkeritem;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.TinkerCuriosModifier;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,7 +40,6 @@ import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 import slimeknights.tconstruct.library.tools.helper.TooltipBuilder;
 import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
@@ -54,7 +53,7 @@ public class ElectricBatons extends ModifiableItem {
         super(properties, toolDefinition);
     }
 
-    public static ResourceLocation COOLING = solidarytinker.getResource("electric_baton_cooling");
+    public static ResourceLocation COOLING = Solidarytinker.getResource("electric_baton_cooling");
 
     @Override
     public @NotNull List<Component> getStatInformation(@NotNull IToolStackView tool, @Nullable Player player, @NotNull List<Component> tooltips, @NotNull TooltipKey key, @NotNull TooltipFlag tooltipFlag) {
@@ -69,10 +68,10 @@ public class ElectricBatons extends ModifiableItem {
         }
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "连锁间距",
-                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE).intValue()) + "格", color, 20, 20, false));
+                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE).intValue()) + "格", color, 20, 20, false));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "连锁数量",
-                ":" + String.format("%d", tool.getStats().get(solidarytinkerToolstats.TARGET_AMOUNT).intValue()) + "位", color, 20, 20, false));
+                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.TARGET_AMOUNT).intValue()) + "位", color, 20, 20, false));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "当前能量存储",
                 ":" + getEnergyStorage(tool) + "/" + getMaxEnergyStorage(tool), color, 20, 20, false));
@@ -96,11 +95,11 @@ public class ElectricBatons extends ModifiableItem {
         IToolStackView tool = ToolStack.from(stack);
         var persistentData = tool.getPersistentData();
 
-        float range = tool.getStats().get(solidarytinkerToolstats.DETECTION_RANGE);
-        float amount = tool.getStats().get(solidarytinkerToolstats.TARGET_AMOUNT);
-        int powerfulAttackLevel = ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.ENERGY_POWER_FUL_STATIC_MODIFIER.getId());
-        boolean elsy = ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.HVE_STATIC_MODIFIER.getId())>0;
-        boolean houGuoYu = ModifierUtil.getModifierLevel(stack, solidarytinkerModifiers.HOU_GUO_YU_STATIC_MODIFIER.getId())>0;
+        float range = tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE);
+        float amount = tool.getStats().get(SolidarytinkerToolstats.TARGET_AMOUNT);
+        int powerfulAttackLevel = ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.ENERGY_POWER_FUL_STATIC_MODIFIER.getId());
+        boolean elsy = ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.HVE_STATIC_MODIFIER.getId())>0;
+        boolean houGuoYu = ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.HOU_GUO_YU_STATIC_MODIFIER.getId())>0;
 
         int coolingDownTick = persistentData.getInt(COOLING);
         if (coolingDownTick > 0) {
@@ -162,11 +161,11 @@ public class ElectricBatons extends ModifiableItem {
         return InteractionResult.SUCCESS;
     }
     private int calculateCooldown(IToolStackView view, Player player,Random random){
-        int fastChargeLevel = view.getModifierLevel(solidarytinkerModifiers.FAST_CHARGE_STATIC_MODIFIER.getId());
-        int rhyLevel=view.getModifierLevel(solidarytinkerModifiers.DEADLY_RHYTHM_STATIC_MODIFIER.getId());
+        int fastChargeLevel = view.getModifierLevel(SolidarytinkerModifiers.FAST_CHARGE_STATIC_MODIFIER.getId());
+        int rhyLevel=view.getModifierLevel(SolidarytinkerModifiers.DEADLY_RHYTHM_STATIC_MODIFIER.getId());
         if(rhyLevel>0&&random.nextInt(10)<7)return 0;
         int baseCoolingDownTick = Math.max(8 - fastChargeLevel, 3);
-        if (solidarytinker.TI && ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.BHA_STATIC_MODIFIER.getId()) > 0) {
+        if (Solidarytinker.TI && ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.BHA_STATIC_MODIFIER.getId()) > 0) {
             if (baseCoolingDownTick < 4) {
                 return 1;
             } else return (int) (baseCoolingDownTick / 2f);
@@ -210,7 +209,7 @@ public class ElectricBatons extends ModifiableItem {
     }
 
     private int getMaxEnergyStorage(IToolStackView view) {
-        int add = view.getStats().getInt(solidarytinkerToolstats.ENERGY_CAPACITY);
+        int add = view.getStats().getInt(SolidarytinkerToolstats.ENERGY_CAPACITY);
         int base = view.getVolatileData().getInt(FluxStorage.MAX_ENERGY);
         return add + base;
     }

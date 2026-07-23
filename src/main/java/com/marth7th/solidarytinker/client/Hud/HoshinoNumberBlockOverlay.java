@@ -2,7 +2,7 @@ package com.marth7th.solidarytinker.client.Hud;
 
 import com.marth7th.solidarytinker.shelf.energy.Cache.BlockAmountData;
 import com.marth7th.solidarytinker.shelf.energy.Cache.ClientEnergyData;
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public class HoshinoNumberBlockOverlay {
-    public static final ResourceLocation GEM_ICONS = new ResourceLocation(solidarytinker.MOD_ID, "textures/hud/gem_icon_full.png");
+    public static final ResourceLocation GEM_ICONS = new ResourceLocation(Solidarytinker.MOD_ID, "textures/hud/gem_icon_full.png");
 
     private static final float[][] COLOR_LEVELS = new float[][] {
             {0.431F, 0.803F, 1.00F, 1.0F},

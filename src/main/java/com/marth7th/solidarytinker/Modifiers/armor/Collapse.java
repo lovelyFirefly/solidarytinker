@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.solidarytinker;
+import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -18,7 +18,7 @@ public class Collapse extends Modifier {
         return Component.translatable(getTranslationKey()).append(Component.literal("  次数盾量:"+getBlockNumber(tool))).withStyle(style -> style.withColor(getTextColor()));
     }
 
-    public static ResourceLocation BLOCK_NUMBER = solidarytinker.getResource("dwarf_block_number");
+    public static ResourceLocation BLOCK_NUMBER = Solidarytinker.getResource("dwarf_block_number");
 
     public static int getTotalBlockNumber(Player player) {
         var armorList = player.getInventory().armor;

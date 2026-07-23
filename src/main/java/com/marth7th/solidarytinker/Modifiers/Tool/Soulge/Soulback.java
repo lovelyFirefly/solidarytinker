@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
-import com.marth7th.solidarytinker.register.solidarytinkerToolstats;
+import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -36,6 +36,6 @@ public class Soulback extends NoLevelsModifier implements ToolStatsModifierHook,
 
     @Override
     public void addToolStats(IToolContext context, ModifierEntry modifier, ModifierStatsBuilder builder) {
-        solidarytinkerToolstats.ATTACK_FREQUENCY.multiply(builder,0.8f);
+        SolidarytinkerToolstats.ATTACK_FREQUENCY.multiply(builder,0.8f);
     }
 }

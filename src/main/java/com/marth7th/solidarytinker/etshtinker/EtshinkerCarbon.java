@@ -2,7 +2,7 @@ package com.marth7th.solidarytinker.etshtinker;
 
 import static com.c2h6s.etshtinker.Mapping.ionizerFluidMap.*;
 import static com.c2h6s.etshtinker.init.etshtinkerParticleType.*;
-import static com.marth7th.solidarytinker.register.solidarytinkerFluid.*;
+import static com.marth7th.solidarytinker.register.SolidarytinkerFluid.*;
 
 public class EtshinkerCarbon {
     public static void extendMap() {

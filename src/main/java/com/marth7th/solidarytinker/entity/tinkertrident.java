@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.entity;
 
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -19,10 +19,8 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -46,7 +44,7 @@ public class tinkertrident extends AbstractArrow {
     public tinkertrident(Level level, LivingEntity entity, ItemStack stack) {
         super(EntityType.TRIDENT, entity, level);
         this.tridentItem = stack.copy();
-        this.entityData.set(ID_LOYALTY, (byte)ModifierUtil.getModifierLevel(tridentItem,solidarytinkerModifiers.LOYAL_STATIC_MODIFIER.getId()));
+        this.entityData.set(ID_LOYALTY, (byte)ModifierUtil.getModifierLevel(tridentItem, SolidarytinkerModifiers.LOYAL_STATIC_MODIFIER.getId()));
     }
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -150,7 +148,7 @@ public class tinkertrident extends AbstractArrow {
     }
 
     public boolean canSummon() {
-        return ModifierUtil.getModifierLevel(this.tridentItem, solidarytinkerModifiers.LIGHTNINGBOLT_STATIC_MODIFIER.getId()) > 0;
+        return ModifierUtil.getModifierLevel(this.tridentItem, SolidarytinkerModifiers.LIGHTNINGBOLT_STATIC_MODIFIER.getId()) > 0;
     }
 
     protected boolean tryPickup(Player player) {

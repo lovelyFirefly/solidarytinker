@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.util.method.ModifierLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,7 +31,7 @@ public class SeaBless extends BattleModifier {
 
     @Override
     public void LivingAttackEvent(LivingAttackEvent event) {
-        if (ModifierLevel.getEachHandsTotalModifierlevel(event.getEntity(), solidarytinkerModifiers.CRCS_STATIC_MODIFIER.getId()) > 0) {
+        if (ModifierLevel.getEachHandsTotalModifierlevel(event.getEntity(), SolidarytinkerModifiers.CRCS_STATIC_MODIFIER.getId()) > 0) {
             if (event.getSource() == DamageSource.FALL) {
                 event.getEntity().invulnerableTime = 80;
                 event.setCanceled(true);

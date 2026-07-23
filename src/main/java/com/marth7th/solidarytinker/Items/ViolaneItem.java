@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Items;
 
-import com.marth7th.solidarytinker.register.solidarytinkerTab;
+import com.marth7th.solidarytinker.register.SolidarytinkerTab;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
@@ -24,7 +24,7 @@ public class ViolaneItem extends Item {
                         .saturationMod(2)
                         .fast()
                         .build()
-                ).tab(solidarytinkerTab.MATERIALS).stacksTo(64)
+                ).tab(SolidarytinkerTab.MATERIALS).stacksTo(64)
         );
     }
 

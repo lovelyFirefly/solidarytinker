@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
-import com.marth7th.solidarytinker.register.solidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -52,7 +52,7 @@ public class WaltzSession {
             return;
         }
         if (!mob.isAlive()) {
-            boolean hasCSModifier = tool.getModifierLevel(solidarytinkerModifiers.CHASING_SHADOW.getId()) > 0;
+            boolean hasCSModifier = tool.getModifierLevel(SolidarytinkerModifiers.CHASING_SHADOW.getId()) > 0;
             if (hasCSModifier) {
                 Mob newTarget = findNewTarget(player, level);
                 if (newTarget != null) {

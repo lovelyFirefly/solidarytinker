@@ -17,22 +17,23 @@ import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.behavior.ToolDamageModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.build.ModifierRemovalHook;
 import slimeknights.tconstruct.library.modifiers.hook.build.ValidateModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.build.VolatileDataModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.DurabilityDisplayModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.nbt.*;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.util.List;
 
-public class FluxBattleModifier extends BattleModifier implements VolatileDataModifierHook, ValidateModifierHook, DurabilityDisplayModifierHook, ToolDamageModifierHook {
-    public FluxBattleModifier() {
-    }
+public class FluxModifier extends Modifier implements VolatileDataModifierHook, ValidateModifierHook, DurabilityDisplayModifierHook, ToolDamageModifierHook, ModifierRemovalHook, TooltipModifierHook, InventoryTickModifierHook {
 
     protected void registerHooks(ModuleHookMap.Builder builder) {
         super.registerHooks(builder);
-        builder.addHook(this, ModifierHooks.DURABILITY_DISPLAY, ModifierHooks.TOOL_DAMAGE);
+        builder.addHook(this, ModifierHooks.DURABILITY_DISPLAY, ModifierHooks.TOOL_DAMAGE, ModifierHooks.VOLATILE_DATA, ModifierHooks.VALIDATE, ModifierHooks.REMOVE, ModifierHooks.INVENTORY_TICK,ModifierHooks.TOOLTIP);
     }
 
     public Component validate(IToolStackView tool, ModifierEntry modifier) {
@@ -53,9 +54,9 @@ public class FluxBattleModifier extends BattleModifier implements VolatileDataMo
     public void addVolatileData(IToolContext context, ModifierEntry modifier, ModDataNBT volatileData) {
         volatileData.addSlots(SolidarytinkerSlots.FLUX, 7);
         if (volatileData.contains(FluxStorage.MAX_ENERGY, 3)) {
-            volatileData.putInt(FluxStorage.MAX_ENERGY, volatileData.getInt(FluxStorage.MAX_ENERGY) + this.getCapacity(context, modifier, volatileData) * modifier.getLevel());
+            volatileData.putInt(FluxStorage.MAX_ENERGY, volatileData.getInt(FluxStorage.MAX_ENERGY) + this.getCapacity(context, modifier) * modifier.getLevel());
         } else {
-            volatileData.putInt(FluxStorage.MAX_ENERGY, this.getCapacity(context, modifier, volatileData) * modifier.getLevel());
+            volatileData.putInt(FluxStorage.MAX_ENERGY, this.getCapacity(context, modifier) * modifier.getLevel());
         }
 
         if (!volatileData.contains(FluxStorage.ENERGY_OWNER, 8)) {
@@ -74,10 +75,10 @@ public class FluxBattleModifier extends BattleModifier implements VolatileDataMo
         }
     }
 
-    public int getCapacity(IToolContext context, ModifierEntry modifier, ModDataNBT volatileData) {
+    public int getCapacity(IToolContext context, ModifierEntry modifier) {
         int add = context.getModifierLevel(SolidarytinkerModifierMekEtsh.energyadd.getId());
         int mu = context.getModifierLevel(SolidarytinkerModifierMekEtsh.energymultiple.getId());
-        return (int) ((10000 * modifier.getLevel() + add * 40000) * (1 + mu * 0.6F));
+        return (int) ((100000 * modifier.getLevel() + add * 400000) * (1 + mu * 0.6F));
     }
 
     public boolean isOwner(IModDataView volatileData) {
@@ -120,15 +121,27 @@ public class FluxBattleModifier extends BattleModifier implements VolatileDataMo
             }
         }
     }
-    private boolean notFull(IToolStackView view){
-        return getEnergyStorage(view)<getMaxEnergyStorage(view);
+
+    @Override
+    public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, @Nullable LivingEntity holder) {
+        if (FluxStorage.getEnergyStored(tool) > 1000 * amount) {
+            FluxStorage.removeEnergy(tool, 100 * amount, false, false);
+            return 0;
+        }
+        return amount;
     }
+
+    private boolean notFull(IToolStackView view) {
+        return getEnergyStorage(view) < getMaxEnergyStorage(view);
+    }
+
     private int getEnergyStorage(IToolStackView view) {
         return view.getPersistentData().getInt(FluxStorage.STORED_ENERGY);
     }
+
     private int getMaxEnergyStorage(IToolStackView view) {
         int add = view.getStats().getInt(SolidarytinkerToolstats.ENERGY_CAPACITY);
         int base = view.getVolatileData().getInt(FluxStorage.MAX_ENERGY);
-        return add + base;
+        return Math.min(Integer.MAX_VALUE,add+base);
     }
 }

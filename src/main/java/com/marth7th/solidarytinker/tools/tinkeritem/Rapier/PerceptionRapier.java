@@ -2,8 +2,8 @@ package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

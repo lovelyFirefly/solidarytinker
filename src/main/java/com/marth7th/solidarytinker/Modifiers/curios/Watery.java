@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
-import com.marth7th.solidarytinker.util.DynamicColor;
+import com.marth7th.solidarytinker.Util.DynamicColor;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;

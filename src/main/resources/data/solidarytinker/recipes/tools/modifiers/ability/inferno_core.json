@@ -1,0 +1,30 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "twilightforest:fiery_ingot"
+    },
+    {
+      "item": "gobber2:gobber2_glass_nether"
+    },
+    {
+      "item": "twilightforest:fiery_ingot"
+    },
+    {
+      "item": "gobber2:gobber2_glass_nether"
+    },
+    {
+      "item": "gobber2:gobber2_glass_nether"
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:inferno_core",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

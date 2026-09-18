@@ -33,7 +33,7 @@ public class Refraction extends Modifier implements MeleeHitModifierHook {
         if(!(target instanceof Mob mob)||attacker==null)return;
         var random=new Random();
         var modifierLevel=modifier.getLevel();
-        var entityList=attacker.level.getEntitiesOfClass(Mob.class,mob.getBoundingBox().inflate(15), LivingEntity::isAlive);
+        var entityList=attacker.level.getEntitiesOfClass(Mob.class,mob.getBoundingBox().inflate(10), LivingEntity::isAlive);
         var size=entityList.size();
         if(size>=6){
             size=6;

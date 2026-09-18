@@ -128,7 +128,7 @@ public class ClientEventHandler {
                     var stack = player.getMainHandItem();
                     if (stack.getItem() instanceof SoulGe) {
                         var view = ToolStack.from(stack);
-                        if(view.getModifierLevel(new ModifierId("solidarytinker:inferno"))>0){
+                        if(view.getModifierLevel(new ModifierId("solidarytinker:inferno_core"))>0){
                             Minecraft.getInstance().setScreen(new SoulgeSettingScreen(view));
                         }
                     }else if(stack.getItem() instanceof PerceptionRapier){

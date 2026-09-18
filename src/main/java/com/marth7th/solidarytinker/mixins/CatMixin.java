@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.mixins;
 
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
@@ -26,8 +26,8 @@ public abstract class CatMixin<T extends LivingEntity> extends AvoidEntityGoal<T
     @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
     public void canUse(CallbackInfoReturnable<Boolean> cir) {
         Cat cat = this.cat;
-        var potentialTarget = cat.level.getNearestPlayer(mob, 20);
-        if (potentialTarget != null && potentialTarget.isAlive() && ModifierLevel.EquipHasModifierlevel(potentialTarget, new ModifierId("solidarytinker:littlecat"))){
+        var potentialTarget = cat.level.getNearestPlayer(mob, 10);
+        if (potentialTarget != null && potentialTarget.isAlive() && ModifierLevel.equipHasModifierLevel(potentialTarget, new ModifierId("solidarytinker:littlecat"))){
             cir.setReturnValue(false);
         }
     }

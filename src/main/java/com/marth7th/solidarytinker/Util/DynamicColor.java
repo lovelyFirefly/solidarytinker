@@ -1,6 +1,6 @@
-package com.marth7th.solidarytinker.util;
+package com.marth7th.solidarytinker.Util;
 
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import lombok.Getter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -9,7 +9,7 @@ import slimeknights.tconstruct.library.utils.RomanNumeralHelper;
 import javax.annotation.Nullable;
 
 public enum DynamicColor {
-    HOSHINO_SCROLL(Type.SCROLL, new int[]{0xffea95, 0xffaaff, 0x55c4ff}, 20, 20),
+    HEALTH_INJECT(Type.BREATH, new int[]{0xa22107}, 100, 1200, 0.5f),
 
     MAGIC_ICE(Type.BREATH, new int[]{0x99b1ff}, 60, 1000, 0.3f),
 

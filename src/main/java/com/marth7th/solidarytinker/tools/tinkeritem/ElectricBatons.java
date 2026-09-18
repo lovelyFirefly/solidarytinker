@@ -6,8 +6,8 @@ import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -119,7 +119,7 @@ public class ElectricBatons extends ModifiableItem {
         }
 
         //成功攻击
-        mob.getPersistentData().putInt("electric_batons_extra_hurt", 3);
+        mob.getPersistentData().putInt("electric_batons_extra_hurt", 9);
 
         int cooldownTick= calculateCooldown(tool,player,random);
         if(cooldownTick>0){

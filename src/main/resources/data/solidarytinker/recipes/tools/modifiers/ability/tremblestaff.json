@@ -4,8 +4,8 @@
   "check_trait_level": true,
   "inputs": [
     {
-      "item": "immersiveengineering:storage_aluminum",
-      "amount_needed": 12
+      "item": "tinkers_reforged:mosite_block",
+      "amount_needed": 4
     },
     {
       "item": "pneumaticcraft:speed_upgrade",

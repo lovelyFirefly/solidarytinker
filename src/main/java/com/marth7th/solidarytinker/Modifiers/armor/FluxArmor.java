@@ -2,7 +2,7 @@ package com.marth7th.solidarytinker.Modifiers.armor;
 
 
 import com.c2h6s.etshtinker.Modifiers.modifiers.etshmodifierfluxed;
-import com.marth7th.solidarytinker.extend.superclass.FluxArmorModifier;
+import com.marth7th.solidarytinker.extend.superclass.FluxModifier;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.Packet.EnergyChangePacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
@@ -15,7 +15,6 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
-import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
@@ -25,7 +24,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FluxArmor extends FluxArmorModifier {
+public class FluxArmor extends FluxModifier {
     public FluxArmor() {
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::LivingDamageEvent);
     }
@@ -55,7 +54,7 @@ public class FluxArmor extends FluxArmorModifier {
                 originalMultiple *= 0.45f;
             }
             float absorbDamage = originalDamage * (1 - originalMultiple);
-            int shouldCostFlux = (int) (absorbDamage / armorCount * 400f);
+            int shouldCostFlux = (int) (absorbDamage / armorCount * 4000f);
             for (ToolStack tool:correctArmor) {
                 var currentStorage=FluxStorage.getEnergyStored(tool);
                 if (currentStorage>= shouldCostFlux) {
@@ -111,13 +110,5 @@ public class FluxArmor extends FluxArmorModifier {
         int add = view.getStats().getInt(SolidarytinkerToolstats.ENERGY_CAPACITY);
         int base = view.getVolatileData().getInt(FluxStorage.MAX_ENERGY);
         return add + base;
-    }
-
-    @Override
-    public int onDamageTool(IToolStackView tool, ModifierEntry modifierEntry, int amount, @Nullable LivingEntity livingEntity) {
-        if (FluxStorage.getEnergyStored(tool) > 200 * amount) {
-            return 0;
-        }
-        return amount;
     }
 }

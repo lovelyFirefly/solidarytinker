@@ -1,4 +1,4 @@
-package com.marth7th.solidarytinker.util.compound;
+package com.marth7th.solidarytinker.Util.Compound;
 
 import com.google.common.base.Preconditions;
 import net.minecraft.locale.Language;

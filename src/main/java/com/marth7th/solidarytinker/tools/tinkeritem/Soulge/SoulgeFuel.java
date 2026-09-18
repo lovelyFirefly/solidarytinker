@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Soulge;
 
-import com.marth7th.solidarytinker.util.method.SearchTools;
+import com.marth7th.solidarytinker.Util.Method.SearchTools;
 import net.minecraft.world.level.material.Fluid;
 
 public enum SoulgeFuel {

@@ -6,8 +6,8 @@ import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.RapierAffixes;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
-import com.marth7th.solidarytinker.util.method.SearchTools;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.SearchTools;
 import dev.xkmc.l2hostility.content.capability.mob.MobTraitCap;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -40,7 +40,7 @@ public class ModifierSubEvent {
     @SubscribeEvent
     public static void glassCostHeal(LivingHealEvent event) {
         if (event.getEntity() instanceof Player player) {
-            var level = ModifierLevel.getAllSlotModifierlevel(player, SolidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
+            var level = ModifierLevel.getAllSlotModifierLevel(player, SolidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
             if (level > 1) {
                 event.setAmount(event.getAmount() * 0.4f);
             }
@@ -51,7 +51,7 @@ public class ModifierSubEvent {
     public static void glassHurtPlayer(LivingEvent.LivingTickEvent event) {
         if (event.getEntity() instanceof Player player) {
             if (player.tickCount % 20 == 0) {
-                var level = ModifierLevel.getAllSlotModifierlevel(player, SolidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
+                var level = ModifierLevel.getAllSlotModifierLevel(player, SolidarytinkerModifiers.BONE_CHILLING_STATIC_MODIFIER.getId());
                 if (level > 3) {
                     player.addEffect(new MobEffectInstance(MobEffects.WITHER, 200, 0, false, false, true));
                 }

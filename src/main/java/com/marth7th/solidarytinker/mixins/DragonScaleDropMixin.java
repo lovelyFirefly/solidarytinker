@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.mixins;
 
-import com.marth7th.solidarytinker.util.compound.DragonScaleLogic;
+import com.marth7th.solidarytinker.Util.Compound.DragonScaleLogic;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import org.spongepowered.asm.mixin.Mixin;

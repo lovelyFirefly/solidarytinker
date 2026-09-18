@@ -14,7 +14,7 @@ import com.marth7th.solidarytinker.Modifiers.battle.hidden.nos;
 import com.marth7th.solidarytinker.Modifiers.battle.hidden.test;
 import com.marth7th.solidarytinker.Modifiers.battle.mme.*;
 import com.marth7th.solidarytinker.Modifiers.battle.technology.*;
-import com.marth7th.solidarytinker.util.ModloadCotext;
+import com.marth7th.solidarytinker.Util.ModloadCotext;
 import net.minecraftforge.eventbus.api.IEventBus;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.impl.NoLevelsModifier;
@@ -82,7 +82,6 @@ public class SolidarytinkerModifiers {
     public static final StaticModifier<NoLevelsModifier> azusaHaloStaticModifier = COMMON_MODIFIERS.register("azusahalo", NoLevelsModifier::new);//光环
     public static final StaticModifier<NoLevelsModifier> natsuHaloStaticModifier = COMMON_MODIFIERS.register("natsuhalo", NoLevelsModifier::new);//光环
     public static final StaticModifier<NoLevelsModifier> al1sHaloStaticModifier = COMMON_MODIFIERS.register("al1shalo", NoLevelsModifier::new);//光环
-    public static final StaticModifier<NoLevelsModifier> mariHaloStaticModifier = COMMON_MODIFIERS.register("marihalo", NoLevelsModifier::new);//光环
     public static final StaticModifier<ElysiaMagic> ELYSIA_MAGIC_STATIC_MODIFIER = COMMON_MODIFIERS.register("elysiamagic", ElysiaMagic::new);
     public static final StaticModifier<Wtf> WTF_STATIC_MODIFIER = COMMON_MODIFIERS.register("wtf", Wtf::new);
     public static final StaticModifier<StartEnd> START_END_STATIC_MODIFIER = COMMON_MODIFIERS.register("startend", StartEnd::new);
@@ -145,11 +144,14 @@ public class SolidarytinkerModifiers {
     public static final StaticModifier<SoulSublimate> SOUL_SUBLIMATE_STATIC_MODIFIER = L2.register("soul_sublimate", SoulSublimate::new);
 
     public static final StaticModifier<ImmersedInSin> IMMERSED_IN_SIN_STATIC_MODIFIER  = COMMON_MODIFIERS.register("immersed_in_sin", ImmersedInSin::new);
+    public static final StaticModifier<AutoHealthInject> AUTO_HEALTH_INJECT_STATIC_MODIFIER  = COMMON_MODIFIERS.register("auto_health_inject", AutoHealthInject::new);
 
     public static final StaticModifier<Refraction> REFRACTION_STATIC_MODIFIER = COMMON_MODIFIERS.register("refraction", Refraction::new);
     public static final StaticModifier<CrystalResonance> CRYSTAL_RESONANCE_STATIC_MODIFIER = COMMON_MODIFIERS.register("crystal_resonance", CrystalResonance::new);
     public static final StaticModifier<Lighting> LIGHTING_STATIC_MODIFIER = COMMON_MODIFIERS.register("lighting", Lighting::new);
 
+    public static final StaticModifier<DeepDiving> DEEP_DIVING_STATIC_MODIFIER = COMMON_MODIFIERS.register("deep_diving", DeepDiving::new);
+    public static final StaticModifier<LongTimeShape> LONG_TIME_SHAPE_STATIC_MODIFIER = COMMON_MODIFIERS.register("long_time_shape", LongTimeShape::new);
     public static void register(IEventBus bus){
         COMMON_MODIFIERS.register(bus);
         if(ModloadCotext.isLoadedL2){

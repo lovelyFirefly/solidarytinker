@@ -2,7 +2,7 @@ package com.marth7th.solidarytinker.Modifiers.armor;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
-import com.marth7th.solidarytinker.util.MathUtil;
+import com.marth7th.solidarytinker.Util.MathUtil;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;

@@ -19,6 +19,7 @@ public class SolidarytinkerSound {
     public static final Supplier<SoundEvent> lurk = sound.register("lurk", () -> new SoundEvent(Solidarytinker.getResource("lurk")));
     public static final Supplier<SoundEvent> delta_die = sound.register("delta_die", () -> new SoundEvent(Solidarytinker.getResource("delta_die")));
     public static final Supplier<SoundEvent> head_shot = sound.register("head_shot", () -> new SoundEvent(Solidarytinker.getResource("head_shot")));
+    public static final Supplier<SoundEvent> full_charged = sound.register("full_charged", () -> new SoundEvent(Solidarytinker.getResource("full_charged")));
     public static void register(IEventBus bus){
         sound.register(bus);
     }

@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.biomancy;
 
 
-import com.marth7th.solidarytinker.util.method.SearchTools;
+import com.marth7th.solidarytinker.Util.Method.SearchTools;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;

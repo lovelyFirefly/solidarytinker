@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.mixins;
 
 import com.marth7th.solidarytinker.entity.DynamicAvoidGoal;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PowerableMob;
 import net.minecraft.world.entity.monster.Creeper;
@@ -24,7 +24,7 @@ public abstract class CreeperGoalMixin extends Monster implements PowerableMob {
     private void registerGoal(CallbackInfo ci) {
         var goal = new DynamicAvoidGoal<>(this, Player.class, 10, 3.0, 2.0, 3.0,
                 () -> level.getNearestPlayer(this, 15),
-                player -> ModifierLevel.EquipHasModifierlevel(player,new ModifierId("solidarytinker:littlecat")));
+                player -> ModifierLevel.equipHasModifierLevel(player,new ModifierId("solidarytinker:littlecat")));
         this.goalSelector.addGoal(1, goal);
     }
 }

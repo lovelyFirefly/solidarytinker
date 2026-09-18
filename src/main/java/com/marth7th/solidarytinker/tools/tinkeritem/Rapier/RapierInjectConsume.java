@@ -1,6 +1,5 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
-import com.marth7th.solidarytinker.util.method.SearchTools;
 import lombok.Getter;
 import net.minecraft.resources.ResourceLocation;
 

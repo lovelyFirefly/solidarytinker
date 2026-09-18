@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.util.MathUtil;
+import com.marth7th.solidarytinker.Util.MathUtil;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
+import com.marth7th.solidarytinker.Util.EffectUtil;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -26,10 +27,14 @@ public class Injured extends Modifier implements MeleeHitModifierHook, Projectil
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         var modifierLevel=modifier.getLevel();
         var target=context.getLivingTarget();
-        var attacker=context.getAttacker();
-        if(target==null)return;
+        var attacker=context.getPlayerAttacker();
+        if(target==null||attacker==null)return;
         var duration=modifierLevel * 400;
-        target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
+        if(modifierLevel>4){
+            EffectUtil.directAddMobEffect(target,new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel));
+        }
+        else target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
+
     }
 
     @Override
@@ -38,7 +43,10 @@ public class Injured extends Modifier implements MeleeHitModifierHook, Projectil
         if(target==null)return false;
         if(attacker==null)return false;
         var duration=modifierLevel * 400;
-        target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
+        if(modifierLevel>4){
+            EffectUtil.directAddMobEffect(target,new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel));
+        }
+        else target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
         return false;
     }
 }

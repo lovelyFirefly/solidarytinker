@@ -1,4 +1,4 @@
-package com.marth7th.solidarytinker.util;
+package com.marth7th.solidarytinker.Util;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

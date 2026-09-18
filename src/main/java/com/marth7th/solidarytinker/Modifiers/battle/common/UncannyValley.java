@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
-import com.marth7th.solidarytinker.util.RangeUtil;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.RangeUtil;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,11 +10,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-
-import java.util.List;
 
 public class UncannyValley extends BattleModifier {
     public boolean havenolevel() {
@@ -24,7 +21,7 @@ public class UncannyValley extends BattleModifier {
     @Override
     public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity, int index, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if (entity instanceof Player player) {
-            if (ModifierLevel.EquipHasModifierlevel(player, this.getId())) {
+            if (ModifierLevel.equipHasModifierLevel(player, this.getId())) {
                 int a = modifier.getLevel();
                 var mobList= RangeUtil.mobList(4*a,player);
                 var playerList= RangeUtil.playerList(4*a,player);

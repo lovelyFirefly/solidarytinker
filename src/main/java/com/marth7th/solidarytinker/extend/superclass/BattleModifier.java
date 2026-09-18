@@ -60,7 +60,7 @@ public class BattleModifier extends Modifier implements AboutAttack, AboutBuilde
     }
 
     public boolean shouldDisplay(boolean advanced) {
-        return this.hidden() ? advanced : true;
+        return !this.hidden() || advanced;
     }
 
     public void processLoot(IToolStackView iToolStackView, ModifierEntry modifierEntry, List<ItemStack> list, LootContext lootContext) {

@@ -88,5 +88,15 @@
         "stream": "true"
       }
     ]
+  },
+  "full_charged": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.full_charged",
+    "sounds": [
+      {
+        "name": "solidarytinker:full_charged",
+        "stream": "true"
+      }
+    ]
   }
 }

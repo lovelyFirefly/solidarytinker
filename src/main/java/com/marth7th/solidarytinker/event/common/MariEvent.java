@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.event.common;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerItem;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
-import com.marth7th.solidarytinker.util.method.SearchTools;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.SearchTools;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;

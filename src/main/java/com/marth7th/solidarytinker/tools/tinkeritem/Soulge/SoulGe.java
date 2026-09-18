@@ -8,7 +8,7 @@ import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SoulGeAttackPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;

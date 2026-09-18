@@ -11,7 +11,7 @@ import com.marth7th.solidarytinker.tools.tinkeritem.*;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.PerceptionRapier;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
 import com.marth7th.solidarytinker.tools.toolDefinitions;
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;

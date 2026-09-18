@@ -1,30 +1,37 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
-import com.marth7th.solidarytinker.extend.superclass.ArmorModifier;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import slimeknights.tconstruct.library.modifiers.Modifier;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
+import slimeknights.tconstruct.library.module.ModuleHookMap;
+import slimeknights.tconstruct.library.tools.context.EquipmentContext;
+import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class ExperienceProtect extends ArmorModifier {
-    public void LivingHurtEvent(LivingHurtEvent event) {
-        if (event.getEntity() != null) {
-            float bypassArmorBlock = SolidarytinkerConfig.ExperienceSteelArmorBlockBypassArmor.get().floatValue();
-            float Block = SolidarytinkerConfig.ExperienceSteelArmorBlock.get().floatValue();
-            LivingEntity entity = event.getEntity();
-            if (ModifierLevel.getTotalArmorModifierlevel(entity, this.getId()) > 0) {
-                if (entity instanceof Player player) {
-                    int a = player.experienceLevel;
-                    int level = ModifierLevel.getTotalArmorModifierlevel(player, this.getId());
-                    if (a > 0) {
-                        if (!event.getSource().isBypassMagic() || !event.getSource().isBypassArmor()) {
-                            event.setAmount(Math.max(event.getAmount() - Math.min(a * Block * level, 200), 0));
-                        } else
-                            event.setAmount(Math.max(event.getAmount() - Math.min(a * bypassArmorBlock * level, 200), 0));
-                    }
-                }
+
+public class ExperienceProtect extends Modifier implements ModifyDamageModifierHook {
+    @Override
+    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+        hookBuilder.addHook(this, ModifierHooks.MODIFY_HURT);
+    }
+
+    @Override
+    public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
+        float Block = 0.8f;
+        int level=modifier.getLevel();
+        var entity=context.getEntity();
+        if(!(entity instanceof Player player))return amount;
+        int a = player.experienceLevel;
+        float blockAmount=Math.min(a * Block * level, 200);
+        if(a>0){
+            if(source.isBypassMagic()||source.isBypassArmor()){
+                return Math.max(amount - blockAmount/2, 0);
             }
+            else return Math.max(amount-blockAmount,0);
         }
+        return amount;
     }
 }

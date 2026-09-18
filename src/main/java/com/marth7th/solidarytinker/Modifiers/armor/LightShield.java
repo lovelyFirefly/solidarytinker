@@ -1,7 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.register.SolidarytinkerSound;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -18,17 +19,19 @@ import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.armor.OnAttackedModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
 import slimeknights.tconstruct.library.modifiers.hook.interaction.InventoryTickModifierHook;
 import slimeknights.tconstruct.library.module.ModuleHookMap;
+import slimeknights.tconstruct.library.tools.context.EquipmentChangeContext;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.List;
 
-public class LightShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook {
+public class LightShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook , EquipmentChangeModifierHook {
     private static final ResourceLocation MARI_SHIELD_AMOUNT = Solidarytinker.getResource("mari_shield_amount");
     private static final ResourceLocation COMPACT_TIME = Solidarytinker.getResource("mari_ab_cooldown");
 
@@ -39,7 +42,7 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE, ModifierHooks.ON_ATTACKED, ModifierHooks.INVENTORY_TICK, ModifierHooks.TOOLTIP);
+        hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE, ModifierHooks.ON_ATTACKED, ModifierHooks.INVENTORY_TICK, ModifierHooks.TOOLTIP,ModifierHooks.EQUIPMENT_CHANGE);
     }
 
     @Override
@@ -68,6 +71,23 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
         }
         return amount;
     }
+    @Override
+    public void onEquip(IToolStackView tool, ModifierEntry modifier, EquipmentChangeContext context) {
+        var entity=context.getEntity();
+        if(entity.getLevel().isClientSide)return;
+        if(context.getChangedSlot()==EquipmentSlot.MAINHAND)return;
+        boolean shouldPlay=false;
+        var orTool=context.getOriginalTool();
+        if(orTool==null){
+            shouldPlay=true;
+        }
+        else if(!(orTool.getModifierLevel(this.getId())>0)){
+            shouldPlay=true;
+        }
+        if(shouldPlay){
+            entity.level.playSound(null,entity.getOnPos(),  SolidarytinkerSound.full_charged.get(), SoundSource.AMBIENT,0.7f,1);
+        }
+    }
 
     @Override
     public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
@@ -83,7 +103,7 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
             setCooldown(iToolStackView, cooldown - 1);
         } else {
             if (getShieldAmount(iToolStackView) == 0) {
-                level.playSound(null, livingEntity.getOnPos(), SoundEvents.BEACON_ACTIVATE, SoundSource.AMBIENT, 1, 1.0f);
+                level.playSound(null, livingEntity.getOnPos(), SoundEvents.BEACON_ACTIVATE, SoundSource.AMBIENT, 0.8f, 1.0f);
                 setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.7f * modifierLevel);
             } else if (getShieldAmount(iToolStackView) < getMaxShieldAmount(livingEntity, modifierLevel)) {
                 setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.7f * modifierLevel);

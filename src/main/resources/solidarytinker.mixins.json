@@ -16,7 +16,8 @@
     "TargetDummyEntityMixin",
     "TinkerCurioArrowFix",
     "ToolAttackUtilMixin",
-    "Invoker.InventoryAccessor"
+    "Invoker.InventoryAccessor",
+    "Invoker.LivingEntityEffectAccessor"
   ],
   "client": [
     "LightTextureMixin"

@@ -1,4 +1,4 @@
-package com.marth7th.solidarytinker.util.method;
+package com.marth7th.solidarytinker.Util.Method;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;

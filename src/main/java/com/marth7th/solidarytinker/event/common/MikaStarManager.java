@@ -5,7 +5,7 @@ import com.marth7th.solidarytinker.client.Particle.ParticleType.MikastarExplosio
 import com.marth7th.solidarytinker.register.SolidarytinkerParticle;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
-import com.marth7th.solidarytinker.util.MikaSwordContext;
+import com.marth7th.solidarytinker.Util.MikaSwordContext;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -15,15 +15,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class MikaStarManager {

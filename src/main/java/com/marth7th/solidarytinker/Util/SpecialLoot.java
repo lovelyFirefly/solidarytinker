@@ -1,4 +1,4 @@
-package com.marth7th.solidarytinker.util;
+package com.marth7th.solidarytinker.Util;
 
 import com.github.alexthe666.iceandfire.entity.EntityFireDragon;
 import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
@@ -9,9 +9,7 @@ import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -36,6 +34,7 @@ public class SpecialLoot {
         if(target instanceof Player)return;
         if(target instanceof TargetDummyEntity)return;
         if(target.isDeadOrDying())return;
+        if(!target.isAlive())return;
         EntityUtil.constantKill(target,DamageSource.playerAttack(attacker));
     }
     public static void generateLoot(Level level, BlockPos pos, DragonRewardCategory category,DamageSource source,LivingEntity target){

@@ -1,6 +1,6 @@
-package com.marth7th.solidarytinker.util.compound;
+package com.marth7th.solidarytinker.Util.Compound;
 
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.world.entity.LivingEntity;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 

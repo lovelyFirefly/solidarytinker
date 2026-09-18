@@ -3,7 +3,7 @@ package com.marth7th.solidarytinker.tools.tinkeritem;
 import com.marth7th.solidarytinker.config.SolidarytinkerConfig;
 import com.marth7th.solidarytinker.entity.tinkertrident;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;

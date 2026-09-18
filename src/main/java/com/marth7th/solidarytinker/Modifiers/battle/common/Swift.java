@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
-import com.marth7th.solidarytinker.util.EffectUtil;
+import com.marth7th.solidarytinker.Util.EffectUtil;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;

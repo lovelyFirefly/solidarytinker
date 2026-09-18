@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
-import com.marth7th.solidarytinker.util.MathUtil;
+import com.marth7th.solidarytinker.Util.MathUtil;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;

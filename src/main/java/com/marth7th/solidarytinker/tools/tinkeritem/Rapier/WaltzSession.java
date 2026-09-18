@@ -83,7 +83,6 @@ public class WaltzSession {
                 closestTarget = entity;
             }
         }
-
         return closestTarget;
     }
 

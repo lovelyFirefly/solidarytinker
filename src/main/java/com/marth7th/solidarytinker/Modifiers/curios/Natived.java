@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.util.DynamicColor;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.DynamicColor;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.content.library.context.CurioAttributeContext;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;

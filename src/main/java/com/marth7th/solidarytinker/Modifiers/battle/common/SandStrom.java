@@ -3,7 +3,7 @@ package com.marth7th.solidarytinker.Modifiers.battle.common;
 import com.marth7th.solidarytinker.shelf.energy.FluxStorage;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.tools.tinkeritem.ElectricBatons;
-import com.marth7th.solidarytinker.util.DynamicColor;
+import com.marth7th.solidarytinker.Util.DynamicColor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;

@@ -1,12 +1,11 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
@@ -14,10 +13,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.eventbus.api.Event;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
-import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import top.theillusivec4.curios.api.SlotContext;
 
-import java.util.Collection;
 import java.util.List;
 
 public class CleanCurio extends XICModifier {

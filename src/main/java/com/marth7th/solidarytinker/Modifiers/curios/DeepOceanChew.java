@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
-import com.marth7th.solidarytinker.util.MathUtil;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.MathUtil;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.content.library.context.CurioAttributeContext;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import net.minecraft.world.entity.LivingEntity;

@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Both;
 
-import com.marth7th.solidarytinker.util.MathUtil;
+import com.marth7th.solidarytinker.Util.MathUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -53,7 +53,7 @@ public class CrystalResonance extends Modifier implements ToolStatsModifierHook 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         float durability=tool.getStats().get(ToolStats.DURABILITY);
-        var blockScale=durability/200;
+        var blockScale=durability/500;
         if(blockScale>300){
             blockScale=300;
         }
@@ -65,7 +65,7 @@ public class CrystalResonance extends Modifier implements ToolStatsModifierHook 
         if (slot.getType() != EquipmentSlot.Type.ARMOR)return;
         float durability=tool.getStats().get(ToolStats.DURABILITY);
         var modifierLevel=modifier.getLevel();
-        var healthScale=durability/2000;
+        var healthScale=durability/1000;
         if(healthScale>30 * modifierLevel){
             healthScale=30 *modifierLevel;
         }

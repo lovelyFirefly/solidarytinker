@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Items;
 
 import com.marth7th.solidarytinker.register.SolidarytinkerTab;
-import com.marth7th.solidarytinker.util.compound.CrystalBrainHelper;
+import com.marth7th.solidarytinker.Util.Compound.CrystalBrainHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;

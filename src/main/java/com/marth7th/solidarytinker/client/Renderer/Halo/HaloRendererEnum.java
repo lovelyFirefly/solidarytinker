@@ -7,7 +7,7 @@ import com.marth7th.solidarytinker.client.Renderer.HaloRenderLogic;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +24,7 @@ public enum HaloRendererEnum implements HaloRendererUtil {
     REISA(SolidarytinkerModifiers.reisaHaloStaticModifier, "reisa"),
     NATSU(SolidarytinkerModifiers.natsuHaloStaticModifier, "natsu"),
     AL1S(SolidarytinkerModifiers.al1sHaloStaticModifier, "al1s"),
-    MARI(SolidarytinkerModifiers.mariHaloStaticModifier, "mari");
+    MARI(SolidarytinkerModifiers.LITTLE_CAT_STATIC_MODIFIER, "mari");
     private final Supplier<Modifier> modifierSupplier;
     private final ResourceLocation texture;
     private Modifier cachedModifier;
@@ -53,7 +53,7 @@ public enum HaloRendererEnum implements HaloRendererUtil {
 
     @Override
     public boolean checkClientRenderCondition(Player player) {
-        return ModifierLevel.getAllSlotModifierlevel(player, this.getModifierId()) > 0;
+        return ModifierLevel.getAllSlotModifierLevel(player, this.getModifierId()) > 0;
     }
 
     @Override

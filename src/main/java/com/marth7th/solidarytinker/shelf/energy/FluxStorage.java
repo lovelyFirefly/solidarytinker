@@ -49,8 +49,8 @@ public class FluxStorage implements IEnergyStorage, ToolCapabilityProvider.ITool
         int level= tool.getModifierLevel(SolidarytinkerModifierMekEtsh.energytransport.getId());
         int fastLevel= tool.getModifierLevel(SolidarytinkerModifiers.FAST_CHARGE_STATIC_MODIFIER.getId());
         if(tool.getItem().equals(SolidarytinkerItem.ElectricBatons.get())){
-            return (100000+fastLevel * 100000) + level * 40000;
-        } else return (10000 + fastLevel * 100000)+level* 10000;
+            return (1000000+fastLevel * 1000000) + level * 400000;
+        } else return (100000 + fastLevel * 1000000)+level* 100000;
     }
 
     public static void removeEnergy(IToolStackView tool, int energyRemoved, boolean simulate, boolean drain) {

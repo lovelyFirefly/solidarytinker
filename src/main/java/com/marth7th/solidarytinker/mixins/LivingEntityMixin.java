@@ -3,7 +3,7 @@ package com.marth7th.solidarytinker.mixins;
 import com.marth7th.solidarytinker.Modifiers.armor.AbsoluteJustice;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
-import com.marth7th.solidarytinker.util.method.ModifierLevel;
+import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
@@ -68,9 +68,9 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
     }
     @Inject(method = "knockback",at =@At("HEAD"), cancellable = true)
     private void prevent(double pStrength, double pX, double pZ, CallbackInfo ci){
-        if(solidarytinker$lastSoulgeHurtPlayer!=null){
+//        if(solidarytinker$lastSoulgeHurtPlayer!=null){
             ci.cancel();
-        }
+//        }
     }
     @Unique
     @Override

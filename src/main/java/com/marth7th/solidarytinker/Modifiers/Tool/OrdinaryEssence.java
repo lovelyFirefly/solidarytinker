@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
-import com.marth7th.solidarytinker.util.MathUtil;
-import com.marth7th.solidarytinker.util.SpecialLoot;
+import com.marth7th.solidarytinker.Util.MathUtil;
+import com.marth7th.solidarytinker.Util.SpecialLoot;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -63,13 +63,17 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
             float extraFinalD = cachedDamage * (1 + extra_d);
             var randomSource = attacker.getRandom();
             float seed = randomSource.nextFloat();
-            if (extra_p > 0 && seed < extra_p) {
+            if (extra_p > 0 && seed < extra_p&&context.isFullyCharged()) {
                 target.invulnerableTime = 0;
                 target.hurt(STDamageSource.extraRapier(attacker), extraFinalD);
                 if (attacker.level instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(ParticleTypes.FIREWORK, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 15, 0.25, 0.5, 0.25, 0.25);
                 }
             }
+        }
+        var killLine = ToolDataNBTCache.getInstantKill(tool);
+        if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine) {
+            SpecialLoot.runSpecialKill(target, attacker);
         }
     }
 
@@ -87,10 +91,6 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
         var vp=ToolDataNBTCache.getVP(tool);
         if(context.isFullyCharged()&&vp>0){
             attacker.heal(attacker.getMaxHealth() * vp);
-        }
-        var killLine = ToolDataNBTCache.getInstantKill(tool);
-        if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine) {
-            SpecialLoot.runSpecialKill(target, attacker);
         }
         return finalDamage;
     }

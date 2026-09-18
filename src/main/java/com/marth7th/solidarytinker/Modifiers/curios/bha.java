@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
-import com.marth7th.solidarytinker.util.DynamicColor;
+import com.marth7th.solidarytinker.Util.DynamicColor;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils.Curios;
 import net.minecraft.network.chat.Component;

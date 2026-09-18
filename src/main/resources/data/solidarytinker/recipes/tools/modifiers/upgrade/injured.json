@@ -4,21 +4,21 @@
   "check_trait_level": true,
   "inputs": [
     {
-      "item": "tconstruct:nahuatl"
+      "item": "tinkers_ingenuity:labolas_ingot"
     },
     {
       "item": "tconstruct:venom_bottle"
     },
     {
-      "item": "tconstruct:nahuatl"
+      "item": "tinkers_ingenuity:labolas_ingot"
     },
     {
       "item": "solidarytinker:leadamalgamation_ingot",
       "amount_needed": 4
     },
     {
-      "item": "minecraft:amethyst_shard",
-      "amount_needed": 32
+      "item": "cyclic:gem_amber",
+      "amount_needed": 6
     }
   ],
   "level": {

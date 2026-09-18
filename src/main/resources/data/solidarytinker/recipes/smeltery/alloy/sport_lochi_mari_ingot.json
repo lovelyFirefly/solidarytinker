@@ -9,7 +9,7 @@
   "inputs": [
     {
       "name": "solidarytinker:molten_lochi_mari",
-      "amount": 90
+      "amount": 180
     },
     {
       "name": "tinkersinnovation:molten_totemic_gold",
@@ -20,12 +20,8 @@
       "amount": 360
     },
     {
-      "name": "cherrytinker:molten_cherrygem",
-      "amount": 400
-    },
-    {
-      "name": "tinkersinnovation:molten_experience",
-      "amount": 810
+      "name": "cti:extraterrestrial_essense",
+      "amount": 2000
     }
   ],
   "result": {

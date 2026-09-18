@@ -1,6 +1,6 @@
 package com.marth7th.solidarytinker.client.Cache;
 
-import com.marth7th.solidarytinker.util.MikaSwordContext;
+import com.marth7th.solidarytinker.Util.MikaSwordContext;
 import net.minecraft.world.entity.Entity;
 
 import java.util.Map;

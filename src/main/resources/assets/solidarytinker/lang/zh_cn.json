@@ -63,11 +63,11 @@
   "tool_stat.solidarytinker.core_battery.perception_cooldown.description": "此工具的技能冷却时长",
   "item.solidarytinker.perception_gem": "感知宝石",
 
-  "item.solidarytinker.soulge": "菲戈",
-  "jei.solidarytinker.soulge_fuel": "菲戈单头模式燃料",
+  "item.solidarytinker.soulge": "魂戈",
+  "jei.solidarytinker.soulge_fuel": "魂戈单头模式燃料",
   "item.solidarytinker.soulge.description": "一种强大的武器,可以同时攻击多目标并且带有高额伤害的斩杀效果",
-  "item.solidarytinker.soulge_heart": "菲珠",
-  "stat.solidarytinker.soulge_heart": "菲珠",
+  "item.solidarytinker.soulge_heart": "魂珠",
+  "stat.solidarytinker.soulge_heart": "魂珠",
   "tool_stat.solidarytinker.detection_range": "索敌范围",
   "tool_stat.solidarytinker.soulge_heart.detection_range.description": "索敌的范围，在这个范围可以标记并且伤害你的目标,至高100格",
   "tool_stat.solidarytinker.exert_times": "施加印记层数",
@@ -244,26 +244,40 @@
   "modifier.solidarytinker.reality_ruler.flavor": "超越生死",
 
   "modifier.solidarytinker.lighting": "轻质",
-  "modifier.solidarytinker.lighting.description": "工具使用起来跟灵活,每级+0.6攻击速度",
+  "modifier.solidarytinker.lighting.description": "工具使用起来跟灵活,每级+0.4攻击速度",
   "modifier.solidarytinker.lighting.flavor": "很轻盈啊",
+
+  "modifier.solidarytinker.long_time_shape": "长期塑使",
+  "modifier.solidarytinker.long_time_shape.description": "•工具在工匠砧完成后,每次攻击都会增加1%铸造度\n•每次铸造度增加时,有20% + 10%* 词条等级概率使工具额外获得3点伤害加成\n•铸造度达到100%则不会再增加\n•拆解工具会重置铸造度和伤害加成",
+  "modifier.solidarytinker.long_time_shape.flavor": "普通和理所当然是什么呢",
+
+  "modifier.solidarytinker.deep_diving": "深潜防护MK",
+  "modifier.solidarytinker.deep_diving.description": "•获得常驻的水下呼吸效果\n•受到的伤害每级降低18%(至多54%),在水中效果则直接固定为40%\n•受到高血量生物(血量>6000)的攻击时,会对其释放电子脉冲,致其短暂宕机6秒.此技能有12秒CD\n•被脉冲的目标无法触发反击/传送/杀戮光环.\n•被脉冲的目标10秒内免疫下一次脉冲\n•对于免疫脉冲的目标不消耗次数",
+  "modifier.solidarytinker.deep_diving.flavor": "😫吓我一跳我释放涡轮术\n😭暗影魔刀3D幽幽子\n🥹哎卧槽3D幽幽子居然是内鬼",
 
   "modifier.solidarytinker.despoil": "抽筋脱骨",
   "modifier.solidarytinker.despoil.description": "能获取额外的血肉重铸战利品",
   "modifier.solidarytinker.despoil.flavor": "同血肉重铸",
+
   "modifier.solidarytinker.elasticity": "弹性",
-  "modifier.solidarytinker.elasticity.description": "受到的伤害越高,免伤也会自适应变得更高,至多在大于200%最大生命时候22.5%免伤单件,初始免伤为10%每件,至多生效四件",
+  "modifier.solidarytinker.elasticity.description": "•受到的伤害越高,免伤也会自适应变得更高\n•初始免伤为10%每件伤害\n•每到达最大生命1%提升2‰免伤\n•至多40%免伤单件",
   "modifier.solidarytinker.elasticity.flavor": "一拳打在棉花上",
+
+  "modifier.solidarytinker.auto_health_inject": "自动生命灌输器",
+  "modifier.solidarytinker.auto_health_inject.description": "每隔24秒就会尝试恢复50%已损生命值\n•词条每级此触发频率缩短5秒,至多缩减到6秒\n•目标回复量小于2点则不回复",
+  "modifier.solidarytinker.auto_health_inject.flavor": "至少不用跑图巴沃格刷配方",
+
   "modifier.solidarytinker.enderinhibit": "末影抑制",
   "modifier.solidarytinker.enderinhibit.description": "受到末影人的伤害降低30% * 全身总词条等级,并且会对末影人造成高额的反射伤害,每个部件增加10%其最大生命。对于其他生物无效",
   "modifier.solidarytinker.enderinhibit.flavor": "不同于谐振末影",
   "modifier.solidarytinker.energyadd": "增限",
-  "modifier.solidarytinker.energyadd.description": "增加能量基础容量每级40000",
+  "modifier.solidarytinker.energyadd.description": "增加能量基础容量每级160000",
   "modifier.solidarytinker.energyadd.flavor": "地基牢固",
   "modifier.solidarytinker.energymultiple": "超限",
   "modifier.solidarytinker.energymultiple.description": "每级增加60%能量存储",
   "modifier.solidarytinker.energymultiple.flavor": "飞升",
   "modifier.solidarytinker.energytransport": "高速传输",
-  "modifier.solidarytinker.energytransport.description": "•增加3000*词条等级点能量传输\n•如果为电棍,则每级提升40000输电量的同时额外提升50%传输总量",
+  "modifier.solidarytinker.energytransport.description": "•增加100000*词条等级点能量传输\n•此等级大于等于3时,则速度无上限\n•如果为电棍,则每级提升400000输电量的同时额外提升50%传输总量",
   "modifier.solidarytinker.energytransport.flavor": "超导？",
 
   "modifier.solidarytinker.precision_circuits": "精密电路",
@@ -279,18 +293,18 @@
   "modifier.solidarytinker.experienceprotect.flavor": "这个不额外消耗经验",
 
   "modifier.solidarytinker.extremelycold": "极寒",
-  "modifier.solidarytinker.extremelycold.description": "攻击会有10%概率对目标施加减速效果,如果目标已经有减速效果则百分百在原有基础上延长10秒。",
+  "modifier.solidarytinker.extremelycold.description": "•攻击会有10%概率对目标施加减速效果,\n•如果目标已经有减速效果则百分百在原有基础上延长10秒。",
   "modifier.solidarytinker.extremelycold.flavor": "凛冬将至",
 
   "modifier.solidarytinker.fluxarmor": "通量装甲",
-  "modifier.solidarytinker.fluxarmor.description": "•身上每穿着一件,则在原有的基础上减免55%的伤害\n•每减免一点伤害需要400FE,该数值在护甲后结算\n•全身四件会分摊总电量消耗\n•如果此件护甲的电量不足以分摊这次伤害,则此件免伤减半,没有电量则完全不抵抗",
+  "modifier.solidarytinker.fluxarmor.description": "•身上每穿着一件,则在原有的基础上减免55%的伤害\n•每减免一点伤害需要8000FE,该数值在护甲后结算\n•全身四件会分摊总电量消耗\n•如果此件护甲的电量不足以分摊这次伤害,则此件免伤减半,没有电量则完全不抵抗",
   "modifier.solidarytinker.fluxarmor.flavor": "CTI科技震撼人心",
 
   "modifier.solidarytinker.fluxshot": "通量射击",
-  "modifier.solidarytinker.fluxshot.description": "每次消耗100Fe来代替消耗箭矢",
+  "modifier.solidarytinker.fluxshot.description": "每次消耗400Fe来代替消耗箭矢",
   "modifier.solidarytinker.fluxshot.flavor": "化能源为箭矢",
   "modifier.solidarytinker.fluxweapon": "通量镀层",
-  "modifier.solidarytinker.fluxweapon.description": "[仅仅在主手时候生效]\n攻击会提升0.1% * 当前最大电量的伤害，同时消耗20 * 实际增伤点数的电量,当能量不足时无法触发这个增伤\n远程则基于箭矢伤害去提升,同时倍率降低到30%",
+  "modifier.solidarytinker.fluxweapon.description": "•攻击会提升0.5% * 当前最大电量的伤害,同时消耗20 * 实际增伤点数的电量•\n当能量不足时无法触发这个增伤",
   "modifier.solidarytinker.fluxweapon.flavor": "滋滋...",
   "modifier.solidarytinker.highca": "高钙",
   "modifier.solidarytinker.highca.description": "偏爱",
@@ -302,7 +316,7 @@
   "modifier.solidarytinker.inheart.description": "一些食材开始随机产出-即使他们和击杀的生物没什么联系",
   "modifier.solidarytinker.inheart.flavor": "眷顾",
   "modifier.solidarytinker.injured": "重伤",
-  "modifier.solidarytinker.injured.description": "•攻击目标施加每级20秒,词条等级+1的[重伤]效果\n•从II级[重伤]药水效果开始,每级[重伤]效果减少目标30%的回复能力,至多减少90%",
+  "modifier.solidarytinker.injured.description": "•攻击目标施加每级20秒,词条等级+1的[重伤]效果\n•从II级[重伤]药水效果开始,每级[重伤]效果减少目标30%的回复能力,至多减少90%\n•每级重伤还会额外提升目标15%受到的所有伤害,当此等级大于4时候,易伤效果翻倍,并且为强制施加",
   "modifier.solidarytinker.injured.flavor": "若敢来犯,定叫你有来无回",
   "modifier.solidarytinker.lightningbolt": "引雷",
   "modifier.solidarytinker.lightningbolt.description": "在雨天可以触发雷击效果",
@@ -310,8 +324,9 @@
   "modifier.solidarytinker.loyal": "忠诚",
   "modifier.solidarytinker.loyal.description": "工具丢出后会返回你的手中！",
   "modifier.solidarytinker.loyal.flavor": "美妙的谎言",
+
   "modifier.solidarytinker.mercurypoisoning": "汞中毒",
-  "modifier.solidarytinker.mercurypoisoning.description": "[对普通目标]造成5秒 * 词条等级 的 等同于词条等级的汞中毒效果.[对末影人]造成15秒 * 词条等级 的 词条等级×3的等级的的汞中毒效果,并且额外附带抑影效果.汞中毒状态会持续损失生命值并且减少80%回复血量,并且每次每级灼烧目标3点生命。如果目标为末影人，则每次灼烧还会附带其最大生命3%的伤害",
+  "modifier.solidarytinker.mercurypoisoning.description": "•[对普通目标]造成5秒 * 词条等级 的 等同于词条等级的汞中毒效果\n•[对末影人]造成15秒 * 词条等级 的 词条等级×3的等级的的汞中毒效果,并且额外附带抑影效果.汞中毒状态会持续损失生命值并且减少80%回复血量,并且每次每级灼烧目标3点生命\n•如果目标为末影人，则每次灼烧还会附带其最大生命3%的伤害",
   "modifier.solidarytinker.mercurypoisoning.flavor": "来尝一口",
 
   "modifier.solidarytinker.neverend": "反击",
@@ -359,9 +374,11 @@
   "modifier.solidarytinker.protonation": "质子化",
   "modifier.solidarytinker.protonation.description": "增加全额的2024护甲韧性和护甲值",
   "modifier.solidarytinker.protonation.flavor": "能承受的住它的重量的你注定不平凡",
+
   "modifier.solidarytinker.removeradition": "变辐侠",
   "modifier.solidarytinker.removeradition.description": "长按右键消耗500耐久清除当前区块环境辐射",
   "modifier.solidarytinker.removeradition.flavor": "是的,这武器现在会说话了",
+
   "modifier.solidarytinker.riptide": "激流",
   "modifier.solidarytinker.riptide.description": "强化版的激流,相较于原版使你非水环境可以正常使用三叉戟,雨天和水中则会进入激流模式,提升词条等级以提升激流冲刺距离",
   "modifier.solidarytinker.riptide.flavor": "激流勇进！",
@@ -369,6 +386,7 @@
   "modifier.solidarytinker.seabless": "海神赐福",
   "modifier.solidarytinker.seabless.description": "在水中或者下雨耐久消耗降低50%",
   "modifier.solidarytinker.seabless.flavor": "不是海王",
+
   "modifier.solidarytinker.superblazing": "炽焰",
   "modifier.solidarytinker.superblazing.description": "攻击会对目标造成不可自然熄灭的火焰,对处于水中生物则直接附加1.5倍外加等级*0.1倍的伤害.蹲下时攻击会把半径40格内所有除玩家生物全部抓取至身边，并且附着上21亿tick的火焰时长",
   "modifier.solidarytinker.superblazing.flavor": "白矮星其实是一具滚烫的恒星尸体",
@@ -383,7 +401,7 @@
 
   "modifier.solidarytinker.swiftarmor": "迅捷",
   "modifier.solidarytinker.swiftarmor.description": "像一只受惊的哈基米",
-  "modifier.solidarytinker.swiftarmor.flavor": "•身上有迅捷药水效果时20%概率免疫伤害\n•获得常驻的抗性提升1和生命恢复2",
+  "modifier.solidarytinker.swiftarmor.flavor": "•身上有迅捷药水效果时20%概率免疫伤害\n•获得常驻的抗性提升2和生命恢复2",
 
 
   "modifier.solidarytinker.test": "清除",
@@ -392,7 +410,6 @@
   "modifier.solidarytinker.thefood": "厨神之路",
   "modifier.solidarytinker.thefood.description": "你已经吃过这么多东西了,会有多大的提升呢,每种食物提升1.5×词条等级点伤害",
   "modifier.solidarytinker.thefood.flavor": "出得厅堂下得厨房",
-  "modifier.solidarytinker.tooltip.storedenergy": "能量存储",
   "modifier.solidarytinker.tooltip.storedenergy": "当前能量存储",
 
   "modifier.solidarytinker.voraciousfox": "贪吃狐",
@@ -415,18 +432,11 @@
   "tooltip.solidarytinker.thefood.eated": "已经吃过的食物",
   "tooltip.hoshino_ingot.desc1": "呆毛才是本体",
   "tooltip.takeru.desc1": "takeru是一只乖猫猫",
-  "material.solidarytinker.sterious_zinc": "谜之紫锌",
-  "material.solidarytinker.sterious_zinc.encyclopedia": "没有不结束的旅行,人生亦然",
-  "material.solidarytinker.sterious_zinc.flavor": "是锌不是梓",
-  "modifier.solidarytinker.pilgrimage": "朝圣",
-  "modifier.solidarytinker.pilgrimage.description": "使用者距离出生点的或（0,0） 平面坐标的距离越远， 攻击伤害越高,至多在100000格处增幅至原伤害的10倍,特别地，使用者处在末地时会直接获得双倍伤害",
-  "modifier.solidarytinker.pilgrimage.flavor": "世界那么大， 我想去看看",
-  "modifier.solidarytinker.contented": "知足",
-  "modifier.solidarytinker.contented.description": "使用者的移动距离每凑够100步时清空步数，获得10点“硬币”并给予使用者随机Buff；攻击时，消耗硬币将伤害变成无视护甲的伤害.每攻击一次消耗1点.至多存储100*等级点硬币数量",
-  "modifier.solidarytinker.contented.flavor": "有一种收获的喜悦",
+
   "modifier.solidarytinker.armorcoating": "护甲镀层",
-  "modifier.solidarytinker.armorcoating.description": "格挡掉你护甲10% * 全身该词条总等级的伤害(包括主副手），这个计算会在护甲免伤之后计算[注:此格挡实际总数值不会大于穿戴者最大生命40%]",
+  "modifier.solidarytinker.armorcoating.description": "•格挡掉护甲值25% * 此词条等级的伤害\n•这个计算会在护甲免伤之前计算\n•如果伤害穿透护甲/魔抗,效果减半\n基础伤害<=1的会被直接免疫掉",
   "modifier.solidarytinker.armorcoating.flavor": "小时候看这集被格挡了",
+
   "material.solidarytinker.heavy_armor_steel": "装甲钢",
   "material.solidarytinker.heavy_armor_steel.encyclopedia": "性能优秀却不沉重",
   "material.solidarytinker.heavy_armor_steel.flavor": "在原版的钢中掺杂了部分金属元素获得了性能更加优秀的合金",
@@ -441,9 +451,6 @@
   "key.category.solidarytinker": "solidarytinker",
   "key.solidarytinker.digging_speed": "开拓者工具调速按键",
   "key.solidarytinker.weapon_config": "魂戈/刺剑配置按键",
-  "modifier.solidarytinker.yidefuren": "以德服人",
-  "modifier.solidarytinker.yidefuren.flavor": "0.1mm超薄护盾",
-  "modifier.solidarytinker.yidefuren.description": "右键释放，立刻获得高达1点的伤害吸收，并且获得6秒 * 词条等级的'仁义'期间不会被施加负面药水效果，并且伤害增加50%,冷却时间60秒,在黄心存在的时候会根据已造成的伤害增加黄心，最多150",
   "modifier.solidarytinker.hoshinohalo": "光环-小鸟游星野",
   "modifier.solidarytinker.hoshinohalo.description": "获得星野的光环样式",
   "modifier.solidarytinker.hoshinohalo.flavor": "一动不动还是好热啊",
@@ -474,6 +481,7 @@
 
   "subtitles.solidarytinker.lurk": "静默潜行",
   "subtitles.solidarytinker.delta_die": "玩家:撤离失败",
+  "subtitles.solidarytinker.full_charged": "充能",
 
   "item.solidarytinker.core_battery": "核心电池",
   "item.solidarytinker.first_add_item": "车载急救包",
@@ -631,20 +639,20 @@
   "material.solidarytinker.evilshine.encyclopedia": "它甚至还在缓慢燃烧",
 
   "modifier.solidarytinker.sin": "原罪",
-  "modifier.solidarytinker.sin.flavor": "原初的罪孽",
-  "modifier.solidarytinker.sin.description":"你的攻击会永久性的废除目标的传送,反击,分裂效果,",
+  "modifier.solidarytinker.sin.flavor": "没了你才算原罪,没了心才好相配",
+  "modifier.solidarytinker.sin.description":"•你的攻击会永久性的废除目标的传送,反击,分裂效果\n•每级增加10%面板攻击力",
 
   "modifier.solidarytinker.soul_sublimate": "灵魂升华",
-  "modifier.solidarytinker.soul_sublimate.flavor": "深渊的低语",
+  "modifier.solidarytinker.soul_sublimate.flavor": "你褴褛我彩绘,并肩行过山与水",
   "modifier.solidarytinker.soul_sublimate.description":"•你对目标的前3次攻击会削减其8%最大生命\n•在3次攻击后,造成的所有伤害穿透魔法抗性\n•如果目标恶意等级大于1500级,你对目标的伤害额外提升75%",
 
   "modifier.solidarytinker.refraction": "折射",
   "modifier.solidarytinker.refraction.flavor": "如此精妙的晶状结构",
-  "modifier.solidarytinker.refraction.description":"•你的攻击会折射250% * 词条等级的魔法伤害到最近的目标上\n•如果为多个目标则均分此折射伤害,主目标不会被折射\n•至多折射5个目标\n•至多折射15格内的目标",
+  "modifier.solidarytinker.refraction.description":"•你的攻击会折射250% * 词条等级的魔法伤害到最近的目标上\n•如果为多个目标则均分此折射伤害,主目标不会被折射\n•至多折射5个目标\n•至多折射10格内的目标",
 
   "modifier.solidarytinker.crystal_resonance": "晶谐",
   "modifier.solidarytinker.crystal_resonance.flavor": "这种完美的晶胞结构有异常优良的性质",
-  "modifier.solidarytinker.crystal_resonance.description":"•[作为工具]依据工具(最大)耐久,每 3000点->0.1 攻速,最大 1.8\n•每 300->1 面板攻击,每 500 * level 面板攻击\n•[作为护甲]依据工具(最大)耐久,每 200 ->1格挡值,最大 300 甲前格挡\n•每 2000->1 点生命,最大 30 x level 点生命",
+  "modifier.solidarytinker.crystal_resonance.description":"•[作为工具]依据工具(最大)耐久,每 3000点->0.1 攻速,最大 1.8\n•每 300->1 面板攻击,每 500 * level 面板攻击\n•[作为护甲]依据工具(最大)耐久,每 500 ->1格挡值,最大 300 甲前格挡\n•每 1000->1 点生命,最大 30 x level 点生命",
 
   "modifier.solidarytinker.warped": "诡异",
   "modifier.solidarytinker.warped.flavor": "可是我认为这很这数值很用心啊",

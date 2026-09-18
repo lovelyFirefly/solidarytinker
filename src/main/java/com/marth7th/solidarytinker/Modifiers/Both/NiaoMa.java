@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.Both;
 
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.util.compound.DynamicComponentUtil;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;

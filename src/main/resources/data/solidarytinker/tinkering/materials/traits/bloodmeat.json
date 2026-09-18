@@ -24,6 +24,10 @@
       {
         "name": "solidarytinker:elasticity",
         "level": 1
+      },
+      {
+        "name": "solidarytinker:auto_health_inject",
+        "level": 2
       }
     ],
     "tinkersinnovation:shield": [

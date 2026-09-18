@@ -1,7 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
-import com.marth7th.solidarytinker.util.RandomReward;
-import com.marth7th.solidarytinker.util.method.SearchTools;
+import com.marth7th.solidarytinker.Util.RandomReward;
+import com.marth7th.solidarytinker.Util.Method.SearchTools;
 import lombok.Getter;
 
 @Getter

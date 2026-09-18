@@ -4,7 +4,7 @@ import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.shelf.Network.Packet.MikaSwordSyncPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
-import com.marth7th.solidarytinker.util.MikaSwordContext;
+import com.marth7th.solidarytinker.Util.MikaSwordContext;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;

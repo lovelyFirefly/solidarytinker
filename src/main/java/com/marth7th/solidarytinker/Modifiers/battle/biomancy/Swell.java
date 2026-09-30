@@ -35,4 +35,9 @@ public class Swell extends BattleModifier {
             arrow.setBaseDamage(arrow.getBaseDamage() + a * 1 * level);
         }
     }
+
+    @Override
+    public int getPriority() {
+        return super.getPriority();
+    }
 }

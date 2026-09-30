@@ -86,7 +86,7 @@ public class SolidarytinkerItem {
     public static final RegistryObject<Item> perception_gem = ITEMS.register("perception_gem",()-> new Item(INGOT));
     public static final RegistryObject<Item> alid_ingot = ITEMS.register("alid_ingot",()-> new Item(INGOT));
     public static final RegistryObject<Item> evilshine_ingot = ITEMS.register("evilshine_ingot",()-> new Item(INGOT));
-    public static final RegistryObject<Item> Mari_Painting = ITEMS.register(SolidarytinkerBlock.Mari_Painting.getId().getPath(), () -> new BlockItem(SolidarytinkerBlock.Mari_Painting.get(),HIDDEN_PAINT));
+    public static final RegistryObject<Item> mari_Painting = ITEMS.register(SolidarytinkerBlock.Mari_Painting.getId().getPath(), () -> new BlockItem(SolidarytinkerBlock.Mari_Painting.get(),HIDDEN_PAINT));
     public static final DeferredRegister<PaintingVariant> PAINTING_VARIANTS =
             DeferredRegister.create(Registry.PAINTING_VARIANT_REGISTRY, MOD_ID);
 

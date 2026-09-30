@@ -1,50 +1,50 @@
 {
   "type": "extendedcrafting:shaped_table",
   "pattern": [
-    "  ABC  ",
-    " DBEBD ",
-    "CBFGFBA",
-    "BHIJKHB",
-    "ABGLGBC",
-    " DBFBD ",
-    "  CBA  "
+    " AB BA ",
+    "CDEFEDG",
+    "HIJBJIH",
+    "GFEKEFC",
+    " ALHLA ",
+    "  CFG  ",
+    "   A   "
   ],
   "key": {
     "A": {
-      "item": "l2hostility:miracle_ingot"
+      "item": "cherrytinker:enchantedgold"
     },
     "B": {
-      "item": "ae2:pink_lumen_paint_ball"
+      "item": "tinkerscalibration:alumite_ingot"
     },
     "C": {
       "item": "l2hostility:chaos_ingot"
     },
     "D": {
-      "item": "l2complements:soul_flame"
+      "item": "botania:pixie_dust"
     },
     "E": {
-      "item": "etshtinker:activated_chroma_plate"
+      "item": "tinkers_ingenuity:orichalcum_fragment"
     },
     "F": {
-      "item": "industrialforegoing:pink_slime_ingot"
+      "item": "botania:dragonstone"
     },
     "G": {
-      "item": "cherrytinker:enchantedgold"
+      "item": "l2hostility:miracle_ingot"
     },
     "H": {
-      "item": "tinkersinnovation:enchantment_ingot"
+      "item": "l2complements:totemic_gold_ingot"
     },
     "I": {
-      "item": "minecraft:iron_ingot"
+      "item": "botania:quartz_elven"
     },
     "J": {
-      "item": "botania:cosmetic_tiny_potato_mask"
+      "item": "minecraft:pink_wool"
     },
     "K": {
-      "item": "botania:twig_wand"
+      "item": "minecraft:amethyst_block"
     },
     "L": {
-      "item": "l2hostility:witch_droplet"
+      "item": "mythicbotany:alfsteel_ingot"
     }
   },
   "result": {

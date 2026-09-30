@@ -1,8 +1,10 @@
 package com.marth7th.solidarytinker.event.common;
 
+import com.hoshino.cti.util.method.GetModifierLevel;
 import com.marth7th.solidarytinker.register.SolidarytinkerItem;
 import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.marth7th.solidarytinker.Util.Method.SearchTools;
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -71,6 +73,12 @@ public class MariEvent {
                             serverLevel.addFreshEntity(ingotEntity);
                             serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 1.0f);
                             serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, cat.getX(), cat.getY() + 0.5, cat.getZ(), 20, 0.5, 0.5, 0.5, 0.1);
+                            if(ModifierLevel.getTotalArmorModifierlevel(player, SolidarytinkerModifiers.LITTLE_CAT_STATIC_MODIFIER.getId())>0){
+                                if(serverLevel.random.nextFloat()>0.7f){
+                                    ItemEntity paintEntity = new ItemEntity(level, cat.getX(), cat.getY(), cat.getZ(), new ItemStack(SolidarytinkerItem.mari_Painting.get()));
+                                    serverLevel.addFreshEntity(paintEntity);
+                                }
+                            }
                         } else {
                             serverLevel.sendParticles(ParticleTypes.SMOKE, cat.getX(), cat.getY() + 0.5, cat.getZ(), 15, 0.3, 0.3, 0.3, 0.05);
                             int displayChance = Math.round(successChance * 100);

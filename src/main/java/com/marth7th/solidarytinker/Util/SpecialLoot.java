@@ -19,17 +19,19 @@ public class SpecialLoot {
         var level=attacker.level;
         var source=DamageSource.playerAttack(attacker);
         target.invulnerableTime=0;
-        if(target instanceof EntityIceDragon){
-            generateLoot(level,target.getOnPos(), DragonRewardCategory.ice,source,target);
-            return;
-        }
-        if(target instanceof EntityFireDragon){
-            generateLoot(level,target.getOnPos(),DragonRewardCategory.fire,source,target);
-            return;
-        }
-        if(target instanceof EntityLightningDragon){
-            generateLoot(level,target.getOnPos(),DragonRewardCategory.lightning,source,target);
-            return;
+        if(attacker.isCrouching()){
+            if(target instanceof EntityIceDragon){
+                generateLoot(level,target.getOnPos(), DragonRewardCategory.ice,source,target);
+                return;
+            }
+            if(target instanceof EntityFireDragon){
+                generateLoot(level,target.getOnPos(),DragonRewardCategory.fire,source,target);
+                return;
+            }
+            if(target instanceof EntityLightningDragon){
+                generateLoot(level,target.getOnPos(),DragonRewardCategory.lightning,source,target);
+                return;
+            }
         }
         if(target instanceof Player)return;
         if(target instanceof TargetDummyEntity)return;

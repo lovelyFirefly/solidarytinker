@@ -56,7 +56,7 @@ public class CrystalBrain extends Item {
         int experienceNeeded = ToolLevellingUtil.getXpNeededForLevel(currentLevel + 1, isBroadTool);
         if (ModifierUtil.getModifierLevel(stack, new ModifierId("tinkerslevellingaddon:improvable")) > 0) {
             if (ToolLevellingUtil.canLevelUp(currentLevel)) {
-                ToolLevellingUtil.addExperience(tool, Math.round(experienceNeeded * 0.15f), serverPlayer);
+                ToolLevellingUtil.addExperience(tool, Math.round(experienceNeeded * 0.75f), serverPlayer);
             }
         }
     }

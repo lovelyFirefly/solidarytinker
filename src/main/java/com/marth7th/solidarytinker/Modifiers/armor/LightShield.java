@@ -51,16 +51,12 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
         var sourceID=damageSource.getMsgId();
         if(sourceID.equals("dementor")||sourceID.equals("dispell"))return amount;
         var totalLevel= ModifierLevel.getTotalArmorModifierlevel(living,this.getId());
-
         if(damageSource.isBypassInvul()&&totalLevel<9){
             return amount;
         }
         if (canProtect(tool)) {
             float lastAmount = getShieldAmount(tool);
-            float currentAmount = amount;
-            if (damageSource.isMagic() || damageSource.isExplosion()) {
-                currentAmount /= 2;
-            }
+            float currentAmount = amount/1.5f;
             if (currentAmount > lastAmount) {
                 setShieldAmount(tool, 0);
                 living.level.playSound(null, living.getOnPos(), SoundEvents.BEACON_DEACTIVATE, SoundSource.AMBIENT, 1, 1.0f);
@@ -91,7 +87,7 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
 
     @Override
     public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
-        setCooldown(iToolStackView, 15);
+        setCooldown(iToolStackView, 10);
     }
 
     @Override
@@ -104,9 +100,9 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
         } else {
             if (getShieldAmount(iToolStackView) == 0) {
                 level.playSound(null, livingEntity.getOnPos(), SoundEvents.BEACON_ACTIVATE, SoundSource.AMBIENT, 0.8f, 1.0f);
-                setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.7f * modifierLevel);
+                setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.6f * modifierLevel);
             } else if (getShieldAmount(iToolStackView) < getMaxShieldAmount(livingEntity, modifierLevel)) {
-                setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.7f * modifierLevel);
+                setShieldAmount(iToolStackView, livingEntity.getMaxHealth() * 0.6f * modifierLevel);
             }
         }
     }
@@ -124,7 +120,7 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
     }
 
     private float getMaxShieldAmount(LivingEntity living, int modifierLevel) {
-        return living.getMaxHealth() * modifierLevel * 0.7f;
+        return living.getMaxHealth() * modifierLevel * 0.6f;
 
     }
 

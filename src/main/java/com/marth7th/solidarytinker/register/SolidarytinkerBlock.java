@@ -17,6 +17,6 @@ public class SolidarytinkerBlock {
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.BONE_BLOCK)));
 
     public static final RegistryObject<Block> Mari_Painting = BLOCK.register("mari_painting",
-            () -> new SpecialPainting());
+            SpecialPainting::new);
 
 }

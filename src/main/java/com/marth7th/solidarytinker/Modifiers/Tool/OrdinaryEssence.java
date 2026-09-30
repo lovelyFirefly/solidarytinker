@@ -1,8 +1,13 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
+import com.github.alexthe666.iceandfire.entity.EntityDragonBase;
+import com.github.alexthe666.iceandfire.entity.EntityFireDragon;
+import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
+import com.github.alexthe666.iceandfire.entity.EntityLightningDragon;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.Util.MathUtil;
 import com.marth7th.solidarytinker.Util.SpecialLoot;
+import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.DragonRewardCategory;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -74,6 +79,24 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
         var killLine = ToolDataNBTCache.getInstantKill(tool);
         if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine) {
             SpecialLoot.runSpecialKill(target, attacker);
+        }
+    }
+
+    @Override
+    public void failedMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageAttempted) {
+        var attacker=context.getPlayerAttacker();
+        var target=context.getLivingTarget();
+        if(attacker==null||target==null)return;
+        var killLine = ToolDataNBTCache.getInstantKill(tool);
+        if (killLine > 0 && target.getHealth() < target.getMaxHealth() * killLine) {
+            if(attacker.isCrouching()){
+                if(target instanceof EntityDragonBase dragonBase){
+                    int lastDeathStage = Math.min(dragonBase.getAgeInDays() / 5, 25);
+                    if (dragonBase.getDeathStage() < lastDeathStage / 2) {
+                        SpecialLoot.runSpecialKill(target, attacker);
+                    }
+                }
+            }
         }
     }
 

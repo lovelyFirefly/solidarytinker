@@ -40,7 +40,8 @@
   "item.solidarytinker.heavy_armor_steel_ingot": "装甲钢锭",
   "item.solidarytinker.cold_chroma_alloy_ingot": "极寒彩钢锭",
   "item.solidarytinker.damascus_steel_ingot": "大马士革钢锭",
-  "item.solidarytinker.crystal_brain": "结晶化之脑",
+  "item.solidarytinker.crystal_brain": "结晶化脆骨脑",
+  "block.solidarytinker.mari_painting": "画作(伊洛玛丽)",
   "item.solidarytinker.dwarf_ingot": "白矮星物质锭",
   "item.solidarytinker.experience_steel_ingot": "经验钢锭",
   "item.solidarytinker.extremelycoldsteel_ingot": "超低温钢锭",
@@ -548,7 +549,7 @@
 
   "modifier.solidarytinker.lightshield": "圣光护盾",
   "modifier.solidarytinker.lightshield.flavor": "少女祈祷中.png",
-  "modifier.solidarytinker.lightshield.description":"•为自身施加一层圣光护盾,护盾会在护甲值后结算\n•数值为每级最大生命80%,对魔法/爆炸伤害的吸收效果则为双倍\n•15秒内如果没有受到过攻击则会重置护盾,被击碎也需要15秒后才能获得护盾\n•此护盾至少能完全抵挡一次伤害",
+  "modifier.solidarytinker.lightshield.description":"•为自身施加一层圣光护盾,护盾会在护甲值后结算\n•数值为每级最大生命60%,对所有伤害吸收率为150%\n•10秒内如果没有受到过攻击则会重置护盾,被击碎也需要10秒后才能获得护盾\n•此护盾至少能完全抵挡一次伤害",
 
   "modifier.solidarytinker.healhalo": "治愈光环",
   "modifier.solidarytinker.healhalo.flavor": "队友呢队友呢",

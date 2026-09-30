@@ -42,8 +42,9 @@ public class SpecialPainting extends Block implements SimpleWaterloggedBlock {
                 .noCollission()
                 .noOcclusion()
                 .dynamicShape()
-                .isViewBlocking((state, reader, pos) -> false));
-
+                .isViewBlocking((state, reader, pos) -> false)
+                .noOcclusion()
+        );
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
     }
 
@@ -59,8 +60,9 @@ public class SpecialPainting extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public int getLightBlock(@NotNull BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos) {
-        return 15;
+        return 0;
     }
+
 
     @Override
     public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {

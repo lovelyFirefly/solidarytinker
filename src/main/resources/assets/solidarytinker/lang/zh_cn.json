@@ -121,7 +121,7 @@
   "material.solidarytinker.experience_steel.encyclopedia": "最初灵感源于某位名字叫mizi的故人,反复变迁了数个版本后成了这样",
   "material.solidarytinker.experience_steel.flavor": "充满着经验之力",
   "material.solidarytinker.extremelycoldsteel": "超低温钢",
-  "material.solidarytinker.extremelycoldsteel.encyclopedia": "好冷啊",
+  "material.solidarytinker.extremelycoldsteel.encyclopedia": "滔博们:冰冻,一般生活电视显示你的主要冠军次数为零😂,英雄联盟😂",
   "material.solidarytinker.extremelycoldsteel.flavor": "冷锻的材料,质地较脆",
   "material.solidarytinker.icefantasy": "墨冰",
   "material.solidarytinker.icefantasy.encyclopedia": "纯粹的数值与机制",
@@ -139,7 +139,7 @@
   "material.solidarytinker.saint_chief.encyclopedia": "源于一位爱玩乐事系列的故人",
   "material.solidarytinker.saint_chief.flavor": "尝遍MC",
   "material.solidarytinker.hoshino": "§6星§d野§b钢",
-  "material.solidarytinker.hoshino.encyclopedia": "唔,据说睡着的时候是看不到光环的哦",
+  "material.solidarytinker.hoshino.encyclopedia": "好好睡,好好睡🥹",
   "material.solidarytinker.hoshino.flavor": "蜕变,成长...",
   "material.solidarytinker.takeru": "takeru",
   "material.solidarytinker.takeru.encyclopedia": "据说看着它的眼睛会有奇奇妙妙的反应哦",
@@ -156,7 +156,7 @@
   "modifier.solidarytinker.angelprotect.flavor": "你是否在雪山救过一只狐狸",
 
   "modifier.solidarytinker.brittle": "脆质化",
-  "modifier.solidarytinker.brittle.description": "目标缓慢效果时长会极大影响你对其的伤害,在其剩余时间小于20秒时候你的伤害会降低80%,20-40秒时候会提升20%伤害。如果目标缓慢时长大于一分钟还会被额外造成其当前生命7%的伤害(该加成至高不超过面板攻击的250% * 词条等级点)",
+  "modifier.solidarytinker.brittle.description": "•对被伤害的目标施加脆质效果,使其受到所有伤害增加30%\n\n•目标缓慢效果时长会极大影响你对其的伤害\n•在其剩余时间小于20秒时候你的伤害会降低80%\n•20-40秒时候会提升20%工具基础伤害\n•如果目标缓慢时长大于一分钟还会被额外造成其当前生命7%的伤害(该加成至高不超过面板攻击的250% * 词条等级点)",
   "modifier.solidarytinker.brittle.flavor": "优雅冻人",
   "modifier.solidarytinker.clean": "至洁之守护",
   "modifier.solidarytinker.clean.description": "免疫一切负面和中性药水效果，同时保护你身上的正面效果免受移除.身上每有一种药水效果,就获得6%全伤害免伤，至高60%",
@@ -170,7 +170,7 @@
 
   "modifier.solidarytinker.coldshield": "霜结护盾",
   "modifier.solidarytinker.coldshield.description": "你每隔10秒会获得2点寒霜护盾(期间受到伤害重置),至多获得2 * 等级面,当伤害高于自身生命20%时候会破碎并且抵消这次伤害,如果低于则免疫",
-  "modifier.solidarytinker.coldshield.flavor": "持续伤害克星",
+  "modifier.solidarytinker.coldshield.flavor": "弹幕🧊粉急哭了😂.jpg",
 
   "modifier.solidarytinker.collapse": "焱御",
   "modifier.solidarytinker.collapse.description": "获得一面6秒充能一次的次数盾,次数盾存在时,获得99%的免伤,单次伤害低于最大生命10%的伤害不会触发次数盾,每级增加8最大次数盾",
@@ -295,7 +295,7 @@
 
   "modifier.solidarytinker.extremelycold": "极寒",
   "modifier.solidarytinker.extremelycold.description": "•攻击会有10%概率对目标施加减速效果,\n•如果目标已经有减速效果则百分百在原有基础上延长10秒。",
-  "modifier.solidarytinker.extremelycold.flavor": "凛冬将至",
+  "modifier.solidarytinker.extremelycold.flavor": "🧊🧊🧊",
 
   "modifier.solidarytinker.fluxarmor": "通量装甲",
   "modifier.solidarytinker.fluxarmor.description": "•身上每穿着一件,则在原有的基础上减免55%的伤害\n•每减免一点伤害需要8000FE,该数值在护甲后结算\n•全身四件会分摊总电量消耗\n•如果此件护甲的电量不足以分摊这次伤害,则此件免伤减半,没有电量则完全不抵抗",
@@ -476,6 +476,7 @@
   "subtitles.solidarytinker.electric_cooldown": "电棍:冷却中",
   "subtitles.solidarytinker.beam_up": "升档",
   "subtitles.solidarytinker.head_shot": "爆头",
+  "subtitles.solidarytinker.ice": "(私人音效)冰冰",
 
   "subtitles.solidarytinker.mika_star_explosion": "未花流星-爆炸",
   "subtitles.solidarytinker.mika_gather": "未花流星-蓄力",
@@ -600,7 +601,7 @@
   "modifier.solidarytinker.healhysteresis.description":"•近战命中怪物施加40秒 * 词条等级秒重伤延滞,抑影和虚弱和失明,此效果为强制施加\n•重伤延滞期间生物回血降低90%,无法触发[不死]效果,受到的所有伤害增加25%.",
 
   "modifier.solidarytinker.sharpblade": "锋刃",
-  "modifier.solidarytinker.sharpblade.flavor": "一刀一刀燃烧刀",
+  "modifier.solidarytinker.sharpblade.flavor": "一刀一刀燃烧刀😭",
   "modifier.solidarytinker.sharpblade.description":"•工具的完整攻击对目标的有40%概率施加30 * 词条等级秒的流血和缓慢效果\n•流血效果持续期间目标会持续扣血,每秒损失12点血量\n•该伤害穿透护甲和魔抗,在目标血量低于20点时不会触发\n•你对流血目标再次施加攻击会额外附带一定量魔法伤害",
 
   "modifier.solidarytinker.voidtouch": "虚空之握",

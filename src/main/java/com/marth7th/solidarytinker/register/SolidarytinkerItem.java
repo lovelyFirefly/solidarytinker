@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.register;
 
+import com.marth7th.solidarytinker.Items.ChargedBread;
 import com.marth7th.solidarytinker.Items.CrystalBrain;
 import com.marth7th.solidarytinker.Items.ViolaneItem;
 import com.marth7th.solidarytinker.Items.common.FirstAddItem;
@@ -85,6 +86,7 @@ public class SolidarytinkerItem {
     public static final RegistryObject<Item> basePattern = ITEMS.register("basepattern",()-> new Item(INGOT));
     public static final RegistryObject<Item> perception_gem = ITEMS.register("perception_gem",()-> new Item(INGOT));
     public static final RegistryObject<Item> alid_ingot = ITEMS.register("alid_ingot",()-> new Item(INGOT));
+    public static final RegistryObject<Item> charged_bread = ITEMS.register("charged_bread", ChargedBread::new);
     public static final RegistryObject<Item> evilshine_ingot = ITEMS.register("evilshine_ingot",()-> new Item(INGOT));
     public static final RegistryObject<Item> mari_Painting = ITEMS.register(SolidarytinkerBlock.Mari_Painting.getId().getPath(), () -> new BlockItem(SolidarytinkerBlock.Mari_Painting.get(),HIDDEN_PAINT));
     public static final DeferredRegister<PaintingVariant> PAINTING_VARIANTS =
@@ -136,6 +138,7 @@ public class SolidarytinkerItem {
             List.of(),
             List.of(Component.literal("这个贡献者是个sbllk").withStyle(style -> style.withColor(0xfbbeff))
             )));
+
     public static void register(IEventBus bus){
         ITEMS.register(bus);
         OTHER_ITEM.register(bus);

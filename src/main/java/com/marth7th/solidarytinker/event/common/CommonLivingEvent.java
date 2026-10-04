@@ -84,23 +84,28 @@ public class CommonLivingEvent {
 
     @SubscribeEvent
     public static void onInJuredRun(LivingHurtEvent event) {
-        if (event.getEntity() != null) {
-            if (event.getEntity().hasEffect(SolidarytinkerEffects.blade.get())) {
-                var effect = event.getEntity().getEffect(SolidarytinkerEffects.blade.get());
-                if (effect == null) return;
-                int level = effect.getAmplifier() + 1;
-                event.setAmount(event.getAmount() * 1 + (level * 0.15f));
-            }
-            if (event.getEntity().hasEffect(SolidarytinkerEffects.healhysteresis.get())) {
-                var effect = event.getEntity().getEffect(SolidarytinkerEffects.healhysteresis.get());
-                if (effect == null) return;
-                int level = effect.getAmplifier();
-                var scale = 0.2f;
-                if (level > 4) {
-                    scale = 0.4f;
-                }
-                event.setAmount(event.getAmount() * (1 + (level * scale)));
-            }
+        LivingEntity entity = event.getEntity();
+        if (entity == null) return;
+        float baseAmount = event.getAmount();
+        float damageMultiplier = 1.0f;
+
+        var bladeEffect = entity.getEffect(SolidarytinkerEffects.blade.get());
+        if (bladeEffect != null) {
+            int level = bladeEffect.getAmplifier() + 1;
+            float bladeBonus = level * 0.15f;
+            damageMultiplier += bladeBonus;
+        }
+        var healEffect = entity.getEffect(SolidarytinkerEffects.healhysteresis.get());
+        if (healEffect != null) {
+            int level = healEffect.getAmplifier();
+            float scale = (level > 4) ? 0.4f : 0.2f;
+            damageMultiplier *= (1.0f + (level * scale));
+        }
+        if(entity.getPersistentData().getBoolean("solidarytinker:brittle")){
+            damageMultiplier *=1.3f;
+        }
+        if (damageMultiplier != 1.0f) {
+            event.setAmount(baseAmount * damageMultiplier);
         }
     }
 

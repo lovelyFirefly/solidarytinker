@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
 import com.marth7th.solidarytinker.Solidarytinker;
+import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -47,7 +48,7 @@ public class ColdShield extends Modifier implements InventoryTickModifierHook, M
                 int currentShields = getShieldCount(tool);
                 if (currentShields < 2 * modifier.getLevel()) {
                     setShieldCount(tool, Math.min(2*modifier.getLevel(),getShieldCount(tool)+2));
-                    world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GLASS_PLACE, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    world.playSound(null, player.getX(), player.getY(), player.getZ(), SolidarytinkerSound.ice.get(), SoundSource.PLAYERS, 0.3F, 1.0F);
                 }
             }
         }

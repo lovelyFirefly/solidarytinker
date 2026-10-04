@@ -16,6 +16,7 @@ public class Brittle extends BattleModifier {
     @Override
     public float staticdamage(IToolStackView tool, int level, ToolAttackContext context, LivingEntity attacker, LivingEntity livingTarget, float baseDamage, float damage) {
         if (livingTarget != null) {
+            livingTarget.getPersistentData().putBoolean("solidarytinker:brittle",true);
             if (livingTarget.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
                 if(context.isFullyCharged()){
                     int timeleft = livingTarget.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getDuration();

@@ -98,5 +98,15 @@
         "stream": "true"
       }
     ]
+  },
+  "ice": {
+    "category": "voice",
+    "subtitle": "subtitles.solidarytinker.ice",
+    "sounds": [
+      {
+        "name": "solidarytinker:ice",
+        "stream": "true"
+      }
+    ]
   }
 }

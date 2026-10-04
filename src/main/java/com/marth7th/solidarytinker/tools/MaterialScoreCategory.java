@@ -2,7 +2,8 @@ package com.marth7th.solidarytinker.tools;
 
 import com.marth7th.solidarytinker.Plugin.JEIPlugin;
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -14,6 +15,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -25,12 +27,12 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
     public static final ResourceLocation UID = new ResourceLocation(Solidarytinker.MOD_ID, "material_score");
     private final IDrawable background;
     private final IDrawable icon;
-    private final String localizedName;
+    private final Component localizedName;
 
     public MaterialScoreCategory(IGuiHelper guiHelper) {
-        this.background = guiHelper.createBlankDrawable(160, 92);
+        this.background = guiHelper.createBlankDrawable(172, 150);
         this.icon = guiHelper.createDrawableItemStack(new ItemStack(Items.NETHERITE_INGOT));
-        this.localizedName = Component.translatable("jei.solidarytinker.material_score").getString();
+        this.localizedName = Component.translatable("jei.solidarytinker.material_score");
     }
 
     @Override
@@ -40,7 +42,7 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
 
     @Override
     public Component getTitle() {
-        return Component.literal(localizedName);
+        return localizedName;
     }
 
     @Override
@@ -57,7 +59,7 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
     public void setRecipe(IRecipeLayoutBuilder builder, MaterialScoreWrapper wrapper, IFocusGroup focusGroup) {
         List<ItemStack> inputs = wrapper.getInputs();
         if (!inputs.isEmpty()) {
-            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 7, 5).addItemStacks(inputs);
+            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 6, 6).addItemStacks(inputs);
             builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(inputs);
         }
     }
@@ -68,32 +70,91 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         Font font = minecraft.font;
         MaterialScoreEnum m = wrapper.getMaterial();
 
-        font.draw(stack, "§l" + m.getMaterialID(), 28, 6, 0xFF3be1fa);
-        font.draw(stack, "评分: §e" + m.getComprehensiveScore(), 118, 6, 0xFFFFFFFF);
+        font.draw(stack, "§l" + m.getMaterialID(), 28, 8, 0xFF3be1fa);
+        font.draw(stack, "综合评分: §e" + m.getComprehensiveScore(), 105, 8, 0xFFFFFFFF);
+        GuiComponent.fill(stack, 6, 22, 166, 23, 0xFF444444);
 
-        GuiComponent.fill(stack, 6, 18, 154, 19, 0xFF333333);
+        int centerX = 86;
+        int centerY = 88;
+        int radius = 48;
 
-        int startY = 22;
-        int rowHeight = 13;
+        String[] labels = { "免伤", "护盾", "生命恢复", "格挡", "功能性", "免死", "闪避", "穿刺抗", "造价", "生命增加" };
+        int[] values = {
+                m.getDamageReductionScore(),
+                m.getShieldScore(),
+                m.getHealthRegenScore(),
+                m.getBlockScore(),
+                m.getFunctionalityScore(),
+                m.getDeathPreventionScore(),
+                m.getMissScore(),
+                m.getPiercingResistanceScore(),
+                m.getPriceScore(),
+                m.getHealthIncreaseScore()
+        };
 
-        drawStatRow(stack, font, "免伤", m.getDamageReductionScore(), 6, startY, 0xFF55FF55);
-        drawStatRow(stack, font, "护盾", m.getShieldScore(), 6, startY + rowHeight, 0xFF55FFFF);
-        drawStatRow(stack, font, "生命恢复", m.getHealthRegenScore(), 6, startY + rowHeight * 2, 0xFFFF5555);
-        drawStatRow(stack, font, "格挡", m.getBlockScore(), 6, startY + rowHeight * 3, 0xFFFFAA00);
-        drawStatRow(stack, font, "功能性", m.getFunctionalityScore(), 6, startY + rowHeight * 4, 0xFFAAAAAA);
-        drawStatRow(stack, font, "免死分", m.getDeathPreventionScore(), 6, startY + rowHeight * 5, 0xFFFF55FF);
+        int maxVal = 100;
+        int count = labels.length;
 
-        int rightX = 84;
-        drawStatRow(stack, font, "闪避", m.getMissScore(), rightX, startY, 0xFF55FFFF);
-        drawStatRow(stack, font, "穿刺抗", m.getPiercingResistanceScore(), rightX, startY + rowHeight, 0xFFFFAA55);
-        drawStatRow(stack, font, "造价", m.getPriceScore(), rightX, startY + rowHeight * 2, 0xFFFF5555);
-        drawStatRow(stack, font, "生命增加", m.getHealthIncreaseScore(), rightX, startY + rowHeight * 3, 0xFF55FF55);
+        for (int level = 1; level <= 3; level++) {
+            float rFactor = level / 3.0f;
+            drawRadarPolygon(stack, centerX, centerY, radius * rFactor, count, 0xFF333333);
+        }
+
+        for (int i = 0; i < count; i++) {
+            double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
+            int x2 = (int) (centerX + radius * Math.cos(angle));
+            int y2 = (int) (centerY + radius * Math.sin(angle));
+            drawLine(stack, centerX, centerY, x2, y2, 0xFF2B2B2B);
+
+            double labelRadius = radius + 12;
+            int lx = (int) (centerX + labelRadius * Math.cos(angle));
+            int ly = (int) (centerY + labelRadius * Math.sin(angle));
+
+            String label = labels[i];
+            int strWidth = font.width(label);
+            font.draw(stack, label, lx - strWidth / 2f, ly - 4, 0xFFBBBBBB);
+        }
+
+        drawDataPolygonAndPoints(stack, centerX, centerY, radius, values, maxVal, count, 0xFF55FFFF);
     }
 
-    private void drawStatRow(PoseStack stack, Font font, String label, int value, int x, int y, int valColor) {
-        font.draw(stack, label + ":", x, y, 0xFFBBBBBB);
-        String valStr = String.valueOf(value);
-        int valWidth = font.width(valStr);
-        font.draw(stack, valStr, x + 72 - valWidth, y, valColor);
+    private void drawRadarPolygon(PoseStack stack, int cx, int cy, float r, int count, int color) {
+        for (int i = 0; i < count; i++) {
+            double angle1 = -Math.PI / 2 + i * (2 * Math.PI / count);
+            double angle2 = -Math.PI / 2 + (i + 1) * (2 * Math.PI / count);
+            int x1 = (int) (cx + r * Math.cos(angle1));
+            int y1 = (int) (cy + r * Math.sin(angle1));
+            int x2 = (int) (cx + r * Math.cos(angle2));
+            int y2 = (int) (cy + r * Math.sin(angle2));
+            drawLine(stack, x1, y1, x2, y2, color);
+        }
+    }
+
+    private void drawDataPolygonAndPoints(PoseStack stack, int cx, int cy, int radius, int[] values, int maxVal, int count, int borderColor) {
+        int[] px = new int[count];
+        int[] py = new int[count];
+
+        for (int i = 0; i < count; i++) {
+            double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
+            float ratio = Math.min(1.0f, Math.max(0.0f, (float) values[i] / maxVal));
+            px[i] = (int) (cx + radius * ratio * Math.cos(angle));
+            py[i] = (int) (cy + radius * ratio * Math.sin(angle));
+        }
+
+        for (int i = 0; i < count; i++) {
+            int next = (i + 1) % count;
+            drawLine(stack, px[i], py[i], px[next], py[next], borderColor);
+            GuiComponent.fill(stack, px[i] - 1, py[i] - 1, px[i] + 1, py[i] + 1, 0xFFFFFFFF);
+        }
+    }
+
+    private void drawLine(PoseStack stack, int x1, int y1, int x2, int y2, int color) {
+        int steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+        if (steps == 0) return;
+        for (int i = 0; i <= steps; i++) {
+            int x = x1 + (x2 - x1) * i / steps;
+            int y = y1 + (y2 - y1) * i / steps;
+            GuiComponent.fill(stack, x, y, x + 1, y + 1, color);
+        }
     }
 }

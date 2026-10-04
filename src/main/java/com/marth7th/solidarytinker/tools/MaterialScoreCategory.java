@@ -4,6 +4,7 @@ import com.marth7th.solidarytinker.Plugin.JEIPlugin;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Matrix4f;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -20,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.lwjgl.opengl.AMDVertexShaderTessellator;
 
 import java.util.List;
 
@@ -115,7 +117,29 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
             font.draw(stack, label, lx - strWidth / 2f, ly - 4, 0xFFBBBBBB);
         }
 
+        drawFilledPolygon(stack, centerX, centerY, radius, values, maxVal, count, 0x3355FFFF); // 半透明填充（alpha 为 0x33）
         drawDataPolygonAndPoints(stack, centerX, centerY, radius, values, maxVal, count, 0xFF55FFFF);
+    }
+
+    private void drawLine(PoseStack stack, int x1, int y1, int x2, int y2, int color) {
+        Matrix4f matrix = stack.last().pose();
+        BufferBuilder bufferBuilder = Tesselator.getInstance().getBuilder();
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+
+        float a = (float) (color >> 24 & 255) / 255.0F;
+        float r = (float) (color >> 16 & 255) / 255.0F;
+        float g = (float) (color >> 8 & 255) / 255.0F;
+        float b = (float) (color & 255) / 255.0F;
+
+        bufferBuilder.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
+        bufferBuilder.vertex(matrix, x1, y1, 0).color(r, g, b, a).endVertex();
+        bufferBuilder.vertex(matrix, x2, y2, 0).color(r, g, b, a).endVertex();
+        Tesselator.getInstance().end();
+
+        RenderSystem.disableBlend();
     }
 
     private void drawRadarPolygon(PoseStack stack, int cx, int cy, float r, int count, int color) {
@@ -129,6 +153,41 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
             drawLine(stack, x1, y1, x2, y2, color);
         }
     }
+
+
+    private void drawFilledPolygon(PoseStack stack, int cx, int cy, int radius, int[] values, int maxVal, int count, int color) {
+        Matrix4f matrix = stack.last().pose();
+        BufferBuilder bufferBuilder = Tesselator.getInstance().getBuilder();
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+
+        float a = (float) (color >> 24 & 255) / 255.0F;
+        float r = (float) (color >> 16 & 255) / 255.0F;
+        float g = (float) (color >> 8 & 255) / 255.0F;
+        float b = (float) (color & 255) / 255.0F;
+
+        bufferBuilder.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
+        bufferBuilder.vertex(matrix, cx, cy, 0).color(r, g, b, a).endVertex();
+
+        int[] px = new int[count];
+        int[] py = new int[count];
+        for (int i = 0; i < count; i++) {
+            double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
+            float ratio = Math.min(1.0f, Math.max(0.0f, (float) values[i] / maxVal));
+            px[i] = (int) (cx + radius * ratio * Math.cos(angle));
+            py[i] = (int) (cy + radius * ratio * Math.sin(angle));
+            bufferBuilder.vertex(matrix, px[i], py[i], 0).color(r, g, b, a).endVertex();
+        }
+        double angle0 = -Math.PI / 2;
+        float ratio0 = Math.min(1.0f, Math.max(0.0f, (float) values[0] / maxVal));
+        bufferBuilder.vertex(matrix, (int)(cx + radius * ratio0 * Math.cos(angle0)), (int)(cy + radius * ratio0 * Math.sin(angle0)), 0).color(r, g, b, a).endVertex();
+
+        Tesselator.getInstance().end();
+        RenderSystem.disableBlend();
+    }
+
 
     private void drawDataPolygonAndPoints(PoseStack stack, int cx, int cy, int radius, int[] values, int maxVal, int count, int borderColor) {
         int[] px = new int[count];
@@ -145,16 +204,6 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
             int next = (i + 1) % count;
             drawLine(stack, px[i], py[i], px[next], py[next], borderColor);
             GuiComponent.fill(stack, px[i] - 1, py[i] - 1, px[i] + 1, py[i] + 1, 0xFFFFFFFF);
-        }
-    }
-
-    private void drawLine(PoseStack stack, int x1, int y1, int x2, int y2, int color) {
-        int steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
-        if (steps == 0) return;
-        for (int i = 0; i <= steps; i++) {
-            int x = x1 + (x2 - x1) * i / steps;
-            int y = y1 + (y2 - y1) * i / steps;
-            GuiComponent.fill(stack, x, y, x + 1, y + 1, color);
         }
     }
 }

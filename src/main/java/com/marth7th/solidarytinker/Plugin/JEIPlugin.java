@@ -4,7 +4,6 @@ import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.register.SolidarytinkerItem;
 import com.marth7th.solidarytinker.tools.MaterialScoreCategory;
 import com.marth7th.solidarytinker.tools.MaterialScoreEnum;
-import com.marth7th.solidarytinker.tools.MaterialScoreRecipe;
 import com.marth7th.solidarytinker.tools.MaterialScoreWrapper;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelCategory;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelRecipe;
@@ -16,10 +15,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.tables.TinkerTables;
 

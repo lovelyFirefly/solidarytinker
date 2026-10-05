@@ -13,7 +13,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
@@ -22,9 +21,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import org.lwjgl.opengl.AMDVertexShaderTessellator;
 import slimeknights.tconstruct.library.utils.Util;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapper> {
@@ -74,16 +73,20 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         Font font = minecraft.font;
         MaterialScoreEnum m = wrapper.getMaterial();
 
+        // 1. 材料名稱
         font.draw(stack, Component.translatable(Util.makeTranslationKey("material", new ResourceLocation(wrapper.getMaterial().getMaterialID()))), 28, 8, 0xFF55faa0);
-        font.draw(stack, "综合评分: " + m.getComprehensiveScore(), 105, 8, 0xa7a7fa);
-        GuiComponent.fill(stack, 6, 22, 166, 23, 0xFF444444);
+
+        font.draw(stack, "综合评分: " + m.getComprehensiveScore(), 28, 20, 0xa7a7fa);
+        font.draw(stack, "造价: " + m.getPriceScore(), 115, 20, 0xffa7a7);
+
+        GuiComponent.fill(stack, 6, 32, 166, 33, 0xFF444444);
 
         int centerX = 86;
-        int centerY = 88;
-        int radius = 48;
+        int centerY = 96;
+        int radius = 44;
 
-        String[] labels = { "免伤", "护盾", "生命恢复", "格挡", "功能性", "免死", "闪避", "穿刺抗性", "造价", "生命增加" };
-        int[] values = {
+        String[] allLabels = { "免伤", "护盾", "生命恢复", "格挡", "功能性", "免死", "闪避", "穿刺抗性", "生命增加" };
+        int[] allValues = {
                 m.getDamageReductionScore(),
                 m.getShieldScore(),
                 m.getHealthRegenScore(),
@@ -92,9 +95,24 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
                 m.getDeathPreventionScore(),
                 m.getMissScore(),
                 m.getPiercingResistanceScore(),
-                m.getPriceScore(),
                 m.getHealthIncreaseScore()
         };
+
+        List<String> labelList = new ArrayList<>();
+        List<Integer> valueList = new ArrayList<>();
+
+        for (int i = 0; i < allLabels.length; i++) {
+            String label = allLabels[i];
+            int val = allValues[i];
+
+            if (label.equals("免伤") || label.equals("穿刺抗性") || label.equals("功能性") || val > 0) {
+                labelList.add(label);
+                valueList.add(val);
+            }
+        }
+
+        String[] labels = labelList.toArray(new String[0]);
+        int[] values = valueList.stream().mapToInt(i -> i).toArray();
 
         int maxVal = 100;
         int count = labels.length;
@@ -110,13 +128,22 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
             int y2 = (int) (centerY + radius * Math.sin(angle));
             drawLine(stack, centerX, centerY, x2, y2, 0xFF2B2B2B);
 
-            double labelRadius = radius + 12;
+            double labelRadius = radius + 14; // 稍微拉開一點距離給數值空間
             int lx = (int) (centerX + labelRadius * Math.cos(angle));
             int ly = (int) (centerY + labelRadius * Math.sin(angle));
 
-            String label = labels[i];
-            int strWidth = font.width(label);
-            font.draw(stack, label, lx - strWidth / 2f, ly - 4, 0xFF37a296);
+            // 組合文字：名稱 + 數值（例如：免伤: 120）
+            String labelText = labels[i] + ": " + values[i];
+
+            // 使用 Matrix 縮小字體 (例如縮放到 0.8 倍)
+            stack.pushPose();
+            stack.translate(lx, ly, 0);
+            stack.scale(0.8f, 0.8f, 1.0f);
+
+            int strWidth = font.width(labelText);
+            font.draw(stack, labelText, -strWidth / 2f, -4, 0xFF37a296);
+
+            stack.popPose();
         }
 
         drawFilledPolygon(stack, centerX, centerY, radius, values, maxVal, count, 0x3355FFFF);
@@ -156,7 +183,6 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         }
     }
 
-
     private void drawFilledPolygon(PoseStack stack, int cx, int cy, int radius, int[] values, int maxVal, int count, int color) {
         Matrix4f matrix = stack.last().pose();
         BufferBuilder bufferBuilder = Tesselator.getInstance().getBuilder();
@@ -165,12 +191,13 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
 
+        bufferBuilder.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
+
         float a = (float) (color >> 24 & 255) / 255.0F;
         float r = (float) (color >> 16 & 255) / 255.0F;
         float g = (float) (color >> 8 & 255) / 255.0F;
         float b = (float) (color & 255) / 255.0F;
 
-        bufferBuilder.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
         bufferBuilder.vertex(matrix, cx, cy, 0).color(r, g, b, a).endVertex();
 
         int[] px = new int[count];
@@ -178,36 +205,30 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
 
-            float rawRatio = (float) values[i] / maxVal;
-            float ratio = Math.min(1.0f, Math.max(0.08f, rawRatio));
+            float ratio = Math.max(0.0f, (float) values[i] / maxVal);
 
             px[i] = (int) (cx + radius * ratio * Math.cos(angle));
             py[i] = (int) (cy + radius * ratio * Math.sin(angle));
             bufferBuilder.vertex(matrix, px[i], py[i], 0).color(r, g, b, a).endVertex();
         }
+
         double angle0 = -Math.PI / 2;
-        float rawRatio0 = (float) values[0] / maxVal;
-        float ratio0 = Math.min(1.0f, Math.max(0.08f, rawRatio0));
+        float ratio0 = Math.max(0.0f, (float) values[0] / maxVal);
         bufferBuilder.vertex(matrix, (int)(cx + radius * ratio0 * Math.cos(angle0)), (int)(cy + radius * ratio0 * Math.sin(angle0)), 0).color(r, g, b, a).endVertex();
 
         Tesselator.getInstance().end();
         RenderSystem.disableBlend();
     }
 
-
     private void drawDataPolygonAndPoints(PoseStack stack, int cx, int cy, int radius, int[] values, int maxVal, int count, int borderColor) {
         int[] px = new int[count];
         int[] py = new int[count];
-
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
-            float rawRatio = (float) values[i] / maxVal;
-            float ratio = Math.min(1.0f, Math.max(0.08f, rawRatio));
-
+            float ratio = Math.max(0.0f, (float) values[i] / maxVal);
             px[i] = (int) (cx + radius * ratio * Math.cos(angle));
             py[i] = (int) (cy + radius * ratio * Math.sin(angle));
         }
-
         for (int i = 0; i < count; i++) {
             int next = (i + 1) % count;
             drawLine(stack, px[i], py[i], px[next], py[next], borderColor);

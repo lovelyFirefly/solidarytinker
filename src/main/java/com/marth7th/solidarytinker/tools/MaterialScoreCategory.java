@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiComponent;
@@ -22,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.lwjgl.opengl.AMDVertexShaderTessellator;
+import slimeknights.tconstruct.library.utils.Util;
 
 import java.util.List;
 
@@ -72,15 +74,15 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         Font font = minecraft.font;
         MaterialScoreEnum m = wrapper.getMaterial();
 
-        font.draw(stack, "§l" + m.getMaterialID(), 28, 8, 0xFF3be1fa);
-        font.draw(stack, "综合评分: §e" + m.getComprehensiveScore(), 105, 8, 0xFFFFFFFF);
+        font.draw(stack, Component.translatable(Util.makeTranslationKey("material", new ResourceLocation(wrapper.getMaterial().getMaterialID()))), 28, 8, 0xFF55faa0);
+        font.draw(stack, "综合评分: " + m.getComprehensiveScore(), 105, 8, 0xa7a7fa);
         GuiComponent.fill(stack, 6, 22, 166, 23, 0xFF444444);
 
         int centerX = 86;
         int centerY = 88;
         int radius = 48;
 
-        String[] labels = { "免伤", "护盾", "生命恢复", "格挡", "功能性", "免死", "闪避", "穿刺抗", "造价", "生命增加" };
+        String[] labels = { "免伤", "护盾", "生命恢复", "格挡", "功能性", "免死", "闪避", "穿刺抗性", "造价", "生命增加" };
         int[] values = {
                 m.getDamageReductionScore(),
                 m.getShieldScore(),
@@ -114,10 +116,10 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
 
             String label = labels[i];
             int strWidth = font.width(label);
-            font.draw(stack, label, lx - strWidth / 2f, ly - 4, 0xFFBBBBBB);
+            font.draw(stack, label, lx - strWidth / 2f, ly - 4, 0xFF37a296);
         }
 
-        drawFilledPolygon(stack, centerX, centerY, radius, values, maxVal, count, 0x3355FFFF); // 半透明填充（alpha 为 0x33）
+        drawFilledPolygon(stack, centerX, centerY, radius, values, maxVal, count, 0x3355FFFF);
         drawDataPolygonAndPoints(stack, centerX, centerY, radius, values, maxVal, count, 0xFF55FFFF);
     }
 
@@ -175,13 +177,17 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         int[] py = new int[count];
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
-            float ratio = Math.min(1.0f, Math.max(0.0f, (float) values[i] / maxVal));
+
+            float rawRatio = (float) values[i] / maxVal;
+            float ratio = Math.min(1.0f, Math.max(0.08f, rawRatio));
+
             px[i] = (int) (cx + radius * ratio * Math.cos(angle));
             py[i] = (int) (cy + radius * ratio * Math.sin(angle));
             bufferBuilder.vertex(matrix, px[i], py[i], 0).color(r, g, b, a).endVertex();
         }
         double angle0 = -Math.PI / 2;
-        float ratio0 = Math.min(1.0f, Math.max(0.0f, (float) values[0] / maxVal));
+        float rawRatio0 = (float) values[0] / maxVal;
+        float ratio0 = Math.min(1.0f, Math.max(0.08f, rawRatio0));
         bufferBuilder.vertex(matrix, (int)(cx + radius * ratio0 * Math.cos(angle0)), (int)(cy + radius * ratio0 * Math.sin(angle0)), 0).color(r, g, b, a).endVertex();
 
         Tesselator.getInstance().end();
@@ -195,7 +201,9 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
 
         for (int i = 0; i < count; i++) {
             double angle = -Math.PI / 2 + i * (2 * Math.PI / count);
-            float ratio = Math.min(1.0f, Math.max(0.0f, (float) values[i] / maxVal));
+            float rawRatio = (float) values[i] / maxVal;
+            float ratio = Math.min(1.0f, Math.max(0.08f, rawRatio));
+
             px[i] = (int) (cx + radius * ratio * Math.cos(angle));
             py[i] = (int) (cy + radius * ratio * Math.sin(angle));
         }
@@ -203,7 +211,9 @@ public class MaterialScoreCategory implements IRecipeCategory<MaterialScoreWrapp
         for (int i = 0; i < count; i++) {
             int next = (i + 1) % count;
             drawLine(stack, px[i], py[i], px[next], py[next], borderColor);
-            GuiComponent.fill(stack, px[i] - 1, py[i] - 1, px[i] + 1, py[i] + 1, 0xFFFFFFFF);
+            if (values[i] > 0) {
+                GuiComponent.fill(stack, px[i] - 1, py[i] - 1, px[i] + 1, py[i] + 1, 0xFFFFFFFF);
+            }
         }
     }
 }

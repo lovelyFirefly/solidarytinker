@@ -21,6 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
+import slimeknights.tconstruct.tables.TinkerTables;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,15 +66,8 @@ public class JEIPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(SolidarytinkerItem.soulge.get()), SOULGE_FUEL_TYPE);
-
-        for (MaterialScoreEnum m : MaterialScoreEnum.values()) {
-            ResourceLocation itemLoc = new ResourceLocation(m.getMaterialID());
-            if (ForgeRegistries.ITEMS.containsKey(itemLoc)) {
-                Item item = ForgeRegistries.ITEMS.getValue(itemLoc);
-                if (item != null && item != Items.AIR) {
-                    registration.addRecipeCatalyst(new ItemStack(item), MATERIAL_SCORE_TYPE);
-                }
-            }
-        }
+        registration.addRecipeCatalyst(new ItemStack(TinkerTables.tinkerStation.get()),MATERIAL_SCORE_TYPE );
+        registration.addRecipeCatalyst(new ItemStack(TinkerTables.tinkersAnvil.get()), MATERIAL_SCORE_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(TinkerTables.scorchedAnvil.get()),MATERIAL_SCORE_TYPE);
     }
 }

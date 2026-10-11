@@ -95,6 +95,15 @@ public class CommonLivingEvent {
             float bladeBonus = level * 0.15f;
             damageMultiplier += bladeBonus;
         }
+        var injuredEffect = entity.getEffect(SolidarytinkerEffects.seriously_injured.get());
+        if (injuredEffect != null) {
+            int level = injuredEffect.getAmplifier() + 1;
+            float bladeBonus = level * 0.15f;
+            if(level>4){
+                bladeBonus*=2f;
+            }
+            damageMultiplier += bladeBonus;
+        }
         var healEffect = entity.getEffect(SolidarytinkerEffects.healhysteresis.get());
         if (healEffect != null) {
             int level = healEffect.getAmplifier();

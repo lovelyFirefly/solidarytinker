@@ -57,7 +57,7 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
                             continue;
                         if (stagnationCD > 0) continue;
                         this.entityData.set(DATA_HEALTH_ID, Mth.clamp(1, 0.0F, this.getMaxHealth()));
-                        AbsoluteJustice.setHoshinoStagnationWaitTime(view, 369);
+                        AbsoluteJustice.setHoshinoStagnationWaitTime(view, 120);
                         AbsoluteJustice.setHoshinoStagnationTime(player, 20);
                         ci.cancel();
                         break;

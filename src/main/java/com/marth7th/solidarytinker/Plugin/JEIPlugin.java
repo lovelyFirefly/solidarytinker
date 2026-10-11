@@ -2,9 +2,6 @@ package com.marth7th.solidarytinker.Plugin;
 
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.register.SolidarytinkerItem;
-import com.marth7th.solidarytinker.tools.MaterialScoreCategory;
-import com.marth7th.solidarytinker.tools.MaterialScoreEnum;
-import com.marth7th.solidarytinker.tools.MaterialScoreWrapper;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelCategory;
 import com.marth7th.solidarytinker.tools.SoulgeSingle.SoulgeFuelRecipe;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeFuel;
@@ -17,7 +14,6 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
-import slimeknights.tconstruct.tables.TinkerTables;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,13 +29,10 @@ public class JEIPlugin implements IModPlugin {
     public static RecipeType<SoulgeFuelRecipe> SOULGE_FUEL_TYPE =
             new RecipeType<>(SoulgeFuelCategory.UID, SoulgeFuelRecipe.class);
 
-    public static RecipeType<MaterialScoreWrapper> MATERIAL_SCORE_TYPE =
-            new RecipeType<>(MaterialScoreCategory.UID, MaterialScoreWrapper.class);
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new SoulgeFuelCategory(registration.getJeiHelpers().getGuiHelper()));
-        registration.addRecipeCategories(new MaterialScoreCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
     @Override
@@ -52,18 +45,10 @@ public class JEIPlugin implements IModPlugin {
         }
         registration.addRecipes(SOULGE_FUEL_TYPE, fuels);
 
-        List<MaterialScoreWrapper> wrappers = new ArrayList<>();
-        for (MaterialScoreEnum material : MaterialScoreEnum.values()) {
-            wrappers.add(new MaterialScoreWrapper(material));
-        }
-        registration.addRecipes(MATERIAL_SCORE_TYPE, wrappers);
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(SolidarytinkerItem.soulge.get()), SOULGE_FUEL_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(TinkerTables.tinkerStation.get()),MATERIAL_SCORE_TYPE );
-        registration.addRecipeCatalyst(new ItemStack(TinkerTables.tinkersAnvil.get()), MATERIAL_SCORE_TYPE);
-        registration.addRecipeCatalyst(new ItemStack(TinkerTables.scorchedAnvil.get()),MATERIAL_SCORE_TYPE);
     }
 }

@@ -56,7 +56,7 @@ public class HealHalo extends Modifier implements InventoryTickModifierHook , At
         var attModifier=new AttributeModifier(
                 MathUtil.UUIDFromSlot(slot,this.getId()),
                 "玛丽额外血量",
-                100 * modifier.getLevel(),
+                150 * modifier.getLevel(),
                 AttributeModifier.Operation.ADDITION
         );
         consumer.accept(Attributes.MAX_HEALTH,attModifier);

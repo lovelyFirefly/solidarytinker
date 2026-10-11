@@ -202,7 +202,7 @@
 
   "modifier.solidarytinker.deepoceanecho": "深海的回声",
   "modifier.solidarytinker.deepoceanecho.description": "基于(最大生命值的30% * 护甲值的60% + 总经验点数的10000分之1[这个至少为1])获得回声点数,回声点数 * 0.5 * 词条等级将会转化为你的实际伤害。你不再对玩家造成基础伤害",
-  "modifier.solidarytinker.deepoceanecho.flavor": "你听到了吗",
+  "modifier.solidarytinker.deepoceanecho.flavor": "听见你说",
 
   "modifier.solidarytinker.deepoceanprotect": "深海之护",
   "modifier.solidarytinker.deepoceanprotect.description": "\n•受到的伤害不会超过最大生命的10%\n•完全免疫魔法/爆炸/反伤/窒息类伤害",
@@ -347,7 +347,7 @@
   "modifier.solidarytinker.sandbless.flavor": "天命者",
 
   "modifier.solidarytinker.absolutejustice": "绝对正义",
-  "modifier.solidarytinker.absolutejustice.description": "•无源伤害对你造成的实际伤害降低99%\n•受伤跌入20%血/受到致命伤害会进入持续20秒的凝滞状态,期间不会损失血量也不会恢复血量,凝滞状态结束时会恢复满血量\n•凝滞cd为369秒",
+  "modifier.solidarytinker.absolutejustice.description": "•无源伤害对你不造成伤害\n•受伤跌入20%血/受到致命伤害会进入持续20秒的凝滞状态,期间不会损失血量也不会恢复血量,凝滞状态结束时会恢复满血量\n•凝滞cd为120秒",
   "modifier.solidarytinker.absolutejustice.flavor": "还有第二关",
 
   "modifier.solidarytinker.tacticsprotect": "战术防御",
@@ -554,7 +554,7 @@
 
   "modifier.solidarytinker.healhalo": "治愈光环",
   "modifier.solidarytinker.healhalo.flavor": "队友呢队友呢",
-  "modifier.solidarytinker.healhalo.description":"•增加100点最大生命\n•每隔1.5秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的4% * 全身词条等级的最大生命,玩家受到的该治疗效果为友好生物的双倍.\n•玩家本体受到所有治疗效果提升50%\n•诅咒层和诅咒药水效果对你无影响.免疫反胃,失明,漂浮和缓慢",
+  "modifier.solidarytinker.healhalo.description":"•增加150点最大生命\n•每隔1.5秒会范围性治愈周围半径6格内所有友好生物(动物,村民,猫)和玩家,数值为你的4% * 全身词条等级的最大生命,玩家受到的该治疗效果为友好生物的双倍.\n•玩家本体受到所有治疗效果提升50%\n•诅咒层和诅咒药水效果对你无影响.免疫反胃,失明,漂浮和缓慢",
 
   "modifier.solidarytinker.liberation": "超度者",
   "modifier.solidarytinker.liberation.flavor": "下地狱去吧",

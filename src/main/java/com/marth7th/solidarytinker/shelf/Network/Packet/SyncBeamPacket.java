@@ -14,8 +14,10 @@ public class SyncBeamPacket {
     private final Vec3 startPos;
     private final Vec3 endPos;
     private final int red, green, blue;
+    private final boolean isMainHand; // 新增字段
 
-    public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue) {
+    // 构造函数增加参数
+    public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue, boolean isMainHand) {
         this.attackerUuid = attackerUuid;
         this.targetUuid = targetUuid;
         this.startPos = startPos;
@@ -23,6 +25,7 @@ public class SyncBeamPacket {
         this.red = red;
         this.green = green;
         this.blue = blue;
+        this.isMainHand = isMainHand;
     }
 
     public SyncBeamPacket(FriendlyByteBuf buf) {
@@ -33,6 +36,7 @@ public class SyncBeamPacket {
         this.red = buf.readInt();
         this.green = buf.readInt();
         this.blue = buf.readInt();
+        this.isMainHand = buf.readBoolean(); // 读取 boolean
     }
 
     public static void encode(SyncBeamPacket msg, FriendlyByteBuf buf) {
@@ -47,6 +51,7 @@ public class SyncBeamPacket {
         buf.writeInt(msg.red);
         buf.writeInt(msg.green);
         buf.writeInt(msg.blue);
+        buf.writeBoolean(msg.isMainHand);
     }
 
     public static SyncBeamPacket decode(FriendlyByteBuf buf) {
@@ -54,7 +59,15 @@ public class SyncBeamPacket {
     }
 
     public static void handle(SyncBeamPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> ClientBeamRenderer.updateBeam(msg.attackerUuid, msg.targetUuid, msg.startPos, msg.endPos, msg.red, msg.green, msg.blue));
+        ctx.get().enqueueWork(() -> ClientBeamRenderer.updateBeam(
+                msg.attackerUuid, msg.targetUuid, msg.startPos, msg.endPos,
+                msg.red, msg.green, msg.blue, msg.isMainHand
+        ));
         ctx.get().setPacketHandled(true);
+    }
+
+    // 提供 Getter 方法
+    public boolean isMainHand() {
+        return isMainHand;
     }
 }

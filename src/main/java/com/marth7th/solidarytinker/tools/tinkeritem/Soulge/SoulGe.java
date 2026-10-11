@@ -254,7 +254,10 @@ public class SoulGe extends ModifiableItem {
                         r = 100; g = 200; b = 255;
                     }
                     UUID targetUuid = pointedEntity.getUUID();
-                    STChannel.sendToTrackingAndSelf(new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b), serverPlayer);
+                    STChannel.sendToTrackingAndSelf(
+                            new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b, isMainHand),
+                            serverPlayer
+                    );
                 }
             } else {
                 int r = 100, g = 200, b = 255;
@@ -269,7 +272,10 @@ public class SoulGe extends ModifiableItem {
                         }
                         Vec3 endPos = mob.position().add(0, mob.getBbHeight() * 0.5, 0);
                         UUID targetUuid = mob.getUUID();
-                        STChannel.sendToTrackingAndSelf(new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b), serverPlayer);
+                        STChannel.sendToTrackingAndSelf(
+                                new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b, isMainHand),
+                                serverPlayer
+                        );
                     }
                 }
             }

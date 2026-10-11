@@ -19,10 +19,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.opengl.GL14;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Mod.EventBusSubscriber(value = Dist.CLIENT)
 public class ClientBeamRenderer {
@@ -37,15 +35,15 @@ public class ClientBeamRenderer {
                     .setShaderState(new RenderStateShard.ShaderStateShard(GameRenderer::getPositionColorShader))
                     .setTransparencyState(new RenderStateShard.TransparencyStateShard("translucent_transparency",
                             () -> {
-                                RenderSystem.enableBlend();
-                                RenderSystem.blendFuncSeparate(
+                                com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+                                com.mojang.blaze3d.systems.RenderSystem.blendFuncSeparate(
                                         GL14.GL_SRC_ALPHA, GL14.GL_ONE_MINUS_SRC_ALPHA,
                                         GL14.GL_ONE, GL14.GL_ONE_MINUS_SRC_ALPHA
                                 );
                             },
                             () -> {
-                                RenderSystem.disableBlend();
-                                RenderSystem.defaultBlendFunc();
+                                com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+                                com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
                             }
                     ))
                     .setCullState(new RenderStateShard.CullStateShard(false))
@@ -53,10 +51,22 @@ public class ClientBeamRenderer {
                     .createCompositeState(false)
     );
 
-    private static final List<BeamData> ACTIVE_BEAMS = new ArrayList<>();
+    private static final Map<BeamKey, BeamData> ACTIVE_BEAMS = new ConcurrentHashMap<>();
 
-    public static void addBeam(Vec3 start, Vec3 end, int r, int g, int b) {
-        ACTIVE_BEAMS.add(new BeamData(start, end, r, g, b, 4));
+    public static void updateBeam(UUID attackerUuid, UUID targetUuid, Vec3 start, Vec3 end, int r, int g, int b) {
+        BeamKey key = new BeamKey(attackerUuid, targetUuid);
+        BeamData beam = ACTIVE_BEAMS.get(key);
+        long currentTime = System.currentTimeMillis();
+        if (beam == null) {
+            ACTIVE_BEAMS.put(key, new BeamData(start, end, r, g, b, currentTime));
+        } else {
+            beam.start = start;
+            beam.end = end;
+            beam.r = r;
+            beam.g = g;
+            beam.b = b;
+            beam.lastUpdateTime = currentTime; // 刷新最后更新时间
+        }
     }
 
     @SubscribeEvent
@@ -78,14 +88,35 @@ public class ClientBeamRenderer {
             poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
 
             Matrix4f matrix = poseStack.last().pose();
+            long currentTime = System.currentTimeMillis();
 
-            Iterator<BeamData> iterator = ACTIVE_BEAMS.iterator();
+            Iterator<Map.Entry<BeamKey, BeamData>> iterator = ACTIVE_BEAMS.entrySet().iterator();
             while (iterator.hasNext()) {
-                BeamData beam = iterator.next();
-                renderCylinderBeam(buffer, matrix, beam.start, beam.end, beam.r, beam.g, beam.b);
-                beam.ticksLeft--;
-                if (beam.ticksLeft <= 0) {
-                    iterator.remove();
+                Map.Entry<BeamKey, BeamData> entry = iterator.next();
+                BeamData beam = entry.getValue();
+
+                // 计算距离上次收到服务端包过去了多少毫秒
+                long elapsed = currentTime - beam.lastUpdateTime;
+
+                // 规定：如果超过 100 毫秒（约 2 个 tick）没收到新包，开始进行持续 300 毫秒（约 6 ticks）的渐隐淡出
+                long fadeDuration = 300;
+                if (elapsed > 100) {
+                    long fadeElapsed = elapsed - 100;
+                    if (fadeElapsed >= fadeDuration) {
+                        iterator.remove(); // 超过淡出时间，彻底移除
+                        continue;
+                    } else {
+                        // 修复：补全了减号和乘号，线性计算透明度 (从 180 渐变到 0)
+                        float progress = 1.0f - ((float) fadeElapsed / fadeDuration);
+                        int currentAlpha = (int) (180 * progress);
+
+                        if (currentAlpha > 0) {
+                            renderCylinderBeam(buffer, matrix, beam.start, beam.end, beam.r, beam.g, beam.b, currentAlpha);
+                        }
+                    }
+                } else {
+                    // 正常状态：保持全满透明度渲染
+                    renderCylinderBeam(buffer, matrix, beam.start, beam.end, beam.r, beam.g, beam.b, 180);
                 }
             }
 
@@ -94,7 +125,7 @@ public class ClientBeamRenderer {
         }
     }
 
-    private static void renderCylinderBeam(VertexConsumer buffer, Matrix4f matrix, Vec3 start, Vec3 end, int r, int g, int b) {
+    private static void renderCylinderBeam(VertexConsumer buffer, Matrix4f matrix, Vec3 start, Vec3 end, int r, int g, int b, int alpha) {
         Vec3 dir = end.subtract(start);
         double length = dir.length();
         if (length < 0.0001) return;
@@ -106,9 +137,9 @@ public class ClientBeamRenderer {
 
         double radius = 0.035;
         int sides = 6;
-        int alpha = 180;
 
         for (int i = 0; i < sides; i++) {
+            // 修复：补全了 * 2 乘法符号
             double angle1 = (i / (double) sides) * Math.PI * 2;
             double angle2 = ((i + 1) / (double) sides) * Math.PI * 2;
 
@@ -127,18 +158,20 @@ public class ClientBeamRenderer {
         }
     }
 
+    private record BeamKey(UUID attackerUuid, UUID targetUuid) {}
+
     private static class BeamData {
         Vec3 start, end;
         int r, g, b;
-        int ticksLeft;
+        long lastUpdateTime;
 
-        public BeamData(Vec3 start, Vec3 end, int r, int g, int b, int ticksLeft) {
+        public BeamData(Vec3 start, Vec3 end, int r, int g, int b, long lastUpdateTime) {
             this.start = start;
             this.end = end;
             this.r = r;
             this.g = g;
             this.b = b;
-            this.ticksLeft = ticksLeft;
+            this.lastUpdateTime = lastUpdateTime;
         }
     }
 }

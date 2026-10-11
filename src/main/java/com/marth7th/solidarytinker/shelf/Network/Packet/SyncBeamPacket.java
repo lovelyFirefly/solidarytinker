@@ -5,14 +5,19 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.util.UUID;
 import java.util.function.Supplier;
 
 public class SyncBeamPacket {
+    private final UUID attackerUuid;
+    private final UUID targetUuid;
     private final Vec3 startPos;
     private final Vec3 endPos;
     private final int red, green, blue;
 
-    public SyncBeamPacket(Vec3 startPos, Vec3 endPos, int red, int green, int blue) {
+    public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue) {
+        this.attackerUuid = attackerUuid;
+        this.targetUuid = targetUuid;
         this.startPos = startPos;
         this.endPos = endPos;
         this.red = red;
@@ -21,6 +26,8 @@ public class SyncBeamPacket {
     }
 
     public SyncBeamPacket(FriendlyByteBuf buf) {
+        this.attackerUuid = buf.readUUID();
+        this.targetUuid = buf.readUUID();
         this.startPos = new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble());
         this.endPos = new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble());
         this.red = buf.readInt();
@@ -29,6 +36,8 @@ public class SyncBeamPacket {
     }
 
     public static void encode(SyncBeamPacket msg, FriendlyByteBuf buf) {
+        buf.writeUUID(msg.attackerUuid);
+        buf.writeUUID(msg.targetUuid);
         buf.writeDouble(msg.startPos.x);
         buf.writeDouble(msg.startPos.y);
         buf.writeDouble(msg.startPos.z);
@@ -45,9 +54,7 @@ public class SyncBeamPacket {
     }
 
     public static void handle(SyncBeamPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
-            ClientBeamRenderer.addBeam(msg.startPos, msg.endPos, msg.red, msg.green, msg.blue);
-        });
+        ctx.get().enqueueWork(() -> ClientBeamRenderer.updateBeam(msg.attackerUuid, msg.targetUuid, msg.startPos, msg.endPos, msg.red, msg.green, msg.blue));
         ctx.get().setPacketHandled(true);
     }
 }

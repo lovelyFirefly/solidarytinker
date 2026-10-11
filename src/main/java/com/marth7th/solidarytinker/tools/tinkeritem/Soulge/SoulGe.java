@@ -5,14 +5,11 @@ import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
-import com.marth7th.solidarytinker.shelf.Network.Packet.SoulGeAttackPacket;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SyncBeamPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -21,6 +18,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -217,13 +215,12 @@ public class SoulGe extends ModifiableItem {
         view.getPersistentData().putInt(TEMPERATURE_COOLDOWN_TICK, tick);
     }
 
-
     @Override
     public void onUseTick(@NotNull Level pLevel, @NotNull LivingEntity attacker, @NotNull ItemStack stack, int timeLeft) {
         IToolStackView tool = ToolStack.from(stack);
         var level = attacker.getLevel();
 
-        if(!attacker.isAlive()) return;
+        if (!attacker.isAlive()) return;
 
         int dist = Math.round(tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE));
         int attackFrequency = getAttackFrequency(tool);
@@ -235,7 +232,14 @@ public class SoulGe extends ModifiableItem {
         if (!level.isClientSide() && attacker instanceof ServerPlayer serverPlayer) {
             Vec3 eyePos = serverPlayer.getEyePosition(1.0F);
             Vec3 look = serverPlayer.getViewVector(1.0F);
-            Vec3 startPos = eyePos.add(look.scale(0.3)).subtract(0, 0.2, 0);
+            Vec3 right = new Vec3(0, 1, 0).cross(look).normalize();
+            boolean isMainHand = (serverPlayer.getMainHandItem() == stack);
+
+            double sideOffset = isMainHand ? -0.25 : 0.25;
+            Vec3 startPos = eyePos
+                    .add(look.scale(0.35))
+                    .add(right.scale(sideOffset))
+                    .add(0, 0.05, 0);
 
             if (isSingleMode(tool)) {
                 if (pointedEntity != null && pointedEntity.isAlive()) {
@@ -249,7 +253,8 @@ public class SoulGe extends ModifiableItem {
                     } else {
                         r = 100; g = 200; b = 255;
                     }
-                    STChannel.sendToTrackingAndSelf(new SyncBeamPacket(startPos, endPos, r, g, b), serverPlayer);
+                    UUID targetUuid = pointedEntity.getUUID();
+                    STChannel.sendToTrackingAndSelf(new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b), serverPlayer);
                 }
             } else {
                 int r = 100, g = 200, b = 255;
@@ -258,13 +263,13 @@ public class SoulGe extends ModifiableItem {
                 var z = serverPlayer.getZ();
                 List<Mob> mobList = level.getEntitiesOfClass(Mob.class, new AABB(x + dist, y + dist, z + dist, x - dist, y - dist, z - dist));
                 for (Mob mob : mobList) {
-                    // 使用 TargetTracker 替代 NBT 检查
                     if (TargetTracker.isTargeted(mob.getUUID()) && mob.isAlive()) {
                         if (isBlockedByBlock(serverPlayer, mob) && tool.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) < 1) {
                             continue;
                         }
                         Vec3 endPos = mob.position().add(0, mob.getBbHeight() * 0.5, 0);
-                        STChannel.sendToTrackingAndSelf(new SyncBeamPacket(startPos, endPos, r, g, b), serverPlayer);
+                        UUID targetUuid = mob.getUUID();
+                        STChannel.sendToTrackingAndSelf(new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b), serverPlayer);
                     }
                 }
             }
@@ -285,7 +290,7 @@ public class SoulGe extends ModifiableItem {
             }
         } else {
             if (pointedEntity != null && pointedEntity.isAlive()) {
-                if(!isBlockedByBlock(attacker,pointedEntity) || tool.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) > 0){
+                if (!isBlockedByBlock(attacker, pointedEntity) || tool.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) > 0) {
                     UUID mobUuid = pointedEntity.getUUID();
                     int targetedTimes = TargetTracker.getTargetedTimes(mobUuid);
                     if (targetedTimes < exertTimes * 3) {
@@ -298,7 +303,6 @@ public class SoulGe extends ModifiableItem {
             }
         }
     }
-
     public LivingEntity getPointedEntity(LivingEntity attacker, Level level, int dist) {
         Vec3 playerEyePosition = attacker.getEyePosition(1F);
         Vec3 playerLook = attacker.getViewVector(1F);
@@ -334,6 +338,7 @@ public class SoulGe extends ModifiableItem {
 
     public void attackMultipleTargets(LivingEntity livingEntity, IToolStackView view, int dist) {
         float killThreshold = view.getStats().get(SolidarytinkerToolstats.KILLTHRESHOLD);
+
         var x = livingEntity.getX();
         var y = livingEntity.getY();
         var z = livingEntity.getZ();
@@ -341,7 +346,7 @@ public class SoulGe extends ModifiableItem {
 
         for (Mob mob : mobList) {
             if (isBlockedByBlock(livingEntity, mob) && view.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) < 1) continue;
-
+            var persistentData = mob.getPersistentData();
             UUID uuid = mob.getUUID();
             int targetedTimes = TargetTracker.getTargetedTimes(uuid);
 
@@ -353,12 +358,13 @@ public class SoulGe extends ModifiableItem {
                 ToolDamageUtil.damageAnimated(view, 1, player);
                 TargetTracker.setTargetedTimes(uuid, targetedTimes - 1);
 
-                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && view.getModifierLevel(new ModifierId("solidarytinker:soulback")) > 0) {
+                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die")&& view.getModifierLevel(new ModifierId("solidarytinker:soulback")) > 0) {
                     boolean loadedDummy = ModList.get().isLoaded("dummmmmmy");
                     if (!loadedDummy || !(mob instanceof TargetDummyEntity)) {
                         mob.getActiveEffects().removeAll(mob.getActiveEffects());
                         mob.setNoGravity(false);
                         mob.setDeltaMovement(new Vec3(0, 2.5, 0));
+                        persistentData.putInt("ready_to_die", 9);
                     }
                 }
 

@@ -94,6 +94,11 @@ public class STChannel {
                 .encoder(ClientBoundCustomDamageNumberMessage::ToByte)
                 .consumerMainThread(ClientBoundCustomDamageNumberMessage::handle)
                 .add();
+        net.messageBuilder(SyncBeamPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(SyncBeamPacket::new)
+                .encoder(SyncBeamPacket::encode)
+                .consumerMainThread(SyncBeamPacket::handle)
+                .add();
         INSTANCE = net;
     }
 

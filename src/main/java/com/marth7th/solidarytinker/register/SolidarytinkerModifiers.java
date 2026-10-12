@@ -139,6 +139,7 @@ public class SolidarytinkerModifiers {
     public static final StaticModifier<OverloadBurn> OVERLOAD_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("overloadburn", OverloadBurn::new);
     public static final StaticModifier<ExtraBurn> EXTRA_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("extraburn", ExtraBurn::new);
     public static final StaticModifier<NoLevelsModifier> FOCUS_STATIC_MODIFIER = COMMON_MODIFIERS.register("focus", NoLevelsModifier::new);
+    public static final StaticModifier<LifeFormCollapseRay> LIFE_FORM_COLLAPSE_RAY_STATIC_MODIFIER = COMMON_MODIFIERS.register("life_form_collapse_ray", LifeFormCollapseRay::new);
 
     public static final StaticModifier<Sin> SIN_STATIC_MODIFIER = L2.register("sin", Sin::new);
     public static final StaticModifier<SoulSublimate> SOUL_SUBLIMATE_STATIC_MODIFIER = L2.register("soul_sublimate", SoulSublimate::new);

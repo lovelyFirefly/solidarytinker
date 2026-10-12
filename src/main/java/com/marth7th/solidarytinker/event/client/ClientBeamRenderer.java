@@ -131,7 +131,7 @@ public class ClientBeamRenderer {
         Vec3 perp1 = normDir.cross(up).normalize();
         Vec3 perp2 = normDir.cross(perp1).normalize();
 
-        double radius = 0.035;
+        double radius = 0.02;
         int sides = 6;
 
         for (int i = 0; i < sides; i++) {

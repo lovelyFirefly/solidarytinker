@@ -19,12 +19,15 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 @OnlyIn(Dist.CLIENT)
 public class SoulgeSettingScreen extends Screen {
     private boolean isSingleMode;
+    private boolean isSmogMode;
     private int extraBurnScale;
-    private IToolStackView tool;
+    private final IToolStackView tool;
+
     public SoulgeSettingScreen(IToolStackView tool) {
         super(Component.literal("魂戈配置界面"));
-        this.tool=tool;
+        this.tool = tool;
         this.isSingleMode = SoulgeHelper.isSingleMode(tool);
+        this.isSmogMode = SoulgeHelper.isSmogMode(tool);
         this.extraBurnScale = SoulgeHelper.getExtraBurnScale(tool);
     }
 
@@ -36,22 +39,42 @@ public class SoulgeSettingScreen extends Screen {
             return component.append(Component.literal(" 多头 ").withStyle(style -> style.withColor(0x7398ff)));
         }
     }
+
+    private Component getSmogButtonText() {
+        MutableComponent component = Component.literal("黑雾蓄能模式: ");
+        if (this.isSmogMode) {
+            return component.append(Component.literal(" 开启 ").withStyle(style -> style.withColor(0x34bc9a)));
+        } else {
+            return component.append(Component.literal(" 关闭 ").withStyle(style -> style.withColor(0xbcac83)));
+        }
+    }
+
     private Component getSliderText() {
-        return Component.literal("当前燃烧倍率: " + Math.max(this.extraBurnScale,1)).withStyle(style -> style.withColor(0xffaaff));
+        return Component.literal("当前燃烧倍率: " + Math.max(this.extraBurnScale, 1)).withStyle(style -> style.withColor(0xffaaff));
     }
 
     @Override
     protected void init() {
         super.init();
-        if(tool==null)return;
+        if (tool == null) return;
         int buttonWidth = 200;
         int buttonHeight = 20;
         int centerX = this.width / 2;
         int centerY = this.height / 2;
 
+        boolean hasSlider = tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0;
+        boolean hasSmog = tool.getModifierLevel(SolidarytinkerModifiers.LIFE_FORM_COLLAPSE_RAY_STATIC_MODIFIER.getId()) > 0;
+
+        int totalWidgets = 2;
+        if (hasSmog) totalWidgets++;
+        if (hasSlider) totalWidgets++;
+
+        int step = 40;
+        int yOffset = -((totalWidgets - 1) * step) / 2;
+
         this.addRenderableWidget(new Button(
                 centerX - (buttonWidth / 2),
-                centerY - 45,
+                centerY + yOffset,
                 buttonWidth,
                 buttonHeight,
                 this.getButtonText(),
@@ -61,19 +84,36 @@ public class SoulgeSettingScreen extends Screen {
                     sendConfigToServer();
                 }
         ));
+        yOffset += step;
 
-        if(tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId())>0){
+        if (hasSmog) {
+            this.addRenderableWidget(new Button(
+                    centerX - (buttonWidth / 2),
+                    centerY + yOffset,
+                    buttonWidth,
+                    buttonHeight,
+                    this.getSmogButtonText(),
+                    (button) -> {
+                        this.isSmogMode = !this.isSmogMode;
+                        button.setMessage(this.getSmogButtonText());
+                        sendConfigToServer();
+                    }
+            ));
+            yOffset += step;
+        }
+
+        if (hasSlider) {
             this.addRenderableWidget(new AbstractSliderButton(
                     centerX - (buttonWidth / 2),
-                    centerY,
+                    centerY + yOffset,
                     buttonWidth,
                     buttonHeight,
                     getSliderText(),
-                    (double) (this.extraBurnScale - 1) / (25 - 1)
+                    (double) (this.extraBurnScale - 1) / 24.0
             ){
                 @Override
                 protected void applyValue() {
-                    SoulgeSettingScreen.this.extraBurnScale = 1 + (int) Math.round(this.value * (25 - 1));
+                    SoulgeSettingScreen.this.extraBurnScale = 1 + (int) Math.round(this.value * 24.0);
                     sendConfigToServer();
                 }
                 @Override
@@ -81,17 +121,18 @@ public class SoulgeSettingScreen extends Screen {
                     this.setMessage(getSliderText());
                 }
             });
+            yOffset += step;
         }
+
         this.addRenderableWidget(new Button(
                 centerX - (buttonWidth / 2),
-                centerY + 45,
+                centerY + yOffset,
                 buttonWidth,
                 buttonHeight,
                 Component.translatable("tooltip.soulge.configscreen.close"),
                 (button) -> this.onClose()
         ));
     }
-
     @Override
     public void render(PoseStack pPoseStack, int pMouseX, int pMouseY, float pPartialTick) {
         this.renderBackground(pPoseStack);
@@ -103,8 +144,9 @@ public class SoulgeSettingScreen extends Screen {
     public void onClose() {
         Minecraft.getInstance().setScreen(null);
     }
+
     private void sendConfigToServer() {
         int clampedBurnScale = Mth.clamp(this.extraBurnScale, 1, 25);
-        STChannel.SendToServer(new SoulgeConfigPacket(isSingleMode,clampedBurnScale));
+        STChannel.SendToServer(new SoulgeConfigPacket(isSingleMode, isSmogMode, clampedBurnScale));
     }
 }

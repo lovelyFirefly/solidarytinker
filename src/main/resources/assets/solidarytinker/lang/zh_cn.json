@@ -281,6 +281,10 @@
   "modifier.solidarytinker.energytransport.description": "•增加100000*词条等级点能量传输\n•此等级大于等于3时,则速度无上限\n•如果为电棍,则每级提升400000输电量的同时额外提升50%传输总量",
   "modifier.solidarytinker.energytransport.flavor": "超导？",
 
+  "modifier.solidarytinker.life_form_collapse_ray": "生命形态瓦解射线",
+  "modifier.solidarytinker.life_form_collapse_ray.description": "其实这个是黑雾科技",
+  "modifier.solidarytinker.life_form_collapse_ray.flavor": "•你的魂戈会永久丧失斩杀能力,\n•攻击替换为黑雾棱镜光束\n•每1%斩杀线转化为2%伤害加成,攻击无视目标无敌帧\n静置时每隔10tick会蓄能,在使用时候每4Tick都会消耗1蓄能值,蓄能点数上限100%,每点蓄能值额外再提升1.5%攻击伤害",
+
   "modifier.solidarytinker.precision_circuits": "精密电路",
   "modifier.solidarytinker.precision_circuits.description": "每级将一个你的升级槽转化为通量槽",
   "modifier.solidarytinker.precision_circuits.flavor": "如此精密",

@@ -1,15 +1,18 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Soulge;
 
 
+import com.marth7th.solidarytinker.Solidarytinker;
+import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
-import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
+import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SyncBeamPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
-import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
+import lombok.Getter;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +21,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -48,7 +50,10 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import java.util.UUID;
 
 public class SoulGe extends ModifiableItem {
 
@@ -56,11 +61,12 @@ public class SoulGe extends ModifiableItem {
         super(properties, toolDefinition);
     }
 
-    private final Random rand = new Random();
     public static ResourceLocation IS_SINGLE_MODE = Solidarytinker.getResource("is_single_mode");
+    public static ResourceLocation IS_BLACK_SMOG_MODE = Solidarytinker.getResource("is_smog_mode");
     public static ResourceLocation TEMPERATURE_RISE_TICK = Solidarytinker.getResource("temperature_rise_tick");
     public static ResourceLocation TEMPERATURE_COOLDOWN_TICK = Solidarytinker.getResource("temperature_cooldown_tick");
     public static ResourceLocation EXTRA_BURN_SCALE = Solidarytinker.getResource("extra_burn_scale");
+    public static ResourceLocation HAS_USED_TICK = Solidarytinker.getResource("soulge_has_used");
 
     @Override
     public @NotNull UseAnim getUseAnimation(@NotNull ItemStack stack) {
@@ -71,6 +77,8 @@ public class SoulGe extends ModifiableItem {
     public int getUseDuration(@NotNull ItemStack stack) {
         return Integer.MAX_VALUE;
     }
+
+    private final Random rand = new Random();
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level worldIn, Player playerIn, @NotNull InteractionHand hand) {
@@ -94,18 +102,19 @@ public class SoulGe extends ModifiableItem {
         } else setTemperatureRiseTick(view, 0);
 
     }
-    public static int getAttackFrequency(IToolStackView view){
-        float baseAttackFrequency=view.getStats().get(SolidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
-        if(view.getModifierLevel(SolidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId())>0){
-            baseAttackFrequency= baseAttackFrequency * 0.7f;
+
+    public static int getAttackFrequency(IToolStackView view) {
+        float baseAttackFrequency = view.getStats().get(SolidarytinkerToolstats.ATTACK_FREQUENCY).intValue();
+        if (view.getModifierLevel(SolidarytinkerModifiers.TREMBLE_STAFF_STATIC_MODIFIER.getId()) > 0) {
+            baseAttackFrequency = baseAttackFrequency * 0.7f;
         }
-        if(view.getModifierLevel(new ModifierId("solidarytinker:reality_ruler"))>0){
-            baseAttackFrequency=(int) (baseAttackFrequency * 0.65f);
+        if (view.getModifierLevel(new ModifierId("solidarytinker:reality_ruler")) > 0) {
+            baseAttackFrequency = (int) (baseAttackFrequency * 0.65f);
         }
-        if(baseAttackFrequency<=2){
-            baseAttackFrequency=2;
+        if (baseAttackFrequency <= 2) {
+            baseAttackFrequency = 2;
         }
-        return (int)baseAttackFrequency;
+        return (int) baseAttackFrequency;
     }
 
     @Override
@@ -122,12 +131,20 @@ public class SoulGe extends ModifiableItem {
             builder.add(ToolStats.ATTACK_SPEED);
         }
         boolean isSingleMode = isSingleMode(tool);
+        boolean isSmogMode = SoulgeHelper.isSmogMode(tool);
         String mode = "多头";
+        String smogMode = "非黑雾模式";
+        int[] smogColor = new int[]{0xffffff};
         if (isSingleMode) {
             mode = "单头";
             color = new int[]{0xff0000, 0xffff77, 0x2696ff};
             textSpeed = 40;
             textStep = 60;
+        }
+
+        if (isSmogMode) {
+            smogMode = "黑雾模式";
+            smogColor = new int[]{0x44b2bc, 0x36bcb3, 0x409d86};
         }
         var fluidStack = ToolTankHelper.TANK_HELPER.getFluid(tool);
         var fluid = fluidStack.getFluid();
@@ -158,6 +175,11 @@ public class SoulGe extends ModifiableItem {
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "当前魂戈模式",
                 ":" + mode, color, textStep, textSpeed, false));
+        if (enableSmogMode(tool)) {
+            builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
+                    "当前魂戈蓄能模式",
+                    ":" + smogMode, smogColor, textStep, textSpeed, false));
+        }
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
                 "tool_stat.solidarytinker.detection_range",
                 ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE).intValue()), color, textStep, textSpeed, true));
@@ -199,6 +221,10 @@ public class SoulGe extends ModifiableItem {
         return view.getPersistentData().getBoolean(IS_SINGLE_MODE);
     }
 
+    private static boolean enableSmogMode(IToolStackView view) {
+        return view.getModifierLevel(SolidarytinkerModifiers.LIFE_FORM_COLLAPSE_RAY_STATIC_MODIFIER.getId()) > 0;
+    }
+
     private static int getTemperatureRiseTick(IToolStackView view) {
         return view.getPersistentData().getInt(TEMPERATURE_RISE_TICK);
     }
@@ -228,8 +254,11 @@ public class SoulGe extends ModifiableItem {
 
         var pointedEntity = this.getPointedEntity(attacker, level, dist);
         if (pointedEntity instanceof Player) return;
-
+        if (attacker.tickCount % 2 == 0) {
+            tool.getPersistentData().putInt(HAS_USED_TICK, 10);
+        }
         boolean isSingle = isSingleMode(tool);
+        boolean isSmog = SoulgeHelper.isSmogMode(tool);
         boolean hasValidTarget = pointedEntity != null && pointedEntity.isAlive();
 
         if (!level.isClientSide() && attacker instanceof ServerPlayer serverPlayer) {
@@ -243,26 +272,38 @@ public class SoulGe extends ModifiableItem {
                     .add(look.scale(0.35))
                     .add(right.scale(sideOffset))
                     .add(0, 0.05, 0);
+            beamColor currentColor;
+            if (isSingle) {
+                int temperatureTick = getTemperatureRiseTick(tool);
+                if (temperatureTick >= 32) {
+                    currentColor = beamColor.HIGH;
+                } else if (temperatureTick >= 12) {
+                    currentColor = beamColor.SECOND;
+                } else if (isSmog) {
+                    currentColor = beamColor.SMOG;
+                } else {
+                    currentColor = beamColor.BASE;
+                }
+            } else {
+                if (isSmog) {
+                    currentColor = beamColor.SMOG;
+                } else {
+                    currentColor = beamColor.MULTIPLE;
+                }
+            }
+            int r = currentColor.getRed();
+            int g = currentColor.getGreen();
+            int b = currentColor.getBlue();
 
             if (isSingle) {
                 if (hasValidTarget) {
                     Vec3 endPos = pointedEntity.position().add(0, pointedEntity.getBbHeight() * 0.5, 0);
-                    int temperatureTick = getTemperatureRiseTick(tool);
-                    int r, g, b;
-                    if (temperatureTick >= 32) {
-                        r = 0; g = 220; b = 255;
-                    } else if (temperatureTick >= 12) {
-                        r = 255; g = 140; b = 40;
-                    } else {
-                        r = 100; g = 200; b = 255;
-                    }
                     STChannel.sendToTrackingAndSelf(
                             new SyncBeamPacket(serverPlayer.getUUID(), pointedEntity.getUUID(), startPos, endPos, r, g, b, isMainHand),
                             serverPlayer
                     );
                 }
             } else {
-                int r = 100, g = 200, b = 255;
                 var x = serverPlayer.getX();
                 var y = serverPlayer.getY();
                 var z = serverPlayer.getZ();
@@ -281,7 +322,6 @@ public class SoulGe extends ModifiableItem {
                 }
             }
         }
-
         if (isSingle) {
             if (hasValidTarget) {
                 if (attacker.tickCount % 5 == 0) {
@@ -310,6 +350,36 @@ public class SoulGe extends ModifiableItem {
             }
         }
     }
+
+    enum beamColor {
+
+        MULTIPLE(0x61a0b3, ParticleTypes.SOUL.getType()),//多头
+        BASE(0Xffa486, ParticleTypes.ASH),//单头1档
+        SECOND(0Xffffd8, ParticleTypes.FLAME),//单头2档
+        HIGH(0X0e76ff, ParticleTypes.SOUL_FIRE_FLAME),//单头3档
+        SMOG(0X409d86, null);//黑雾模式无粒子
+        private final int hexColor;
+        @Getter
+        private final ParticleOptions type;
+
+        beamColor(int hexColor, ParticleOptions type) {
+            this.hexColor = hexColor;
+            this.type = type;
+        }
+
+        public int getRed() {
+            return (hexColor >> 16) & 0xFF;
+        }
+
+        public int getGreen() {
+            return (hexColor >> 8) & 0xFF;
+        }
+
+        public int getBlue() {
+            return hexColor & 0xFF;
+        }
+    }
+
     public LivingEntity getPointedEntity(LivingEntity attacker, Level level, int dist) {
         Vec3 playerEyePosition = attacker.getEyePosition(1F);
         Vec3 playerLook = attacker.getViewVector(1F);
@@ -318,8 +388,8 @@ public class SoulGe extends ModifiableItem {
         List<LivingEntity> nearbyEntities = level.getEntitiesOfClass(LivingEntity.class, attacker.getBoundingBox().expandTowards(playerLook.x * dist, playerLook.y * dist, playerLook.z * dist).inflate(1.0F, 1.0F, 1.0F));
         double d2 = dist;
         for (LivingEntity nearbyEntity : nearbyEntities) {
-            var box=nearbyEntity.getBoundingBox().inflate(nearbyEntity.getPickRadius());
-            var finalBox =box.inflate(0.5f);
+            var box = nearbyEntity.getBoundingBox().inflate(nearbyEntity.getPickRadius());
+            var finalBox = box.inflate(0.5f);
             Optional<Vec3> optional = finalBox.clip(playerEyePosition, Vector3d2);
             if (finalBox.contains(playerEyePosition)) {
                 if (d2 >= (double) 0.0F) {
@@ -352,7 +422,8 @@ public class SoulGe extends ModifiableItem {
         List<Mob> mobList = livingEntity.level.getEntitiesOfClass(Mob.class, new AABB(x + dist, y + dist, z + dist, x - dist, y - dist, z - dist));
 
         for (Mob mob : mobList) {
-            if (isBlockedByBlock(livingEntity, mob) && view.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) < 1) continue;
+            if (isBlockedByBlock(livingEntity, mob) && view.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) < 1)
+                continue;
             var persistentData = mob.getPersistentData();
             UUID uuid = mob.getUUID();
             int targetedTimes = TargetTracker.getTargetedTimes(uuid);
@@ -365,7 +436,7 @@ public class SoulGe extends ModifiableItem {
                 ToolDamageUtil.damageAnimated(view, 1, player);
                 TargetTracker.setTargetedTimes(uuid, targetedTimes - 1);
 
-                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die")&& view.getModifierLevel(new ModifierId("solidarytinker:soulback")) > 0) {
+                if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die") && view.getModifierLevel(new ModifierId("solidarytinker:soulback")) > 0 && !(view.getModifierLevel(new ModifierId("solidarytinker:life_form_collapse_ray")) > 0)) {
                     boolean loadedDummy = ModList.get().isLoaded("dummmmmmy");
                     if (!loadedDummy || !(mob instanceof TargetDummyEntity)) {
                         mob.getActiveEffects().removeAll(mob.getActiveEffects());
@@ -395,7 +466,8 @@ public class SoulGe extends ModifiableItem {
     public void attackSingleTargets(LivingEntity attacker, IToolStackView view, LivingEntity target) {
         if (!(target instanceof Mob mob)) return;
         if (!(attacker instanceof Player player)) return;
-        if(isBlockedByBlock(player,mob)&&view.getModifierLevel(new ModifierId("solidarytinker:zywooplay"))<1)return;
+        if (isBlockedByBlock(player, mob) && view.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) < 1)
+            return;
         ToolAttackUtil.attackEntity(view, player, mob);
     }
 
@@ -404,6 +476,42 @@ public class SoulGe extends ModifiableItem {
             easyPlaySound(living, 1.4f);
         } else if (tick == 12) {
             easyPlaySound(living, 1.0f);
+        }
+    }
+
+    private void drawParticleBeam(LivingEntity player, LivingEntity target, boolean isMainHand, beamColor color) {
+        Vec3 eyePos = player.getEyePosition(1.0F);
+        Vec3 look = player.getViewVector(1.0F);
+        Vec3 right = new Vec3(0, 1, 0).cross(look).normalize();
+        double sideOffset = isMainHand ? -0.25 : 0.25;
+
+        Vec3 startPos = eyePos
+                .add(look.scale(0.35))
+                .add(right.scale(sideOffset))
+                .add(0, 0.05, 0);
+
+        Vec3 endPos = target.position().add(0, target.getBbHeight() * 0.5, 0);
+
+        double d0 = endPos.x - startPos.x;
+        double d1 = endPos.y - startPos.y;
+        double d2 = endPos.z - startPos.z;
+        double d3 = Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
+        if (d3 < 0.0001) return;
+
+        d0 = d0 / d3;
+        d1 = d1 / d3;
+        d2 = d2 / d3;
+
+        double d4 = this.rand.nextDouble();
+        while (d4 < d3) {
+            d4 += 1.0D;
+            player.level.addParticle(
+                    color.getType(),
+                    startPos.x + d0 * d4,
+                    startPos.y + d1 * d4,
+                    startPos.z + d2 * d4,
+                    0.0D, 0.0D, 0.0D
+            );
         }
     }
 

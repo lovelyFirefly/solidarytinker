@@ -229,6 +229,9 @@ public class SoulGe extends ModifiableItem {
         var pointedEntity = this.getPointedEntity(attacker, level, dist);
         if (pointedEntity instanceof Player) return;
 
+        boolean isSingle = isSingleMode(tool);
+        boolean hasValidTarget = pointedEntity != null && pointedEntity.isAlive();
+
         if (!level.isClientSide() && attacker instanceof ServerPlayer serverPlayer) {
             Vec3 eyePos = serverPlayer.getEyePosition(1.0F);
             Vec3 look = serverPlayer.getViewVector(1.0F);
@@ -241,8 +244,8 @@ public class SoulGe extends ModifiableItem {
                     .add(right.scale(sideOffset))
                     .add(0, 0.05, 0);
 
-            if (isSingleMode(tool)) {
-                if (pointedEntity != null && pointedEntity.isAlive()) {
+            if (isSingle) {
+                if (hasValidTarget) {
                     Vec3 endPos = pointedEntity.position().add(0, pointedEntity.getBbHeight() * 0.5, 0);
                     int temperatureTick = getTemperatureRiseTick(tool);
                     int r, g, b;
@@ -253,9 +256,8 @@ public class SoulGe extends ModifiableItem {
                     } else {
                         r = 100; g = 200; b = 255;
                     }
-                    UUID targetUuid = pointedEntity.getUUID();
                     STChannel.sendToTrackingAndSelf(
-                            new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b, isMainHand),
+                            new SyncBeamPacket(serverPlayer.getUUID(), pointedEntity.getUUID(), startPos, endPos, r, g, b, isMainHand),
                             serverPlayer
                     );
                 }
@@ -271,9 +273,8 @@ public class SoulGe extends ModifiableItem {
                             continue;
                         }
                         Vec3 endPos = mob.position().add(0, mob.getBbHeight() * 0.5, 0);
-                        UUID targetUuid = mob.getUUID();
                         STChannel.sendToTrackingAndSelf(
-                                new SyncBeamPacket(serverPlayer.getUUID(), targetUuid, startPos, endPos, r, g, b, isMainHand),
+                                new SyncBeamPacket(serverPlayer.getUUID(), mob.getUUID(), startPos, endPos, r, g, b, isMainHand),
                                 serverPlayer
                         );
                     }
@@ -281,8 +282,8 @@ public class SoulGe extends ModifiableItem {
             }
         }
 
-        if (isSingleMode(tool)) {
-            if (pointedEntity != null && pointedEntity.isAlive()) {
+        if (isSingle) {
+            if (hasValidTarget) {
                 if (attacker.tickCount % 5 == 0) {
                     setTemperatureRiseTick(tool, getTemperatureRiseTick(tool) + 1);
                     setTemperatureCooldownTick(tool, 8);
@@ -295,7 +296,7 @@ public class SoulGe extends ModifiableItem {
                 }
             }
         } else {
-            if (pointedEntity != null && pointedEntity.isAlive()) {
+            if (hasValidTarget) {
                 if (!isBlockedByBlock(attacker, pointedEntity) || tool.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) > 0) {
                     UUID mobUuid = pointedEntity.getUUID();
                     int targetedTimes = TargetTracker.getTargetedTimes(mobUuid);

@@ -43,13 +43,16 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
     @Override
     public float getMeleeDamage(@NotNull IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float baseDamage, float damage) {
+
         if (!(context.getLivingTarget() instanceof Mob mob)) return damage;
         if (!(context.getAttacker() instanceof Player player)) return damage;
+
         double attackSpeed=Math.min (10f,tool.getStats().get(ToolStats.ATTACK_SPEED));
         var attribute=player.getAttribute(Attributes.ATTACK_SPEED);
         if(attribute!=null){
-            attackSpeed=Math.min(20f,attribute.getValue());
+            attackSpeed=Math.min(10f,attribute.getValue());
         }
+
         var attackFrequency=Math.max(tool.getStats().get(SolidarytinkerToolstats.ATTACK_FREQUENCY),1);
         float finalDamageMultiple=(float)attackSpeed/(20f/attackFrequency);
         if (!SoulgeHelper.isSingleMode(tool)) return damage * finalDamageMultiple;
@@ -99,7 +102,7 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
                 commonSecond = 1.5f;
                 if (tool.getModifierLevel(SolidarytinkerModifiers.OVERLOAD_BURN_STATIC_MODIFIER.getId()) > 0) {
                     overloadFuelScale = SoulgeHelper.getExtraBurnScale(tool);
-                    overloadDamageScale = (float) Math.sqrt(overloadFuelScale);
+                    overloadDamageScale = (float) 1+(overloadFuelScale/25f);
                 }
             }
         }

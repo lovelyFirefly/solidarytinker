@@ -234,7 +234,7 @@
 
   "modifier.solidarytinker.overloadburn": "超载燃烧",
   "modifier.solidarytinker.overloadburn.flavor": "升级！",
-  "modifier.solidarytinker.overloadburn.description":"•开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率\n•燃烧效率的算术平分根会转化为独立伤害乘区再次提高你的魂戈单头模式伤害",
+  "modifier.solidarytinker.overloadburn.description":"•开放额外的燃烧倍率,额外开放配置的滚动条,可至多额外提升25倍燃烧效率\n•燃烧效率的1/25会转化为独立伤害乘区再次提高你的魂戈单头模式伤害",
 
   "modifier.solidarytinker.tremblestaff": "抖杖术",
   "modifier.solidarytinker.tremblestaff.description": "•魂戈最终攻击间隔-30%\n•击杀完目标后会小恢复5%最大生命,此恢复不受诅咒影响和其他增幅\n•+3抢夺等级",
@@ -282,8 +282,8 @@
   "modifier.solidarytinker.energytransport.flavor": "超导？",
 
   "modifier.solidarytinker.life_form_collapse_ray": "生命形态瓦解射线",
-  "modifier.solidarytinker.life_form_collapse_ray.description": "其实这个是黑雾科技",
-  "modifier.solidarytinker.life_form_collapse_ray.flavor": "•你的魂戈会永久丧失斩杀能力,\n•攻击替换为黑雾棱镜光束\n•每1%斩杀线转化为2%伤害加成,攻击无视目标无敌帧\n静置时每隔10tick会蓄能,在使用时候每4Tick都会消耗1蓄能值,蓄能点数上限100%,每点蓄能值额外再提升1.5%攻击伤害",
+  "modifier.solidarytinker.life_form_collapse_ray.description": "•你的魂戈会永久丧失斩杀能力,\n•攻击替换为黑雾棱镜光束\n•每1%斩杀线转化为2%伤害加成,攻击无视目标无敌帧\n静置时每隔10tick会蓄能,在使用时候每4Tick都会消耗1蓄能值,蓄能点数上限100%,每点蓄能值额外再提升1.5%攻击伤害",
+  "modifier.solidarytinker.life_form_collapse_ray.flavor": "这其实是黑雾科技",
 
   "modifier.solidarytinker.precision_circuits": "精密电路",
   "modifier.solidarytinker.precision_circuits.description": "每级将一个你的升级槽转化为通量槽",
@@ -321,7 +321,7 @@
   "modifier.solidarytinker.inheart.description": "一些食材开始随机产出-即使他们和击杀的生物没什么联系",
   "modifier.solidarytinker.inheart.flavor": "眷顾",
   "modifier.solidarytinker.injured": "重伤",
-  "modifier.solidarytinker.injured.description": "•攻击目标施加每级20秒,词条等级+1的[重伤]效果\n•从II级[重伤]药水效果开始,每级[重伤]效果减少目标30%的回复能力,至多减少90%\n•每级重伤还会额外提升目标15%受到的所有伤害,当此等级大于4时候,易伤效果翻倍,并且为强制施加",
+  "modifier.solidarytinker.injured.description": "•攻击目标施加每级20秒,词条等级+1的[重伤]效果\n•从II级[重伤]药水效果开始,每级[重伤]效果减少目标30%的回复能力,至多减少90%\n•每级重伤还会额外提升目标受到的所有伤害,词条等级前3级每级10%,4级起每级20%,至高生效90%;词条等级大于4时为强制施加",
   "modifier.solidarytinker.injured.flavor": "若敢来犯,定叫你有来无回",
   "modifier.solidarytinker.lightningbolt": "引雷",
   "modifier.solidarytinker.lightningbolt.description": "在雨天可以触发雷击效果",

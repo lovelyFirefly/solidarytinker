@@ -99,7 +99,7 @@ public class SolidarytinkerItem {
     public static final RegistryObject<Item> blast_burner = ITEMS.register("blast_burner", () -> new Item(INGOT) {
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-            pTooltipComponents.add(Component.literal("跑刀露天刷新的我你爱答不理,CTI里的我你高攀不起").withStyle(style -> style.withColor(0xaa00ff)));
+            pTooltipComponents.add(Component.literal("单格10000多哈夫币感觉不如固态硬盘").withStyle(style -> style.withColor(0xaa00ff)));
         }
     });
     public static final RegistryObject<Item> elysia = ITEMS.register("elysia_ingot", () -> new Item(INGOT) {

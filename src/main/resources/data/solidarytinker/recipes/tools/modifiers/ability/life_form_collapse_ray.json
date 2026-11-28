@@ -1,0 +1,32 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "tinkersinnovation:hostilium_ingot",
+      "amount_needed": 7
+    },
+    {
+      "item": "solidarytinker:blast_burner"
+    },
+    {
+      "item": "tinkersinnovation:hostilium_ingot",
+      "amount_needed": 7
+    },
+    {
+      "item": "kubejs:evil_mechanism"
+    },
+    {
+      "item": "kubejs:evil_mechanism"
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:life_form_collapse_ray",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

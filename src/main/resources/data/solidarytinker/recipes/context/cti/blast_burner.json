@@ -1,34 +1,37 @@
 {
   "type": "extendedcrafting:shaped_table",
   "pattern": [
-    "    A B  ",
-    "CDDDDB   ",
-    "  BBDBB  ",
-    "  BEEEB  ",
-    "  BFEFB  ",
-    "  BEEEB  ",
-    "  BFEFB  ",
-    "  BEEEB  ",
-    "  BBBBB  "
+    "     A B ",
+    " CCCCDB  ",
+    "   BBEBB ",
+    "   BFGFB ",
+    "   AGFGA ",
+    "   AFGFA ",
+    "   AGFGA ",
+    "   BFGFB ",
+    "   BBABB "
   ],
   "key": {
     "A": {
-      "item": "createutilities:graviton_tube"
+      "item": "solidarytinker:extremelycoldsteel_ingot"
     },
     "B": {
       "item": "create:sturdy_sheet"
     },
     "C": {
-      "item": "minecraft:dispenser"
-    },
-    "D": {
       "item": "pipez:gas_pipe"
     },
+    "D": {
+      "item": "immersiveengineering:component_electronic_adv"
+    },
     "E": {
-      "item": "biomancy:volatile_fluid"
+      "item": "immersiveengineering:gunpart_hammer"
     },
     "F": {
-      "item": "biomancy:unstable_compound"
+      "item": "immersivepetroleum:paraffin_wax"
+    },
+    "G": {
+      "item": "thermal:tar"
     }
   },
   "result": {

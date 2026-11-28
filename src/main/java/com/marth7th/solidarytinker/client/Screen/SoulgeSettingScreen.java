@@ -3,6 +3,7 @@ package com.marth7th.solidarytinker.client.Screen;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SoulgeConfigPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
+import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -18,7 +19,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 @OnlyIn(Dist.CLIENT)
 public class SoulgeSettingScreen extends Screen {
-    private boolean isSingleMode;
+    private int mode;
     private boolean isSmogMode;
     private int extraBurnScale;
     private final IToolStackView tool;
@@ -26,18 +27,22 @@ public class SoulgeSettingScreen extends Screen {
     public SoulgeSettingScreen(IToolStackView tool) {
         super(Component.literal("魂戈配置界面"));
         this.tool = tool;
-        this.isSingleMode = SoulgeHelper.isSingleMode(tool);
+        this.mode = SoulgeHelper.getMode(tool);
         this.isSmogMode = SoulgeHelper.isSmogMode(tool);
         this.extraBurnScale = SoulgeHelper.getExtraBurnScale(tool);
     }
 
     private Component getButtonText() {
         MutableComponent component = Component.literal("当前模式: ");
-        if (this.isSingleMode) {
-            return component.append(Component.literal(" 单头 ").withStyle(style -> style.withColor(0xff8c40)));
-        } else {
-            return component.append(Component.literal(" 多头 ").withStyle(style -> style.withColor(0x7398ff)));
-        }
+        return switch (this.mode) {
+            case SoulGe.MODE_SINGLE -> component.append(Component.literal(" 单头 ").withStyle(style -> style.withColor(0xff8c40)));
+            case SoulGe.MODE_TORRENT -> component.append(Component.literal(" 奔流 ").withStyle(style -> style.withColor(0x35c6ff)));
+            default -> component.append(Component.literal(" 多头 ").withStyle(style -> style.withColor(0x7398ff)));
+        };
+    }
+
+    private void cycleMode() {
+        this.mode = (this.mode + 1) % 3;
     }
 
     private Component getSmogButtonText() {
@@ -48,7 +53,6 @@ public class SoulgeSettingScreen extends Screen {
             return component.append(Component.literal(" 关闭 ").withStyle(style -> style.withColor(0xbcac83)));
         }
     }
-
     private Component getSliderText() {
         return Component.literal("当前燃烧倍率: " + Math.max(this.extraBurnScale, 1)).withStyle(style -> style.withColor(0xffaaff));
     }
@@ -79,7 +83,7 @@ public class SoulgeSettingScreen extends Screen {
                 buttonHeight,
                 this.getButtonText(),
                 (button) -> {
-                    this.isSingleMode = !this.isSingleMode;
+                    this.cycleMode();
                     button.setMessage(this.getButtonText());
                     sendConfigToServer();
                 }
@@ -147,6 +151,6 @@ public class SoulgeSettingScreen extends Screen {
 
     private void sendConfigToServer() {
         int clampedBurnScale = Mth.clamp(this.extraBurnScale, 1, 25);
-        STChannel.SendToServer(new SoulgeConfigPacket(isSingleMode, isSmogMode, clampedBurnScale));
+        STChannel.SendToServer(new SoulgeConfigPacket(this.mode, isSmogMode, clampedBurnScale));
     }
 }

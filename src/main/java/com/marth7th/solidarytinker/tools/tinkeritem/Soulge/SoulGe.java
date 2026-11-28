@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Soulge;
 
 
+import com.marth7th.solidarytinker.Modifiers.Tool.Soulge.LifeFormCollapseRay;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
@@ -9,10 +10,7 @@ import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.shelf.Network.Packet.SyncBeamPacket;
 import com.marth7th.solidarytinker.shelf.Network.STChannel;
-import lombok.Getter;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -52,7 +50,6 @@ import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 import java.util.UUID;
 
 public class SoulGe extends ModifiableItem {
@@ -67,6 +64,23 @@ public class SoulGe extends ModifiableItem {
     public static ResourceLocation TEMPERATURE_COOLDOWN_TICK = Solidarytinker.getResource("temperature_cooldown_tick");
     public static ResourceLocation EXTRA_BURN_SCALE = Solidarytinker.getResource("extra_burn_scale");
     public static ResourceLocation HAS_USED_TICK = Solidarytinker.getResource("soulge_has_used");
+    /** 主模式：0 = 多头，1 = 单头，2 = 奔流 */
+    public static ResourceLocation SOULGE_MODE = Solidarytinker.getResource("soulge_mode");
+
+    public static final int MODE_MULTIPLE = 0;
+    public static final int MODE_SINGLE = 1;
+    public static final int MODE_TORRENT = 2;
+
+    /** 奔流模式水柱半径（格） */
+    public static final double TORRENT_RADIUS = 1.0D;
+    /** 奔流模式伤害判定间隔（tick） */
+    public static final int TORRENT_HIT_INTERVAL = 4;
+    /** 奔流模式水柱没有锁定目标，用这个空 UUID 作为同步包的占位目标 */
+    private static final UUID TORRENT_NO_TARGET = new UUID(0L, 0L);
+    /** 水柱起点相对眼睛的偏移：略微向下、向前，再横向偏到持武器的那只手 */
+    private static final double HAND_DOWN = 0.30D;
+    private static final double HAND_FORWARD = 2.30D;
+    private static final double HAND_SIDE = 1.50D;
 
     @Override
     public @NotNull UseAnim getUseAnimation(@NotNull ItemStack stack) {
@@ -77,8 +91,6 @@ public class SoulGe extends ModifiableItem {
     public int getUseDuration(@NotNull ItemStack stack) {
         return Integer.MAX_VALUE;
     }
-
-    private final Random rand = new Random();
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level worldIn, Player playerIn, @NotNull InteractionHand hand) {
@@ -130,16 +142,23 @@ public class SoulGe extends ModifiableItem {
             builder.add(ToolStats.ATTACK_DAMAGE);
             builder.add(ToolStats.ATTACK_SPEED);
         }
-        boolean isSingleMode = isSingleMode(tool);
+        int modeId = SoulgeHelper.getMode(tool);
+        boolean isSingleMode = modeId == MODE_SINGLE;
+        boolean isTorrentMode = modeId == MODE_TORRENT;
         boolean isSmogMode = SoulgeHelper.isSmogMode(tool);
-        String mode = "多头";
+
+        String mode = SoulgeHelper.getModeName(tool);
         String smogMode = "非黑雾模式";
-        int[] smogColor = new int[]{0xffffff};
+        // 渐变色至少给 3 个颜色，避免单色数组触发滚动渐变时的除零问题
+        int[] smogColor = new int[]{0xe6e6e6, 0xc9c9c9, 0xa9a9a9};
         if (isSingleMode) {
-            mode = "单头";
             color = new int[]{0xff0000, 0xffff77, 0x2696ff};
             textSpeed = 40;
             textStep = 60;
+        } else if (isTorrentMode) {
+            color = new int[]{0x35c6ff, 0x2f9fd0, 0x9defff};
+            textSpeed = 30;
+            textStep = 30;
         }
 
         if (isSmogMode) {
@@ -218,7 +237,7 @@ public class SoulGe extends ModifiableItem {
     }
 
     private static boolean isSingleMode(IToolStackView view) {
-        return view.getPersistentData().getBoolean(IS_SINGLE_MODE);
+        return SoulgeHelper.isSingleMode(view);
     }
 
     private static boolean enableSmogMode(IToolStackView view) {
@@ -252,45 +271,65 @@ public class SoulGe extends ModifiableItem {
         int attackFrequency = getAttackFrequency(tool);
         int exertTimes = Math.round(tool.getStats().get(SolidarytinkerToolstats.EXERT_TIMES));
 
+        boolean isMainHand = attacker.getMainHandItem() == stack;
+
+        // 奔流模式：无需锁定，长按持续生成水柱
+        if (SoulgeHelper.isTorrentMode(tool)) {
+            tool.getPersistentData().putInt(HAS_USED_TICK, 10);
+            if (!level.isClientSide() && attacker instanceof ServerPlayer serverPlayer) {
+                this.tickTorrentMode(serverPlayer, tool, dist, isMainHand);
+            }
+            return;
+        }
+
         var pointedEntity = this.getPointedEntity(attacker, level, dist);
         if (pointedEntity instanceof Player) return;
         if (attacker.tickCount % 2 == 0) {
             tool.getPersistentData().putInt(HAS_USED_TICK, 10);
         }
+
         boolean isSingle = isSingleMode(tool);
         boolean isSmog = SoulgeHelper.isSmogMode(tool);
         boolean hasValidTarget = pointedEntity != null && pointedEntity.isAlive();
+
+        int point=LifeFormCollapseRay.getPoint(tool);
+
+        if(attacker.tickCount%4==0&& point>0&&isSmog){
+            LifeFormCollapseRay.setPoint(tool,point-1);
+        }
+
+        BeamColor currentColor;
+        if (isSingle) {
+            int temperatureTick = getTemperatureRiseTick(tool);
+            if (temperatureTick >= 32) {
+                currentColor = BeamColor.HIGH;
+            } else if (temperatureTick >= 12) {
+                currentColor = BeamColor.SECOND;
+            } else if (isSmog) {
+                currentColor = BeamColor.SMOG;
+            } else {
+                currentColor = BeamColor.BASE;
+            }
+        } else {
+            if (isSmog) {
+                currentColor = BeamColor.SMOG;
+            } else {
+                currentColor = BeamColor.MULTIPLE;
+            }
+        }
 
         if (!level.isClientSide() && attacker instanceof ServerPlayer serverPlayer) {
             Vec3 eyePos = serverPlayer.getEyePosition(1.0F);
             Vec3 look = serverPlayer.getViewVector(1.0F);
             Vec3 right = new Vec3(0, 1, 0).cross(look).normalize();
-            boolean isMainHand = (serverPlayer.getMainHandItem() == stack);
+
 
             double sideOffset = isMainHand ? -0.25 : 0.25;
             Vec3 startPos = eyePos
                     .add(look.scale(0.35))
                     .add(right.scale(sideOffset))
                     .add(0, 0.05, 0);
-            beamColor currentColor;
-            if (isSingle) {
-                int temperatureTick = getTemperatureRiseTick(tool);
-                if (temperatureTick >= 32) {
-                    currentColor = beamColor.HIGH;
-                } else if (temperatureTick >= 12) {
-                    currentColor = beamColor.SECOND;
-                } else if (isSmog) {
-                    currentColor = beamColor.SMOG;
-                } else {
-                    currentColor = beamColor.BASE;
-                }
-            } else {
-                if (isSmog) {
-                    currentColor = beamColor.SMOG;
-                } else {
-                    currentColor = beamColor.MULTIPLE;
-                }
-            }
+
             int r = currentColor.getRed();
             int g = currentColor.getGreen();
             int b = currentColor.getBlue();
@@ -332,7 +371,7 @@ public class SoulGe extends ModifiableItem {
                     }
                 }
                 if (attacker.tickCount % attackFrequency == 0) {
-                    this.attackSingleTargets(attacker, tool, pointedEntity);
+                    this.attackSingleTargets(attacker, tool, pointedEntity,isMainHand,currentColor);
                 }
             }
         } else {
@@ -346,25 +385,109 @@ public class SoulGe extends ModifiableItem {
                 }
             }
             if (attacker.tickCount % attackFrequency == 0) {
-                this.attackMultipleTargets(attacker, tool, dist);
+                this.attackMultipleTargets(attacker, tool, dist,isMainHand,currentColor);
             }
         }
     }
 
-    enum beamColor {
+    /**
+     * 奔流模式核心逻辑：无需锁定，长按持续生成有体积的水柱。
+     * 每 tick 同步一次水柱两端点给客户端渲染，每 {@link #TORRENT_HIT_INTERVAL} tick 做一次接触判定。
+     */
+    protected void tickTorrentMode(ServerPlayer player, IToolStackView tool, int dist, boolean isMainHand) {
+        Level level = player.level;
+        Vec3 eyePos = player.getEyePosition(1.0F);
+        Vec3 look = player.getViewVector(1.0F);
+        Vec3 right = new Vec3(0, 1, 0).cross(look);
+        if (right.lengthSqr() < 1.0E-4D) {
+            right = new Vec3(1, 0, 0);
+        } else {
+            right = right.normalize();
+        }
+        double sideOffset = isMainHand ? -0.25 : 0.25;
+        // 落点仍按正常瞄准方向计算，保证命中位置和准星一致
+        Vec3 aimOrigin = eyePos
+                .add(look.scale(0.35))
+                .add(right.scale(sideOffset))
+                .add(0, 0.05, 0);
 
-        MULTIPLE(0x61a0b3, ParticleTypes.SOUL.getType()),//多头
-        BASE(0Xffa486, ParticleTypes.ASH),//单头1档
-        SECOND(0Xffffd8, ParticleTypes.FLAME),//单头2档
-        HIGH(0X0e76ff, ParticleTypes.SOUL_FIRE_FLAME),//单头3档
-        SMOG(0X409d86, null);//黑雾模式无粒子
+        HitResult hitResult = level.clip(new ClipContext(eyePos, aimOrigin.add(look.scale(dist)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        double length = dist;
+        if (hitResult.getType() != HitResult.Type.MISS) {
+            length = Math.max(0, hitResult.getLocation().subtract(aimOrigin).dot(look));
+        }
+        Vec3 endPos = aimOrigin.add(look.scale(length));
+
+        // 起点从持武器的那只手出发，第一人称下能看到水柱从手边斜着射向落点
+        Vec3 startPos = eyePos
+                .add(0, -HAND_DOWN, 0)
+                .add(look.scale(HAND_FORWARD))
+                .add(right.scale(isMainHand ? -HAND_SIDE : HAND_SIDE));
+        // 落点很近时把起点沿视线收回来，避免柱子反向或整根躲在玩家身后
+        double startAlong = startPos.subtract(aimOrigin).dot(look);
+        double maxStartAlong = length - 0.35D;
+        if (startAlong > maxStartAlong) {
+            startPos = startPos.add(look.scale(startAlong - maxStartAlong));
+        }
+
+        STChannel.sendToTrackingAndSelf(new SyncBeamPacket(player.getUUID(), TORRENT_NO_TARGET, startPos, endPos, BeamColor.TORRENT.getRed(), BeamColor.TORRENT.getGreen(), BeamColor.TORRENT.getBlue(), isMainHand, SyncBeamPacket.STYLE_TORRENT), player);
+        if (player.tickCount % TORRENT_HIT_INTERVAL == 0) {
+            this.attackTorrentTargets(player, tool, startPos, endPos, TORRENT_RADIUS);
+        }
+    }
+
+    /**
+     * 水柱接触判定：沿柱体做胶囊检测，命中后逐个交给 {@link #applyTorrentDamage} 处理。
+     */
+    protected void attackTorrentTargets(ServerPlayer player, IToolStackView tool, Vec3 start, Vec3 end, double radius) {
+        Level level = player.level;
+        AABB area = new AABB(start, end).inflate(radius + 2.0D);
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area,
+                entity -> entity != player && entity.isAlive() && !(entity instanceof Player));
+        for (LivingEntity target : targets) {
+            if (!torrentHits(target.getBoundingBox(), start, end, radius)) {
+                continue;
+            }
+            this.applyTorrentDamage(player, tool, target);
+        }
+    }
+
+    /**
+     * 水柱为圆柱体，这里用沿柱体采样点是否落入目标膨胀包围盒来近似胶囊相交判定。
+     */
+    private static boolean torrentHits(AABB box, Vec3 start, Vec3 end, double radius) {
+        AABB grown = box.inflate(radius);
+        Vec3 dir = end.subtract(start);
+        double length = dir.length();
+        if (length < 1.0E-6D) {
+            return grown.contains(start);
+        }
+        int steps = Math.max(1, (int) Math.ceil(length / 0.25D));
+        for (int i = 0; i <= steps; i++) {
+            if (grown.contains(start.add(dir.scale((double) i / steps)))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected void applyTorrentDamage(ServerPlayer player, IToolStackView tool, LivingEntity target) {
+        if (!(target instanceof Mob mob)) return;
+        ToolAttackUtil.attackEntity(tool, player, mob);
+    }
+
+    enum BeamColor {
+
+        MULTIPLE(0x61a0b3),//多头
+        BASE(0Xffa486),//单头1档
+        SECOND(0Xffffd8),//单头2档
+        HIGH(0X0e76ff),//单头3档
+        SMOG(0X409d86),//黑雾模式
+        TORRENT(0X1e91c8);//奔流水柱
         private final int hexColor;
-        @Getter
-        private final ParticleOptions type;
 
-        beamColor(int hexColor, ParticleOptions type) {
+        BeamColor(int hexColor) {
             this.hexColor = hexColor;
-            this.type = type;
         }
 
         public int getRed() {
@@ -413,7 +536,7 @@ public class SoulGe extends ModifiableItem {
         return null;
     }
 
-    public void attackMultipleTargets(LivingEntity livingEntity, IToolStackView view, int dist) {
+    public void attackMultipleTargets(LivingEntity livingEntity, IToolStackView view, int dist,boolean isMainHand,BeamColor color) {
         float killThreshold = view.getStats().get(SolidarytinkerToolstats.KILLTHRESHOLD);
 
         var x = livingEntity.getX();
@@ -435,7 +558,6 @@ public class SoulGe extends ModifiableItem {
                 ToolAttackUtil.attackEntity(view, player, mob);
                 ToolDamageUtil.damageAnimated(view, 1, player);
                 TargetTracker.setTargetedTimes(uuid, targetedTimes - 1);
-
                 if (mob.getHealth() < mob.getMaxHealth() * killThreshold && mob.isAlive() && !persistentData.contains("ready_to_die") && view.getModifierLevel(new ModifierId("solidarytinker:soulback")) > 0 && !(view.getModifierLevel(new ModifierId("solidarytinker:life_form_collapse_ray")) > 0)) {
                     boolean loadedDummy = ModList.get().isLoaded("dummmmmmy");
                     if (!loadedDummy || !(mob instanceof TargetDummyEntity)) {
@@ -463,7 +585,7 @@ public class SoulGe extends ModifiableItem {
         return result.getType() != HitResult.Type.MISS;
     }
 
-    public void attackSingleTargets(LivingEntity attacker, IToolStackView view, LivingEntity target) {
+    public void attackSingleTargets(LivingEntity attacker, IToolStackView view, LivingEntity target,boolean isMainHand,BeamColor color) {
         if (!(target instanceof Mob mob)) return;
         if (!(attacker instanceof Player player)) return;
         if (isBlockedByBlock(player, mob) && view.getModifierLevel(new ModifierId("solidarytinker:zywooplay")) < 1)
@@ -476,42 +598,6 @@ public class SoulGe extends ModifiableItem {
             easyPlaySound(living, 1.4f);
         } else if (tick == 12) {
             easyPlaySound(living, 1.0f);
-        }
-    }
-
-    private void drawParticleBeam(LivingEntity player, LivingEntity target, boolean isMainHand, beamColor color) {
-        Vec3 eyePos = player.getEyePosition(1.0F);
-        Vec3 look = player.getViewVector(1.0F);
-        Vec3 right = new Vec3(0, 1, 0).cross(look).normalize();
-        double sideOffset = isMainHand ? -0.25 : 0.25;
-
-        Vec3 startPos = eyePos
-                .add(look.scale(0.35))
-                .add(right.scale(sideOffset))
-                .add(0, 0.05, 0);
-
-        Vec3 endPos = target.position().add(0, target.getBbHeight() * 0.5, 0);
-
-        double d0 = endPos.x - startPos.x;
-        double d1 = endPos.y - startPos.y;
-        double d2 = endPos.z - startPos.z;
-        double d3 = Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
-        if (d3 < 0.0001) return;
-
-        d0 = d0 / d3;
-        d1 = d1 / d3;
-        d2 = d2 / d3;
-
-        double d4 = this.rand.nextDouble();
-        while (d4 < d3) {
-            d4 += 1.0D;
-            player.level.addParticle(
-                    color.getType(),
-                    startPos.x + d0 * d4,
-                    startPos.y + d1 * d4,
-                    startPos.z + d2 * d4,
-                    0.0D, 0.0D, 0.0D
-            );
         }
     }
 

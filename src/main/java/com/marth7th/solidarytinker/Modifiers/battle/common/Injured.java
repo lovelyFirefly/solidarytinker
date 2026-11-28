@@ -33,7 +33,7 @@ public class Injured extends Modifier implements MeleeHitModifierHook, Projectil
         if(modifierLevel>4){
             EffectUtil.directAddMobEffect(target,new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel));
         }
-        else target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
+        else target.addEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
 
     }
 
@@ -46,7 +46,7 @@ public class Injured extends Modifier implements MeleeHitModifierHook, Projectil
         if(modifierLevel>4){
             EffectUtil.directAddMobEffect(target,new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel));
         }
-        else target.forceAddEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
+        else target.addEffect(new MobEffectInstance(SolidarytinkerEffects.seriously_injured.get(),duration,modifierLevel),attacker);
         return false;
     }
 }

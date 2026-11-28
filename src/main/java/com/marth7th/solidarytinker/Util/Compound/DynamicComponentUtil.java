@@ -33,6 +33,16 @@ public class DynamicComponentUtil {
 
             int[] gradientColors = generateLinearGradient(colors, step);
             int maxIndex = gradientColors.length - 1;
+            if (maxIndex <= 0) {
+                // 只有一个颜色（或没有颜色）时不需要做滚动，直接整体上色，避免 cycleLength 为 0 的取模除零
+                int rgb = gradientColors.length > 0 ? gradientColors[0] : 0xFFFFFF;
+                MutableComponent plain = Component.empty();
+                for (int i = 0; i < fullText.length(); i++) {
+                    plain.append(Component.literal(String.valueOf(fullText.charAt(i)))
+                            .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(rgb))));
+                }
+                return plain;
+            }
             int cycleLength = 2 * maxIndex;
             long timestamp = System.currentTimeMillis();
 
@@ -54,10 +64,20 @@ public class DynamicComponentUtil {
         }
 
         private static int[] generateLinearGradient(int[] colors, int totalSteps) {
-            int[] gradient = new int[totalSteps];
+            int steps = Math.max(1, totalSteps);
+            int[] gradient = new int[steps];
+            // 颜色少于两个时没有“渐变段”，直接填充单色，避免 segments 为 0 时整数除零崩溃
+            if (colors == null || colors.length == 0) {
+                java.util.Arrays.fill(gradient, 0xFFFFFF);
+                return gradient;
+            }
+            if (colors.length == 1) {
+                java.util.Arrays.fill(gradient, colors[0] & 0xFFFFFF);
+                return gradient;
+            }
             int segments = colors.length - 1;
-            int stepsPerSegment = totalSteps / segments;
-            int remainder = totalSteps % segments;
+            int stepsPerSegment = steps / segments;
+            int remainder = steps % segments;
             int startIndex = 0;
             for (int i = 0; i < segments; i++) {
                 int currentSteps = stepsPerSegment;
@@ -73,12 +93,12 @@ public class DynamicComponentUtil {
                 float g2 = (endColor >> 8) & 0xFF;
                 float b2 = endColor & 0xFF;
                 for (int j = 0; j < currentSteps; j++) {
-                    float t = j / (float) (currentSteps - 1);
+                    float t = currentSteps > 1 ? (j / (float) (currentSteps - 1)) : 0.0F;
                     int r = (int) (r1 + (r2 - r1) * t);
                     int g = (int) (g1 + (g2 - g1) * t);
                     int b = (int) (b1 + (b2 - b1) * t);
                     int index = startIndex + j;
-                    if (index < totalSteps) {
+                    if (index < steps) {
                         gradient[index] = (r << 16) | (g << 8) | b;
                     }
                 }

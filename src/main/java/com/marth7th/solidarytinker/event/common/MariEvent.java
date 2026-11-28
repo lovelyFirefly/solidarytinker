@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.event.common;
 
 import com.hoshino.cti.util.method.GetModifierLevel;
+import com.marth7th.solidarytinker.debug.AbsorptionDebug;
 import com.marth7th.solidarytinker.register.SolidarytinkerItem;
 import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.marth7th.solidarytinker.Util.Method.SearchTools;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
@@ -131,7 +133,8 @@ public class MariEvent {
         return count;
     }
 
-    @SubscribeEvent
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHeal(LivingHealEvent event) {
         if (event.getEntity() instanceof Player player) {
             var healAmount = event.getAmount();
@@ -147,9 +150,9 @@ public class MariEvent {
                     healAmount = needHealAmount;
                     var currentAbsAmount = player.getAbsorptionAmount();
                     float maxAbsLimit = player.getMaxHealth() * overloadHealLevel * 0.5f;
-
                     if (currentAbsAmount < maxAbsLimit) {
                         float newAbsAmount = Math.min(maxAbsLimit, currentAbsAmount + abAmount);
+                        AbsorptionDebug.expectGrant(player, newAbsAmount - currentAbsAmount);
                         player.setAbsorptionAmount(newAbsAmount);
                     }
                 }

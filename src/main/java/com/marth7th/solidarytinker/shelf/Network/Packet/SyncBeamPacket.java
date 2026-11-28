@@ -9,15 +9,28 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public class SyncBeamPacket {
+    /**
+     * 普通射线（无体积，细线渲染）。
+     */
+    public static final byte STYLE_BEAM = 0;
+    /**
+     * 奔流水柱（有体积，粗壮且旋转渲染）。
+     */
+    public static final byte STYLE_TORRENT = 1;
+
     private final UUID attackerUuid;
     private final UUID targetUuid;
     private final Vec3 startPos;
     private final Vec3 endPos;
     private final int red, green, blue;
-    private final boolean isMainHand; // 新增字段
+    private final boolean isMainHand;
+    private final byte style;
 
-    // 构造函数增加参数
     public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue, boolean isMainHand) {
+        this(attackerUuid, targetUuid, startPos, endPos, red, green, blue, isMainHand, STYLE_BEAM);
+    }
+
+    public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue, boolean isMainHand, byte style) {
         this.attackerUuid = attackerUuid;
         this.targetUuid = targetUuid;
         this.startPos = startPos;
@@ -26,6 +39,7 @@ public class SyncBeamPacket {
         this.green = green;
         this.blue = blue;
         this.isMainHand = isMainHand;
+        this.style = style;
     }
 
     public SyncBeamPacket(FriendlyByteBuf buf) {
@@ -36,7 +50,8 @@ public class SyncBeamPacket {
         this.red = buf.readInt();
         this.green = buf.readInt();
         this.blue = buf.readInt();
-        this.isMainHand = buf.readBoolean(); // 读取 boolean
+        this.isMainHand = buf.readBoolean();
+        this.style = buf.readByte();
     }
 
     public static void encode(SyncBeamPacket msg, FriendlyByteBuf buf) {
@@ -52,6 +67,7 @@ public class SyncBeamPacket {
         buf.writeInt(msg.green);
         buf.writeInt(msg.blue);
         buf.writeBoolean(msg.isMainHand);
+        buf.writeByte(msg.style);
     }
 
     public static SyncBeamPacket decode(FriendlyByteBuf buf) {
@@ -61,13 +77,16 @@ public class SyncBeamPacket {
     public static void handle(SyncBeamPacket msg, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> ClientBeamRenderer.updateBeam(
                 msg.attackerUuid, msg.targetUuid, msg.startPos, msg.endPos,
-                msg.red, msg.green, msg.blue, msg.isMainHand
+                msg.red, msg.green, msg.blue, msg.isMainHand, msg.style
         ));
         ctx.get().setPacketHandled(true);
     }
 
-    // 提供 Getter 方法
     public boolean isMainHand() {
         return isMainHand;
+    }
+
+    public byte getStyle() {
+        return style;
     }
 }

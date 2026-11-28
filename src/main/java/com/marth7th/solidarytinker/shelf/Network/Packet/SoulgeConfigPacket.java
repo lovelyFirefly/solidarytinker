@@ -10,24 +10,31 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import java.util.function.Supplier;
 
 public class SoulgeConfigPacket {
-    private final boolean isSingleMode;
+    private final int mode;
     private final boolean isSmogMode;
     private final int scale;
 
-    public SoulgeConfigPacket(boolean isSingleMode, boolean isSmogMode, int scale) {
-        this.isSingleMode = isSingleMode;
+    public SoulgeConfigPacket(int mode, boolean isSmogMode, int scale) {
+        this.mode = mode;
         this.isSmogMode = isSmogMode;
         this.scale = scale;
     }
 
+    /**
+     * 兼容旧调用（只有单头/多头两种状态时使用）。
+     */
+    public SoulgeConfigPacket(boolean isSingleMode, boolean isSmogMode, int scale) {
+        this(isSingleMode ? 1 : 0, isSmogMode, scale);
+    }
+
     public SoulgeConfigPacket(FriendlyByteBuf buf) {
-        this.isSingleMode = buf.readBoolean();
+        this.mode = buf.readInt();
         this.isSmogMode = buf.readBoolean();
         this.scale = buf.readInt();
     }
 
     public void toBytes(FriendlyByteBuf buf) {
-        buf.writeBoolean(isSingleMode);
+        buf.writeInt(mode);
         buf.writeBoolean(isSmogMode);
         buf.writeInt(scale);
     }
@@ -38,7 +45,7 @@ public class SoulgeConfigPacket {
             ServerPlayer sender = context.getSender();
             if (sender != null) {
                 IToolStackView tool = ToolStack.from(sender.getMainHandItem());
-                SoulgeHelper.setSingleMode(tool, isSingleMode);
+                SoulgeHelper.setMode(tool, mode);
                 SoulgeHelper.setSmogMode(tool, isSmogMode);
                 SoulgeHelper.setExtraBurnScale(tool, scale);
             }

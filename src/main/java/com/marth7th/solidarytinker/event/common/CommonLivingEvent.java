@@ -67,10 +67,8 @@ public class CommonLivingEvent {
 
         var instance = living.getEffect(SolidarytinkerEffects.seriously_injured.get());
         if (instance != null) {
-            int level = instance.getAmplifier() - 1;
-            if (level > 3) {
-                level = 3;
-            }
+            //重伤II级起每级-30%回复, 至多-90%
+            int level = Math.min(instance.getAmplifier(), 3);
             healAmount *= Math.max(1 - (0.3f * level), 0);
         }
         if (event.getEntity().hasEffect(SolidarytinkerEffects.mercurypoisoning.get())) {
@@ -97,18 +95,16 @@ public class CommonLivingEvent {
         }
         var injuredEffect = entity.getEffect(SolidarytinkerEffects.seriously_injured.get());
         if (injuredEffect != null) {
-            int level = injuredEffect.getAmplifier() + 1;
-            float bladeBonus = level * 0.15f;
-            if(level>4){
-                bladeBonus*=2f;
-            }
-            damageMultiplier += bladeBonus;
+            //本词条 amplifier 即词条等级: 前3级每级+10%, 之后每级+20%, 至多+90%
+            int level = injuredEffect.getAmplifier();
+            float injuredBonus = level <= 3 ? level * 0.10f : 0.30f + (level - 3) * 0.20f;
+            damageMultiplier += Math.min(injuredBonus, 0.9f);
         }
         var healEffect = entity.getEffect(SolidarytinkerEffects.healhysteresis.get());
         if (healEffect != null) {
             int level = healEffect.getAmplifier();
             float scale = (level > 4) ? 0.4f : 0.2f;
-            damageMultiplier *= (1.0f + (level * scale));
+            damageMultiplier *= (1.0f + Math.min(0.9f,(level * scale)));
         }
         if(entity.getPersistentData().getBoolean("solidarytinker:brittle")){
             damageMultiplier *=1.3f;
@@ -374,14 +370,17 @@ public class CommonLivingEvent {
         var source = event.getSource();
         var sourceID = source.getMsgId();
         if (sourceID.equals("dementor") || sourceID.equals("dispell")) return;
-        if (ModifierLevel.getTotalArmorModifierlevel(player, SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId()) > 0) {
-            int blockNumber = TacticsProtect.getTotalBlockNumber(player);
+        var modifierID = SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId();
+        if (ModifierLevel.getTotalArmorModifierlevel(player, modifierID) > 0) {
+            int blockNumber = TacticsProtect.getTotalBlockNumber(player, modifierID);
             if (blockNumber > 0 && event.getAmount() >= 1) {
                 event.setCanceled(true);
                 var armorList = player.getInventory().armor;
                 for (ItemStack armor : armorList) {
                     if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
                     var view = ToolStack.from(armor);
+                    //只消耗仍然带有该词条的护甲,替换部件后残留在 persistentData 里的层数不能继续当盾用
+                    if (view.getModifierLevel(modifierID) == 0) continue;
                     int currentAmount = TacticsProtect.getBlockNumber(view);
                     if (currentAmount > 0) {
                         TacticsProtect.setBlockNumber(view, currentAmount - 1);
@@ -398,9 +397,10 @@ public class CommonLivingEvent {
         var source = event.getSource();
         var sourceID = source.getMsgId();
         if (sourceID.equals("dementor") || sourceID.equals("dispell")) return;
-        int level = ModifierLevel.getTotalArmorModifierlevel(player, SolidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId());
+        var modifierID = SolidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId();
+        int level = ModifierLevel.getTotalArmorModifierlevel(player, modifierID);
         if (level > 0) {
-            int blockNumber = Collapse.getTotalBlockNumber(player);
+            int blockNumber = Collapse.getTotalBlockNumber(player, modifierID);
             int max = level * 6;
             int per = blockNumber / max;
             if (blockNumber > 0 && event.getAmount() >= player.getMaxHealth() * 0.1f) {
@@ -410,6 +410,8 @@ public class CommonLivingEvent {
                 for (ItemStack armor : armorList) {
                     if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
                     var view = ToolStack.from(armor);
+                    //只消耗仍然带有该词条的护甲
+                    if (view.getModifierLevel(modifierID) == 0) continue;
                     int currentAmount = Collapse.getBlockNumber(view);
                     if (currentAmount > 0) {
                         Collapse.setBlockNumber(view, currentAmount - 1);
@@ -442,17 +444,21 @@ public class CommonLivingEvent {
         if (event.side.isServer() && event.phase == TickEvent.Phase.END) {
             if (player.tickCount % 30 == 0) {
                 var modifierID = SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId();
-                if (ModifierLevel.getTotalArmorModifierlevel(player, modifierID) > 0) {
-                    for (ItemStack armor : player.getInventory().armor) {
-                        if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                        var view = ToolStack.from(armor);
-                        int currentModifierLevel = view.getModifierLevel(modifierID);
-                        if (currentModifierLevel == 0) continue;
-                        var currentBlockNumber = TacticsProtect.getBlockNumber(view);
-                        if (currentBlockNumber >= 15 * currentModifierLevel) continue;
-                        TacticsProtect.setBlockNumber(view, Math.min(currentBlockNumber + 1, 15 * currentModifierLevel));
-                        break;
+                for (ItemStack armor : player.getInventory().armor) {
+                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
+                    var view = ToolStack.from(armor);
+                    int currentModifierLevel = view.getModifierLevel(modifierID);
+                    if (currentModifierLevel == 0) {
+                        //词条已被替换掉: 清掉残留层数, 避免换回星野部件时又冒出来
+                        if (TacticsProtect.getBlockNumber(view) > 0) {
+                            TacticsProtect.setBlockNumber(view, 0);
+                        }
+                        continue;
                     }
+                    var currentBlockNumber = TacticsProtect.getBlockNumber(view);
+                    if (currentBlockNumber >= 15 * currentModifierLevel) continue;
+                    TacticsProtect.setBlockNumber(view, Math.min(currentBlockNumber + 1, 15 * currentModifierLevel));
+                    break;
                 }
             }
         }
@@ -464,17 +470,21 @@ public class CommonLivingEvent {
         if (event.side.isServer() && event.phase == TickEvent.Phase.END) {
             if (player.tickCount % 120 == 0) {
                 var modifierID = SolidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId();
-                if (ModifierLevel.getTotalArmorModifierlevel(player, modifierID) > 0) {
-                    for (ItemStack armor : player.getInventory().armor) {
-                        if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                        var view = ToolStack.from(armor);
-                        int currentModifierLevel = view.getModifierLevel(modifierID);
-                        if (currentModifierLevel == 0) continue;
-                        var currentBlockNumber = Collapse.getBlockNumber(view);
-                        if (currentBlockNumber >= 6 * currentModifierLevel) continue;
-                        Collapse.setBlockNumber(view, Math.min(currentBlockNumber + 1, 6 * currentModifierLevel));
-                        break;
+                for (ItemStack armor : player.getInventory().armor) {
+                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
+                    var view = ToolStack.from(armor);
+                    int currentModifierLevel = view.getModifierLevel(modifierID);
+                    if (currentModifierLevel == 0) {
+                        //词条已被替换掉: 清掉残留层数
+                        if (Collapse.getBlockNumber(view) > 0) {
+                            Collapse.setBlockNumber(view, 0);
+                        }
+                        continue;
                     }
+                    var currentBlockNumber = Collapse.getBlockNumber(view);
+                    if (currentBlockNumber >= 6 * currentModifierLevel) continue;
+                    Collapse.setBlockNumber(view, Math.min(currentBlockNumber + 1, 6 * currentModifierLevel));
+                    break;
                 }
             }
         }
@@ -534,7 +544,7 @@ public class CommonLivingEvent {
                     float abAmount = serverPlayer.getAbsorptionAmount();
                     float maxHealth = serverPlayer.getMaxHealth();
                     if (abAmount < maxHealth * 2) {
-                        serverPlayer.setAbsorptionAmount(abAmount + maxHealth * 0.04f);
+                        serverPlayer.setAbsorptionAmount(Math.min(maxHealth*2f, abAmount + maxHealth * 0.04f));
                     }
                     serverPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 1, false, false));
                 }
@@ -551,7 +561,7 @@ public class CommonLivingEvent {
                 }
                 int currentStagnation = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
                 STChannel.SendToPlayer(new StagnationUpdatePacket(cdArray[0], cdArray[1], cdArray[2], cdArray[3], currentStagnation), serverPlayer);
-                STChannel.SendToPlayer(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer)), serverPlayer);
+                STChannel.SendToPlayer(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer, SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId())), serverPlayer);
             }
         }
     }

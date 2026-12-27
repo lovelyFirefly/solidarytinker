@@ -13,11 +13,7 @@ import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.PerceptionRapier;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
 import com.marth7th.solidarytinker.tools.toolDefinitions;
 import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
-import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +47,6 @@ public class SolidarytinkerItem {
     private static final Item.Properties TOOL = (new Item.Properties()).tab(SolidarytinkerTab.TOOL).stacksTo(1);
     private static final Item.Properties PART = (new Item.Properties()).tab(SolidarytinkerTab.TOOL).stacksTo(64);
     private static final Item.Properties CASTS = (new Item.Properties()).tab(SolidarytinkerTab.CASTS).stacksTo(64);
-    private static final Item.Properties HIDDEN_PAINT = (new Item.Properties()).stacksTo(1);
     public static final CastItemObject trident_head_cast = OTHER_ITEM.registerCast("trident_head", CASTS);
     public static final CastItemObject key_cast = OTHER_ITEM.registerCast("key", CASTS);
     public static final RegistryObject<Item> leadamalgamation_ingot = ITEMS.register("leadamalgamation_ingot", () -> new Item(INGOT));
@@ -88,60 +83,53 @@ public class SolidarytinkerItem {
     public static final RegistryObject<Item> alid_ingot = ITEMS.register("alid_ingot",()-> new Item(INGOT));
     public static final RegistryObject<Item> charged_bread = ITEMS.register("charged_bread", ChargedBread::new);
     public static final RegistryObject<Item> evilshine_ingot = ITEMS.register("evilshine_ingot",()-> new Item(INGOT));
-    public static final RegistryObject<Item> mari_Painting = ITEMS.register(SolidarytinkerBlock.Mari_Painting.getId().getPath(), () -> new BlockItem(SolidarytinkerBlock.Mari_Painting.get(),HIDDEN_PAINT));
-    public static final DeferredRegister<PaintingVariant> PAINTING_VARIANTS =
-            DeferredRegister.create(Registry.PAINTING_VARIANT_REGISTRY, MOD_ID);
 
-    public static final ResourceKey<PaintingVariant> MY_PAINTING = ResourceKey.create(Registry.PAINTING_VARIANT_REGISTRY, new ResourceLocation(MOD_ID, "mari"));
-    public static final RegistryObject<PaintingVariant> MARI =
-            PAINTING_VARIANTS.register("mari", () -> new PaintingVariant(64, 64));
 
     public static final RegistryObject<Item> blast_burner = ITEMS.register("blast_burner", () -> new Item(INGOT) {
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-            pTooltipComponents.add(Component.literal("单格10000多哈夫币感觉不如固态硬盘").withStyle(style -> style.withColor(0xaa00ff)));
+            pTooltipComponents.add(Component.translatable("text.solidarytinker.solidarytinkeritem.over_10_000_haavk").withStyle(style -> style.withColor(0xaa00ff)));
         }
     });
     public static final RegistryObject<Item> elysia = ITEMS.register("elysia_ingot", () -> new Item(INGOT) {
         @Override
         public Component getName(ItemStack p_41458_) {
-            return Component.literal("爱莉希雅").withStyle(style -> style.withColor(0xffaaff));
+            return Component.translatable("text.solidarytinker.solidarytinkeritem.elysia").withStyle(style -> style.withColor(0xffaaff));
         }
 
         @Override
         public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-            pTooltipComponents.add(DynamicComponentUtil.scrollColorfulText.getColorfulText("素手挽清风", null, new int[]{0xffd0f8, 0xffaaff, 0xed8eff}, 20, 20, false));
+            pTooltipComponents.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(Component.translatable("text.solidarytinker.solidarytinkeritem.a_gentle_hand_catches").getString(), null, new int[]{0xffd0f8, 0xffaaff, 0xed8eff}, 20, 20, false));
         }
     });
     public static final RegistryObject<ToolTipedIngot> lochi_mari_ingot = ITEMS.register("lochi_mari_ingot", () -> new ToolTipedIngot(INGOT, 0xffaa7f,
-            List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
-                    Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
-            List.of(Component.literal("如你所见,这是一只橘猫,莱特兰的生命精华和生命块,还有奇迹锭似乎有某种奇特的能力可以提取灵魂").withStyle(style -> style.withColor(0xffc89b)),
-                    Component.literal("你或许需要像信标摆放一样摆放生命块,在副手携带奇迹锭,并且对一只红虎斑猫使用生命精华").withStyle(style -> style.withColor(0xffc89b))),
-            List.of(Component.literal("其实这只猫只是短暂虚弱一会,才不是草帽小子,别瞎想！").withStyle(style -> style.withColor(0xcafbff))
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.art_by").withStyle(style -> style.withColor(0x83ffff)),
+                    Component.translatable("text.solidarytinker.solidarytinkeritem.hold_shift_for_acquisition").withStyle(style -> style.withColor(0x99ffb6))),
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.it_s_an_orange").withStyle(style -> style.withColor(0xffc89b)),
+                    Component.translatable("text.solidarytinker.solidarytinkeritem.build_a_beacon_pyramid").withStyle(style -> style.withColor(0xffc89b))),
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.the_cat_is_only").withStyle(style -> style.withColor(0xcafbff))
             )));
     public static final RegistryObject<ToolTipedIngot> sport_lochi_mari_ingot = ITEMS.register("sport_lochi_mari_ingot", () -> new ToolTipedIngot(INGOT, 0xffaa7f,
-            List.of(Component.literal("由 ฅ呜喵ฅ 绘制").withStyle(style -> style.withColor(0x83ffff)),
-                    Component.literal("按下shift查看获取方法,按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
-            List.of(Component.literal("有些时候或许你需要逆向思维").withStyle(style -> style.withColor(0xffc89b))),
-            List.of(Component.literal("嗯？你在期待些什么").withStyle(style -> style.withColor(0xcafbff))
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.art_by").withStyle(style -> style.withColor(0x83ffff)),
+                    Component.translatable("text.solidarytinker.solidarytinkeritem.hold_shift_for_acquisition").withStyle(style -> style.withColor(0x99ffb6))),
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.sometimes_it_helps_to").withStyle(style -> style.withColor(0xffc89b))),
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.hm_what_were_you").withStyle(style -> style.withColor(0xcafbff))
             )));
     public static final RegistryObject<ToolTipedIngot> llk_ingot = ITEMS.register("llk_ingot", () -> new ToolTipedIngot(INGOT, 0xcb63ff,
-            List.of(Component.literal("由 苏茶茶 绘制").withStyle(style -> style.withColor(0xcb63ff)),
-                    Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0x99ffb6))),
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.art_by_su_chacha").withStyle(style -> style.withColor(0xcb63ff)),
+                    Component.translatable("text.solidarytinker.solidarytinkeritem.hold_alt_for_an").withStyle(style -> style.withColor(0x99ffb6))),
             List.of(),
-            List.of(Component.literal("露露卡还只是个孩子").withStyle(style -> style.withColor(0xcb63ff))
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.luluka_is_just_a").withStyle(style -> style.withColor(0xcb63ff))
             )));
     public static final RegistryObject<ToolTipedIngot> mika_ingot = ITEMS.register("mika_ingot", () -> new ToolTipedIngot(INGOT, 0xfbbeff,
-            List.of(Component.literal("苏茶茶 贡献者材料").withStyle(style -> style.withColor(0xfbbeff)),
-                    Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0xfbbeff))),
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.contributor_material_by_su").withStyle(style -> style.withColor(0xfbbeff)),
+                    Component.translatable("text.solidarytinker.solidarytinkeritem.hold_alt_for_an").withStyle(style -> style.withColor(0xfbbeff))),
             List.of(),
-            List.of(Component.literal("这个贡献者是个sbllk").withStyle(style -> style.withColor(0xfbbeff))
+            List.of(Component.translatable("text.solidarytinker.solidarytinkeritem.this_contributor_is_an").withStyle(style -> style.withColor(0xfbbeff))
             )));
 
     public static void register(IEventBus bus){
         ITEMS.register(bus);
         OTHER_ITEM.register(bus);
-        PAINTING_VARIANTS.register(bus);
     }
 }

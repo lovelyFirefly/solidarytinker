@@ -1,0 +1,30 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item": "aquaculture:neptunium_block",
+      "amount_needed": 2
+    },
+    {
+      "item": "l2complements:guardian_rune"
+    },
+    {
+      "item": "aquaculture:neptunium_block",
+      "amount_needed": 2
+    },
+    {
+      "item": "aquamirae:abyssal_amethyst",
+      "amount_needed": 2
+    },
+    {
+      "item": "aquamirae:abyssal_amethyst",
+      "amount_needed": 2
+    }
+  ],
+  "level": 2,
+  "result": "solidarytinker:left_dragon",
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

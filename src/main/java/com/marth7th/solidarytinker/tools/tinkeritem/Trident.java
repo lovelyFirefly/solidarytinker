@@ -67,15 +67,6 @@ public class Trident extends ModifiableItem {
                     if (j == 0 && k == 0 || (j > 0 && !player.isInWater() && !player.level.isRaining()) && k == 0) {
                         tinkertrident throwntrident = new tinkertrident(level, player, stack);
                         throwntrident.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.5F + (float) j * 0.5F, 1.0F);
-                        float value = SolidarytinkerConfig.TridentDamage.get().floatValue();
-                        float baseArrowDamage = tool.getStats().get(ToolStats.ATTACK_DAMAGE) * value;
-                        throwntrident.setBaseDamage(ConditionalStatModifierHook.getModifiedStat(tool, player, ToolStats.ATTACK_DAMAGE, baseArrowDamage));
-                        ModifierNBT modifiers = tool.getModifiers();
-                        throwntrident.getCapability(EntityModifierCapability.CAPABILITY).ifPresent(cap -> cap.setModifiers(modifiers));
-                        NamespacedNBT arrowData = PersistentDataCapability.getOrWarn(throwntrident);
-                        for (ModifierEntry entry : modifiers.getModifiers()) {
-                            entry.getHook(ModifierHooks.PROJECTILE_LAUNCH).onProjectileLaunch(tool, entry, livingEntity, throwntrident, throwntrident, arrowData, true);
-                        }
                         if (player.getAbilities().instabuild) {
                             throwntrident.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
                         }
@@ -101,7 +92,7 @@ public class Trident extends ModifiableItem {
                     f3 *= f5 / f4;
                     player.push(f1, f2, f3);
                     player.startAutoSpinAttack(20);
-                    IToolStackView stackView = ToolStack.from(player.getMainHandItem());
+                    IToolStackView stackView = ToolStack.from(stack);
                     ToolDamageUtil.damageAnimated(stackView, 10, player);
                     if (player.isOnGround()) {
                         player.move(MoverType.SELF, new Vec3(0.0D, (double) 1.1999999F, 0.0D));

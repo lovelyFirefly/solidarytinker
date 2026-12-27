@@ -137,6 +137,6 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
         if (player == null) return;
         float amount = getShieldAmount(iToolStackView);
         var stringAmount = String.format("%.2f", amount);
-        list.add(Component.literal("圣光护盾剩余量:" + stringAmount).withStyle(style -> style.withColor(0xffba81)));
+        list.add(Component.translatable("text.solidarytinker.lightshield.holy_shield_remaining", stringAmount).withStyle(style -> style.withColor(0xffba81)));
     }
 }

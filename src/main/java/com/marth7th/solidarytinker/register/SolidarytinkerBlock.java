@@ -1,6 +1,5 @@
 package com.marth7th.solidarytinker.register;
 
-import com.marth7th.solidarytinker.Items.SpecialPainting;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -16,7 +15,5 @@ public class SolidarytinkerBlock {
     public static final RegistryObject<Block> dwarf_block = BLOCK.register("dwarf_block",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.BONE_BLOCK)));
 
-    public static final RegistryObject<Block> Mari_Painting = BLOCK.register("mari_painting",
-            SpecialPainting::new);
 
 }

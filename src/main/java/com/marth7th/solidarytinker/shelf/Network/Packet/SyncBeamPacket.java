@@ -25,12 +25,20 @@ public class SyncBeamPacket {
     private final int red, green, blue;
     private final boolean isMainHand;
     private final byte style;
+    /**
+     * 是否无视方块遮挡（zywooplay 词条），服务端已完成不裁剪计算
+     */
+    private final boolean pierce;
 
     public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue, boolean isMainHand) {
-        this(attackerUuid, targetUuid, startPos, endPos, red, green, blue, isMainHand, STYLE_BEAM);
+        this(attackerUuid, targetUuid, startPos, endPos, red, green, blue, isMainHand, STYLE_BEAM, false);
     }
 
     public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue, boolean isMainHand, byte style) {
+        this(attackerUuid, targetUuid, startPos, endPos, red, green, blue, isMainHand, style, false);
+    }
+
+    public SyncBeamPacket(UUID attackerUuid, UUID targetUuid, Vec3 startPos, Vec3 endPos, int red, int green, int blue, boolean isMainHand, byte style, boolean pierce) {
         this.attackerUuid = attackerUuid;
         this.targetUuid = targetUuid;
         this.startPos = startPos;
@@ -40,6 +48,7 @@ public class SyncBeamPacket {
         this.blue = blue;
         this.isMainHand = isMainHand;
         this.style = style;
+        this.pierce = pierce;
     }
 
     public SyncBeamPacket(FriendlyByteBuf buf) {
@@ -52,6 +61,7 @@ public class SyncBeamPacket {
         this.blue = buf.readInt();
         this.isMainHand = buf.readBoolean();
         this.style = buf.readByte();
+        this.pierce = buf.readBoolean();
     }
 
     public static void encode(SyncBeamPacket msg, FriendlyByteBuf buf) {
@@ -68,6 +78,7 @@ public class SyncBeamPacket {
         buf.writeInt(msg.blue);
         buf.writeBoolean(msg.isMainHand);
         buf.writeByte(msg.style);
+        buf.writeBoolean(msg.pierce);
     }
 
     public static SyncBeamPacket decode(FriendlyByteBuf buf) {
@@ -77,7 +88,7 @@ public class SyncBeamPacket {
     public static void handle(SyncBeamPacket msg, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> ClientBeamRenderer.updateBeam(
                 msg.attackerUuid, msg.targetUuid, msg.startPos, msg.endPos,
-                msg.red, msg.green, msg.blue, msg.isMainHand, msg.style
+                msg.red, msg.green, msg.blue, msg.isMainHand, msg.style, msg.pierce
         ));
         ctx.get().setPacketHandled(true);
     }
@@ -88,5 +99,9 @@ public class SyncBeamPacket {
 
     public byte getStyle() {
         return style;
+    }
+
+    public boolean isPierce() {
+        return pierce;
     }
 }

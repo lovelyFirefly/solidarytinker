@@ -21,6 +21,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 
 import java.util.Iterator;
@@ -58,6 +59,37 @@ public class ClientBeamRenderer {
     );
 
     /**
+     * 奔流水柱穿过方块时使用的 RenderType：关闭深度测试，保证被墙挡住的部分也能看见。
+     */
+    private static final RenderType BEAM_THROUGH_RENDER_TYPE = RenderType.create(
+            "solidarytinker_cylinder_beam_through",
+            DefaultVertexFormat.POSITION_COLOR,
+            VertexFormat.Mode.QUADS,
+            256,
+            false,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(GameRenderer::getPositionColorShader))
+                    .setTransparencyState(new RenderStateShard.TransparencyStateShard("translucent_transparency",
+                            () -> {
+                                RenderSystem.enableBlend();
+                                RenderSystem.blendFuncSeparate(
+                                        GL14.GL_SRC_ALPHA, GL14.GL_ONE_MINUS_SRC_ALPHA,
+                                        GL14.GL_ONE, GL14.GL_ONE_MINUS_SRC_ALPHA
+                                );
+                            },
+                            () -> {
+                                RenderSystem.disableBlend();
+                                RenderSystem.defaultBlendFunc();
+                            }
+                    ))
+                    .setCullState(new RenderStateShard.CullStateShard(false))
+                    .setWriteMaskState(new RenderStateShard.WriteMaskStateShard(true, false))
+                    .setDepthTestState(new RenderStateShard.DepthTestStateShard("always", GL11.GL_ALWAYS))
+                    .createCompositeState(false)
+    );
+
+    /**
      * 奔流水柱的半径，约 1 格。
      */
     private static final double TORRENT_RADIUS = 1.0D;
@@ -84,6 +116,7 @@ public class ClientBeamRenderer {
 
             MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
             VertexConsumer buffer = bufferSource.getBuffer(BEAM_RENDER_TYPE);
+            VertexConsumer throughBuffer = bufferSource.getBuffer(BEAM_THROUGH_RENDER_TYPE);
 
             poseStack.pushPose();
             poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
@@ -119,6 +152,7 @@ public class ClientBeamRenderer {
                     // 奔流模式：独立渲染，起点在武器手前方，落点按当前瞄准方向重新裁剪
                     Vec3 torrentStart = beam.start;
                     Vec3 torrentEnd = beam.end;
+                    boolean pierce = beam.pierce;
                     if (isLocalOwner) {
                         float partialTick = mc.getPartialTick();
                         Vec3 eyePos = mc.player.getEyePosition(partialTick);
@@ -129,7 +163,11 @@ public class ClientBeamRenderer {
                                 .add(side.scale(beam.isMainHand ? -0.25 : 0.25))
                                 .add(0, 0.05, 0);
 
-                        torrentEnd = projectEnd(mc, aimOrigin, look, beam.end.distanceTo(beam.start));
+                        double beamLength = beam.end.distanceTo(beam.start);
+                        // zywooplay 词条下水柱无视方块，长度直接取服务端同步的全长
+                        torrentEnd = pierce
+                                ? aimOrigin.add(look.scale(Math.max(0.0D, beamLength)))
+                                : projectEnd(mc, aimOrigin, look, beamLength);
                         torrentStart = handPosition(mc.player, look, side, beam.isMainHand, partialTick);
                         // 落点很近时把起点沿视线收回来，避免柱体反向
                         double startAlong = torrentStart.subtract(aimOrigin).dot(look);
@@ -139,6 +177,11 @@ public class ClientBeamRenderer {
                         }
                     }
                     renderTorrentBeam(buffer, matrix, torrentStart, torrentEnd, beam.r, beam.g, beam.b, beamAlpha, currentTime);
+                    if (pierce) {
+                        // 穿透时额外画一层关闭深度的虚影，让被方块挡住的部分也能看见
+                        renderTorrentBeam(throughBuffer, matrix, torrentStart, torrentEnd, beam.r, beam.g, beam.b,
+                                Math.max(40, beamAlpha * 55 / 100), currentTime);
+                    }
                 } else {
                     // 单头 / 多头射线：保持最初的渲染逻辑，起点只从眼睛前方一点点出发
                     Vec3 rayStart = beam.start;
@@ -158,6 +201,7 @@ public class ClientBeamRenderer {
             }
             poseStack.popPose();
             bufferSource.endBatch(BEAM_RENDER_TYPE);
+            bufferSource.endBatch(BEAM_THROUGH_RENDER_TYPE);
         }
     }
 
@@ -390,15 +434,19 @@ public class ClientBeamRenderer {
     }
 
     public static void updateBeam(UUID attackerUuid, UUID targetUuid, Vec3 start, Vec3 end, int r, int g, int b, boolean isMainHand) {
-        updateBeam(attackerUuid, targetUuid, start, end, r, g, b, isMainHand, SyncBeamPacket.STYLE_BEAM);
+        updateBeam(attackerUuid, targetUuid, start, end, r, g, b, isMainHand, SyncBeamPacket.STYLE_BEAM, false);
     }
 
     public static void updateBeam(UUID attackerUuid, UUID targetUuid, Vec3 start, Vec3 end, int r, int g, int b, boolean isMainHand, byte style) {
+        updateBeam(attackerUuid, targetUuid, start, end, r, g, b, isMainHand, style, false);
+    }
+
+    public static void updateBeam(UUID attackerUuid, UUID targetUuid, Vec3 start, Vec3 end, int r, int g, int b, boolean isMainHand, byte style, boolean pierce) {
         BeamKey key = new BeamKey(attackerUuid, targetUuid);
         BeamData beam = ACTIVE_BEAMS.get(key);
         long currentTime = System.currentTimeMillis();
         if (beam == null) {
-            ACTIVE_BEAMS.put(key, new BeamData(start, end, r, g, b, isMainHand, style, currentTime));
+            ACTIVE_BEAMS.put(key, new BeamData(start, end, r, g, b, isMainHand, style, pierce, currentTime));
         } else {
             beam.start = start;
             beam.end = end;
@@ -407,6 +455,7 @@ public class ClientBeamRenderer {
             beam.b = b;
             beam.isMainHand = isMainHand;
             beam.style = style;
+            beam.pierce = pierce;
             beam.lastUpdateTime = currentTime;
         }
     }
@@ -416,9 +465,10 @@ public class ClientBeamRenderer {
         int r, g, b;
         boolean isMainHand;
         byte style;
+        boolean pierce;
         long lastUpdateTime;
 
-        public BeamData(Vec3 start, Vec3 end, int r, int g, int b, boolean isMainHand, byte style, long lastUpdateTime) {
+        public BeamData(Vec3 start, Vec3 end, int r, int g, int b, boolean isMainHand, byte style, boolean pierce, long lastUpdateTime) {
             this.start = start;
             this.end = end;
             this.r = r;
@@ -426,6 +476,7 @@ public class ClientBeamRenderer {
             this.b = b;
             this.isMainHand = isMainHand;
             this.style = style;
+            this.pierce = pierce;
             this.lastUpdateTime = lastUpdateTime;
         }
     }

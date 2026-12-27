@@ -68,7 +68,7 @@ public class SomatizationDemon extends Modifier implements InventoryTickModifier
         float scale=current/10f;
         var string=String.format("%.2f",scale);
         if(player==null)return;
-        var com= DynamicComponentUtil.BreathColorfulText.getColorfulText("目前的躯体化程度", ":" + string+"%",new int[] {0x99b1ff},60,1000,0.3f,false);
+        var com= DynamicComponentUtil.BreathColorfulText.getColorfulText(Component.translatable("text.solidarytinker.somatizationdemon.somatization").getString(), ":" + string+"%",new int[] {0x99b1ff},60,1000,0.3f,false);
         tooltip.add(com);
     }
 }

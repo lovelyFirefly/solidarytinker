@@ -1,7 +1,9 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Soulge;
 
 
+import com.hoshino.cti.Modifier.genre.elemental.radiance.InteractFinishHook;
 import com.marth7th.solidarytinker.Modifiers.Tool.Soulge.LifeFormCollapseRay;
+import com.marth7th.solidarytinker.Modifiers.Tool.Soulge.SoulgeAttackUtil;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.Util.Compound.DynamicComponentUtil;
 import com.marth7th.solidarytinker.extend.interfaces.LocateSoulgeKiller;
@@ -18,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -64,20 +67,14 @@ public class SoulGe extends ModifiableItem {
     public static ResourceLocation TEMPERATURE_COOLDOWN_TICK = Solidarytinker.getResource("temperature_cooldown_tick");
     public static ResourceLocation EXTRA_BURN_SCALE = Solidarytinker.getResource("extra_burn_scale");
     public static ResourceLocation HAS_USED_TICK = Solidarytinker.getResource("soulge_has_used");
-    /** 主模式：0 = 多头，1 = 单头，2 = 奔流 */
     public static ResourceLocation SOULGE_MODE = Solidarytinker.getResource("soulge_mode");
 
     public static final int MODE_MULTIPLE = 0;
     public static final int MODE_SINGLE = 1;
     public static final int MODE_TORRENT = 2;
 
-    /** 奔流模式水柱半径（格） */
-    public static final double TORRENT_RADIUS = 1.0D;
-    /** 奔流模式伤害判定间隔（tick） */
-    public static final int TORRENT_HIT_INTERVAL = 4;
-    /** 奔流模式水柱没有锁定目标，用这个空 UUID 作为同步包的占位目标 */
+    public static final double TORRENT_RADIUS = 1.5D;
     private static final UUID TORRENT_NO_TARGET = new UUID(0L, 0L);
-    /** 水柱起点相对眼睛的偏移：略微向下、向前，再横向偏到持武器的那只手 */
     private static final double HAND_DOWN = 0.30D;
     private static final double HAND_FORWARD = 2.30D;
     private static final double HAND_SIDE = 1.50D;
@@ -100,6 +97,23 @@ public class SoulGe extends ModifiableItem {
         } else {
             playerIn.startUsingItem(hand);
             return InteractionResultHolder.consume(itemstack);
+        }
+    }
+
+    /**
+     * 松开右键时把「结束使用」派发给工具上的词条。
+     * 原版只按 active modifier 派发，而魂戈的使用状态是自己开的，active modifier 永远不会被设置，
+     * 所以这里手动补一次，让 onUseStop 之类的收尾逻辑能正常触发。
+     */
+    @Override
+    public void releaseUsing(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity, int timeLeft) {
+        super.releaseUsing(stack, level, entity, timeLeft);
+        if (level.isClientSide || !(entity instanceof Player)) {
+            return;
+        }
+        IToolStackView tool = ToolStack.from(stack);
+        for (ModifierEntry entry : tool.getModifierList()) {
+            entry.getHook(ModifierHooks.GENERAL_INTERACT).onStoppedUsing(tool, entry, entity, timeLeft);
         }
     }
 
@@ -148,8 +162,7 @@ public class SoulGe extends ModifiableItem {
         boolean isSmogMode = SoulgeHelper.isSmogMode(tool);
 
         String mode = SoulgeHelper.getModeName(tool);
-        String smogMode = "非黑雾模式";
-        // 渐变色至少给 3 个颜色，避免单色数组触发滚动渐变时的除零问题
+        String smogMode = Component.translatable("text.solidarytinker.soulge.standard_mode").getString();
         int[] smogColor = new int[]{0xe6e6e6, 0xc9c9c9, 0xa9a9a9};
         if (isSingleMode) {
             color = new int[]{0xff0000, 0xffff77, 0x2696ff};
@@ -162,7 +175,7 @@ public class SoulGe extends ModifiableItem {
         }
 
         if (isSmogMode) {
-            smogMode = "黑雾模式";
+            smogMode = Component.translatable("text.solidarytinker.soulge.black_mist_mode").getString();
             smogColor = new int[]{0x44b2bc, 0x36bcb3, 0x409d86};
         }
         var fluidStack = ToolTankHelper.TANK_HELPER.getFluid(tool);
@@ -192,11 +205,11 @@ public class SoulGe extends ModifiableItem {
         }
 
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                "当前魂戈模式",
+                Component.translatable("text.solidarytinker.soulge.soul_glaive_mode").getString(),
                 ":" + mode, color, textStep, textSpeed, false));
         if (enableSmogMode(tool)) {
             builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                    "当前魂戈蓄能模式",
+                    Component.translatable("text.solidarytinker.soulge.soul_glaive_charge_mode").getString(),
                     ":" + smogMode, smogColor, textStep, textSpeed, false));
         }
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
@@ -213,19 +226,19 @@ public class SoulGe extends ModifiableItem {
                 ":" + String.format("%d", Math.round(tool.getStats().get(SolidarytinkerToolstats.KILLTHRESHOLD) * 100)) + "%", color, textStep, textSpeed, true));
         if (isSingleMode) {
             builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                    "流体名称",
+                    Component.translatable("text.solidarytinker.soulge.fluid").getString(),
                     ":" + fluidName, color, textStep, textSpeed, false));
             if (hasCorrectFluid) {
                 builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                        "流体额外伤害倍率",
+                        Component.translatable("text.solidarytinker.soulge.fluid_damage_multiplier").getString(),
                         ":" + burnScale * 100 + "%", color, textStep, textSpeed, false));
-            } else builder.add(Component.literal("错误或空的流体,现在为默认倍率"));
+            } else builder.add(Component.translatable("text.solidarytinker.soulge.invalid_or_missing_fluid"));
             if (hasOverloadModifier) {
                 builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                        "燃料消耗倍率",
+                        Component.translatable("text.solidarytinker.soulge.fuel_consumption_multiplier").getString(),
                         ":" + extraFuelScale, color, textStep, textSpeed, false));
                 builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                        "超载燃烧额外伤害倍率",
+                        Component.translatable("text.solidarytinker.soulge.overload_burn_damage_multiplier").getString(),
                         ":" + String.format("%f", extraDamageScale * 100f) + "%", color, textStep, textSpeed, false));
             }
         }
@@ -262,7 +275,9 @@ public class SoulGe extends ModifiableItem {
 
     @Override
     public void onUseTick(@NotNull Level pLevel, @NotNull LivingEntity attacker, @NotNull ItemStack stack, int timeLeft) {
+        super.onUseTick(pLevel,attacker,stack,timeLeft);
         IToolStackView tool = ToolStack.from(stack);
+
         var level = attacker.getLevel();
 
         if (!attacker.isAlive()) return;
@@ -273,11 +288,18 @@ public class SoulGe extends ModifiableItem {
 
         boolean isMainHand = attacker.getMainHandItem() == stack;
 
-        // 奔流模式：无需锁定，长按持续生成水柱
+        if(!isMainHand)return;
+
+        if (!level.isClientSide) {
+            for (ModifierEntry entry : tool.getModifierList()) {
+                entry.getHook(ModifierHooks.GENERAL_INTERACT).onUsingTick(tool, entry, attacker, timeLeft);
+            }
+            InteractFinishHook.onUsingTickAll(tool, attacker);
+        }
         if (SoulgeHelper.isTorrentMode(tool)) {
             tool.getPersistentData().putInt(HAS_USED_TICK, 10);
             if (!level.isClientSide() && attacker instanceof ServerPlayer serverPlayer) {
-                this.tickTorrentMode(serverPlayer, tool, dist, isMainHand);
+                this.tickTorrentMode(serverPlayer, tool, dist, true);
             }
             return;
         }
@@ -324,7 +346,7 @@ public class SoulGe extends ModifiableItem {
             Vec3 right = new Vec3(0, 1, 0).cross(look).normalize();
 
 
-            double sideOffset = isMainHand ? -0.25 : 0.25;
+            double sideOffset = -0.25;
             Vec3 startPos = eyePos
                     .add(look.scale(0.35))
                     .add(right.scale(sideOffset))
@@ -338,7 +360,7 @@ public class SoulGe extends ModifiableItem {
                 if (hasValidTarget) {
                     Vec3 endPos = pointedEntity.position().add(0, pointedEntity.getBbHeight() * 0.5, 0);
                     STChannel.sendToTrackingAndSelf(
-                            new SyncBeamPacket(serverPlayer.getUUID(), pointedEntity.getUUID(), startPos, endPos, r, g, b, isMainHand),
+                            new SyncBeamPacket(serverPlayer.getUUID(), pointedEntity.getUUID(), startPos, endPos, r, g, b, true),
                             serverPlayer
                     );
                 }
@@ -354,7 +376,7 @@ public class SoulGe extends ModifiableItem {
                         }
                         Vec3 endPos = mob.position().add(0, mob.getBbHeight() * 0.5, 0);
                         STChannel.sendToTrackingAndSelf(
-                                new SyncBeamPacket(serverPlayer.getUUID(), mob.getUUID(), startPos, endPos, r, g, b, isMainHand),
+                                new SyncBeamPacket(serverPlayer.getUUID(), mob.getUUID(), startPos, endPos, r, g, b, true),
                                 serverPlayer
                         );
                     }
@@ -371,7 +393,7 @@ public class SoulGe extends ModifiableItem {
                     }
                 }
                 if (attacker.tickCount % attackFrequency == 0) {
-                    this.attackSingleTargets(attacker, tool, pointedEntity,isMainHand,currentColor);
+                    this.attackSingleTargets(attacker, tool, pointedEntity, true,currentColor);
                 }
             }
         } else {
@@ -392,7 +414,7 @@ public class SoulGe extends ModifiableItem {
 
     /**
      * 奔流模式核心逻辑：无需锁定，长按持续生成有体积的水柱。
-     * 每 tick 同步一次水柱两端点给客户端渲染，每 {@link #TORRENT_HIT_INTERVAL} tick 做一次接触判定。
+     * 每 tick 同步一次水柱两端点给客户端渲染
      */
     protected void tickTorrentMode(ServerPlayer player, IToolStackView tool, int dist, boolean isMainHand) {
         Level level = player.level;
@@ -405,33 +427,42 @@ public class SoulGe extends ModifiableItem {
             right = right.normalize();
         }
         double sideOffset = isMainHand ? -0.25 : 0.25;
-        // 落点仍按正常瞄准方向计算，保证命中位置和准星一致
         Vec3 aimOrigin = eyePos
                 .add(look.scale(0.35))
                 .add(right.scale(sideOffset))
                 .add(0, 0.05, 0);
 
-        HitResult hitResult = level.clip(new ClipContext(eyePos, aimOrigin.add(look.scale(dist)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        // zywooplay(载物)词条：水柱特效与伤害无视方块遮挡
+        boolean pierceBlocks = tool.getModifierLevel(SolidarytinkerModifiers.ZYWOOPLAY_STATIC_MODIFIER.getId()) > 0;
         double length = dist;
-        if (hitResult.getType() != HitResult.Type.MISS) {
-            length = Math.max(0, hitResult.getLocation().subtract(aimOrigin).dot(look));
+        if (!pierceBlocks) {
+            HitResult hitResult = level.clip(new ClipContext(eyePos, aimOrigin.add(look.scale(dist)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            if (hitResult.getType() != HitResult.Type.MISS) {
+                length = Math.max(0, hitResult.getLocation().subtract(aimOrigin).dot(look));
+            }
         }
         Vec3 endPos = aimOrigin.add(look.scale(length));
-
-        // 起点从持武器的那只手出发，第一人称下能看到水柱从手边斜着射向落点
         Vec3 startPos = eyePos
                 .add(0, -HAND_DOWN, 0)
                 .add(look.scale(HAND_FORWARD))
                 .add(right.scale(isMainHand ? -HAND_SIDE : HAND_SIDE));
-        // 落点很近时把起点沿视线收回来，避免柱子反向或整根躲在玩家身后
         double startAlong = startPos.subtract(aimOrigin).dot(look);
         double maxStartAlong = length - 0.35D;
         if (startAlong > maxStartAlong) {
             startPos = startPos.add(look.scale(startAlong - maxStartAlong));
         }
+        int modifierLevel=tool.getModifierLevel(SolidarytinkerModifiers.LEFT_DRAGON_STATIC_MODIFIER.get());
+        int zhiziLevel=tool.getModifierLevel(new ModifierId("cti:unacceptable_weight"));
+        int fre=12-(3*modifierLevel);
+        if(zhiziLevel>0){
+            fre*=5;
+        }
+        if(fre<0){
+            fre=1;
+        }
 
-        STChannel.sendToTrackingAndSelf(new SyncBeamPacket(player.getUUID(), TORRENT_NO_TARGET, startPos, endPos, BeamColor.TORRENT.getRed(), BeamColor.TORRENT.getGreen(), BeamColor.TORRENT.getBlue(), isMainHand, SyncBeamPacket.STYLE_TORRENT), player);
-        if (player.tickCount % TORRENT_HIT_INTERVAL == 0) {
+        STChannel.sendToTrackingAndSelf(new SyncBeamPacket(player.getUUID(), TORRENT_NO_TARGET, startPos, endPos, BeamColor.TORRENT.getRed(), BeamColor.TORRENT.getGreen(), BeamColor.TORRENT.getBlue(), isMainHand, SyncBeamPacket.STYLE_TORRENT, pierceBlocks), player);
+        if (player.tickCount % fre == 0) {
             this.attackTorrentTargets(player, tool, startPos, endPos, TORRENT_RADIUS);
         }
     }
@@ -472,18 +503,25 @@ public class SoulGe extends ModifiableItem {
     }
 
     protected void applyTorrentDamage(ServerPlayer player, IToolStackView tool, LivingEntity target) {
-        if (!(target instanceof Mob mob)) return;
-        ToolAttackUtil.attackEntity(tool, player, mob);
+        if (!(target instanceof Mob )) return;
+        boolean hasTreadLevel=tool.getModifierLevel(SolidarytinkerModifiers.TREADING_THE_WAVES.get())>0;
+        float maxHealth=player.getMaxHealth();
+        float extraDamage=0;
+        if(hasTreadLevel){
+            extraDamage =maxHealth*0.1753f;
+        }
+        SoulgeAttackUtil.runAttack(tool,player,target,extraDamage, DamageSource.playerAttack(player));
+
     }
 
     enum BeamColor {
 
-        MULTIPLE(0x61a0b3),//多头
-        BASE(0Xffa486),//单头1档
-        SECOND(0Xffffd8),//单头2档
-        HIGH(0X0e76ff),//单头3档
-        SMOG(0X409d86),//黑雾模式
-        TORRENT(0X1e91c8);//奔流水柱
+        MULTIPLE(0x61a0b3),
+        BASE(0Xffa486),
+        SECOND(0Xffffd8),
+        HIGH(0X0e76ff),
+        SMOG(0X409d86),
+        TORRENT(0X1e91c8);
         private final int hexColor;
 
         BeamColor(int hexColor) {

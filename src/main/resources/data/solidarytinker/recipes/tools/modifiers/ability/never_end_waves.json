@@ -1,0 +1,30 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item":"minecraft:writable_book"
+    },
+    {
+      "item": "iceandfire:siren_tear"
+    },
+    {
+      "item": "minecraft:crying_obsidian"
+    },
+    {
+      "item": "l2complements:captured_wind"
+    },
+    {
+      "item": "ad_astra:venus_sandstone"
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:never_end_waves",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+
+}

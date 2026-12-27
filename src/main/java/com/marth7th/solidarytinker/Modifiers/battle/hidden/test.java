@@ -22,7 +22,7 @@ public class test extends Modifier implements MeleeDamageModifierHook {
             var dieCount=target.getPersistentData().getInt("ready_to_die");
             var player=context.getPlayerAttacker();
             if(player!=null){
-                player.sendSystemMessage(Component.literal(dieCount+"  tick"));
+                player.sendSystemMessage(Component.translatable("text.solidarytinker.debug.ticks", dieCount));
             }
         }
         return damage;

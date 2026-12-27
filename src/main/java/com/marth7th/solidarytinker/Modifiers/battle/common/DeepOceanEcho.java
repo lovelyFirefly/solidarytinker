@@ -56,10 +56,10 @@ public class DeepOceanEcho extends BattleModifier {
         if (player != null) {
             int level = modifier.getLevel();
             float a = (Math.max(player.getMaxHealth() * 0.2f, 1) * Math.max(player.getArmorValue() * 0.6f, 1) * Math.max(player.totalExperience * 0.001f, 1)) * 0.5f * level;
-            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("当前回声点数",0,String.valueOf(a),false));
-            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("每点回声所增幅的伤害",0,level * 0.5f + "攻击力",false));
-            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("实际提升的总伤害",0,Math.min((level * 0.5f) * a, MaxValue()) + "攻击力",false));
-            list.add(DynamicColor.MAGIC_ICE.buildNameComponent("迄今为止",0,"你已经掌握" + level + "层权能",false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent(Component.translatable("text.solidarytinker.deepoceanecho.echo_points").getString(),0,String.valueOf(a),false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent(Component.translatable("text.solidarytinker.deepoceanecho.damage_per_echo_point").getString(),0,level * 0.5f + Component.translatable("text.solidarytinker.deepoceanecho.attack_damage").getString(),false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent(Component.translatable("text.solidarytinker.deepoceanecho.total_damage_gained").getString(),0,Math.min((level * 0.5f) * a, MaxValue()) + Component.translatable("text.solidarytinker.deepoceanecho.attack_damage").getString(),false));
+            list.add(DynamicColor.MAGIC_ICE.buildNameComponent(Component.translatable("text.solidarytinker.deepoceanecho.progress").getString(),0,Component.translatable("text.solidarytinker.deepoceanecho.you_ve_mastered").getString() + level + Component.translatable("text.solidarytinker.deepoceanecho.levels_of_authority").getString(),false));
         }
     }
 }

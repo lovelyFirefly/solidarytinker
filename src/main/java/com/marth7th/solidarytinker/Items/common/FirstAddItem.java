@@ -85,9 +85,9 @@ public class FirstAddItem extends Item {
 
     @Override
     public void appendHoverText(@NotNull ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, @NotNull TooltipFlag pIsAdvanced) {
-        pTooltipComponents.add(Component.literal("长按3秒后启动,启动期间持续恢复血量直到满为止,可以溢出10%最大生命作为伤害吸收").withStyle(style -> style.withColor(0x97f2ff)));
-        pTooltipComponents.add(Component.literal("骗你的,其实它不回体力").withStyle(style -> style.withColor(0xa6ff6a)));
-        pTooltipComponents.add(Component.literal("当前耐久" + (this.getMaxDamage(pStack)-this.getDamage(pStack)) + "/" + this.getMaxDamage(pStack)).withStyle(style -> style.withColor(0xff9166)));
+        pTooltipComponents.add(Component.translatable("text.solidarytinker.firstadditem.hold_for_3_seconds").withStyle(style -> style.withColor(0x97f2ff)));
+        pTooltipComponents.add(Component.translatable("text.solidarytinker.firstadditem.just_kidding_it_doesn").withStyle(style -> style.withColor(0xa6ff6a)));
+        pTooltipComponents.add(Component.translatable("text.solidarytinker.firstadditem.durability", (this.getMaxDamage(pStack)-this.getDamage(pStack)), this.getMaxDamage(pStack)).withStyle(style -> style.withColor(0xff9166)));
     }
 
     @Override

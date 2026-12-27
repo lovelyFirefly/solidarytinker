@@ -26,6 +26,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
+import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 
 import javax.annotation.Nullable;
 
@@ -97,7 +98,7 @@ public class tinkertrident extends AbstractArrow {
         }
     }
 
-    protected ItemStack getPickupItem() {
+    protected @NotNull ItemStack getPickupItem() {
         return this.tridentItem.copy();
     }
 
@@ -116,22 +117,16 @@ public class tinkertrident extends AbstractArrow {
         float f = (float) this.getDeltaMovement().length();
         float i = (float) Mth.clamp((double) f * this.baseDamage, 0.0D, Float.MAX_VALUE);
         Entity entity1 = this.getOwner();
-        boolean IsBypassMagic = SolidarytinkerConfig.TridentbypassMagic.get();
-        IsBypassMagic=true;
+        if(!(entity1 instanceof Player player))return;
+
         this.dealtDamage = true;
         SoundEvent soundevent = SoundEvents.TRIDENT_HIT;
-        DamageSource damagesource;
-        if (IsBypassMagic) {
-            damagesource = DamageSource.trident(this, entity1 == null ? this : entity1).bypassMagic();
-        } else {
-            damagesource = DamageSource.trident(this, entity1 == null ? this : entity1);
-        }
-        if (entity.hurt(damagesource, i)) {
-            return;
-        }
+
+        ToolAttackUtil.attackEntity(tridentItem,player,entity);
+
         this.setDeltaMovement(this.getDeltaMovement().multiply(-0.01D, -0.1D, -0.01D));
         float f1 = 1.0F;
-        if (this.level instanceof ServerLevel && this.level.isRaining() && this.canSummon() && entity1 instanceof LivingEntity) {
+        if (this.level instanceof ServerLevel && this.level.isRaining() && this.canSummon()) {
             BlockPos blockpos = entity.blockPosition();
             if (this.level.canSeeSky(blockpos)) {
                 LightningBolt lightningbolt = EntityType.LIGHTNING_BOLT.create(this.level);

@@ -139,6 +139,9 @@ dependencies {
     implementation fg.deobf("curse.maven:ice-and-fire-dragons-264231:5037952")
 }
 jar {
+    from(files('LICENSE', 'NOTICE.md', 'THIRD-PARTY-NOTICES.md')) {
+        into 'META-INF'
+    }
     manifest {
         attributes([
                 "Specification-Title"     : "solidarytinker",
@@ -152,6 +155,17 @@ jar {
         ])
     }
 }
+// Release alongside the binary. Local dependency JARs are obtained separately.
+tasks.register('modSources', Zip) {
+    archiveClassifier.set('sources')
+    destinationDirectory.set(layout.buildDirectory.dir('distributions'))
+    from('LICENSE', 'NOTICE.md', 'THIRD-PARTY-NOTICES.md', 'build.gradle',
+         'settings.gradle', 'gradle.properties')
+    from('docs/DEPENDENCIES.md') { into 'docs' }
+    from('src') { into 'src' }
+    from('gradle/wrapper/gradle-wrapper.properties') { into 'gradle/wrapper' }
+}
+tasks.named('assemble') { dependsOn 'modSources' }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }

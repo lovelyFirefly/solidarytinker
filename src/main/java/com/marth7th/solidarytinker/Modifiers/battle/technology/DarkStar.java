@@ -50,7 +50,7 @@ public class DarkStar extends BattleModifier {
         if (player != null) {
             ModDataNBT tooldata = iToolStackView.getPersistentData();
             float death = tooldata.getFloat(DEATH);
-            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText("已提升伤害：",String.format("%.0f", death),new int[] {0xffffff},80,2000,0.1f,false));
+            list.add(DynamicComponentUtil.BreathColorfulText.getColorfulText(Component.translatable("text.solidarytinker.darkstar.damage_gained").getString(),String.format("%.0f", death),new int[] {0xffffff},80,2000,0.1f,false));
         }
     }
 }

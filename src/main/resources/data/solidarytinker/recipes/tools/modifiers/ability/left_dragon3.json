@@ -1,0 +1,26 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item": "solidarytinker:icefantasy_ingot"
+    },
+    {
+      "item": "enigmaticlegacy:ocean_stone"
+    },
+    {
+      "item": "solidarytinker:icefantasy_ingot"
+    },
+    {
+      "item": "tinkers_ingenuity:sea_dream_ingot"
+    },
+    {
+      "item": "tinkers_ingenuity:sea_dream_ingot"
+    }
+  ],
+  "level": 3,
+  "result": "solidarytinker:left_dragon",
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

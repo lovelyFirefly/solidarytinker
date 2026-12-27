@@ -76,7 +76,6 @@ public class SolidarytinkerModifiers {
     public static final StaticModifier<ElectricBatonsCore> electricBatonsCoreStaticModifier = COMMON_MODIFIERS.register("electricbatonscore", ElectricBatonsCore::new);//能量核心
     public static final StaticModifier<EnergyPowerFul> ENERGY_POWER_FUL_STATIC_MODIFIER = COMMON_MODIFIERS.register("energypowerful", EnergyPowerFul::new);//能量充沛
     public static final StaticModifier<FastCharge> FAST_CHARGE_STATIC_MODIFIER = COMMON_MODIFIERS.register("fastcharge", FastCharge::new);//快速蓄能
-    public static final StaticModifier<HouGuoYu> HOU_GUO_YU_STATIC_MODIFIER = COMMON_MODIFIERS.register("houguoyu", HouGuoYu::new);//器灵
     public static final StaticModifier<DeadlyRhythm> DEADLY_RHYTHM_STATIC_MODIFIER = COMMON_MODIFIERS.register("deadlyrhythm", DeadlyRhythm::new);//致命节奏
     public static final StaticModifier<NoLevelsModifier> reisaHaloStaticModifier = COMMON_MODIFIERS.register("reisahalo", NoLevelsModifier::new);//光环
     public static final StaticModifier<NoLevelsModifier> azusaHaloStaticModifier = COMMON_MODIFIERS.register("azusahalo", NoLevelsModifier::new);//光环
@@ -140,9 +139,13 @@ public class SolidarytinkerModifiers {
     public static final StaticModifier<ExtraBurn> EXTRA_BURN_STATIC_MODIFIER = COMMON_MODIFIERS.register("extraburn", ExtraBurn::new);
     public static final StaticModifier<NoLevelsModifier> FOCUS_STATIC_MODIFIER = COMMON_MODIFIERS.register("focus", NoLevelsModifier::new);
     public static final StaticModifier<LifeFormCollapseRay> LIFE_FORM_COLLAPSE_RAY_STATIC_MODIFIER = COMMON_MODIFIERS.register("life_form_collapse_ray", LifeFormCollapseRay::new);
+    public static final StaticModifier<LeftDragon> LEFT_DRAGON_STATIC_MODIFIER = COMMON_MODIFIERS.register("left_dragon", LeftDragon::new);
+    public static final StaticModifier<Modifier> TREADING_THE_WAVES = COMMON_MODIFIERS.register("treading_the_waves", Modifier::new);
+    public static final StaticModifier<NeverEndWaves> NEVER_END_WAVES_STATIC_MODIFIER = COMMON_MODIFIERS.register("never_end_waves", NeverEndWaves::new);
 
     public static final StaticModifier<Sin> SIN_STATIC_MODIFIER = L2.register("sin", Sin::new);
     public static final StaticModifier<SoulSublimate> SOUL_SUBLIMATE_STATIC_MODIFIER = L2.register("soul_sublimate", SoulSublimate::new);
+    public static final StaticModifier<ChangKaiShen> CHANGKAI_SHEN_STATIC_MODIFIER = L2.register("kaishen_chang", ChangKaiShen::new);
 
     public static final StaticModifier<ImmersedInSin> IMMERSED_IN_SIN_STATIC_MODIFIER  = COMMON_MODIFIERS.register("immersed_in_sin", ImmersedInSin::new);
     public static final StaticModifier<AutoHealthInject> AUTO_HEALTH_INJECT_STATIC_MODIFIER  = COMMON_MODIFIERS.register("auto_health_inject", AutoHealthInject::new);

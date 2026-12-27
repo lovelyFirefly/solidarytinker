@@ -12,6 +12,6 @@ public class CologneMajor extends Modifier implements ValidateModifierHook {
     @Override
     public @Nullable Component validate(IToolStackView tool, ModifierEntry modifier) {
         if(tool.getModifierLevel(new ModifierId("solidarytinker:nikoplay"))>0)return null;
-        return Component.literal("需要背身诅咒作为前置");
+        return Component.translatable("text.solidarytinker.colognemajor.requires_the_curse_of");
     }
 }

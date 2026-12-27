@@ -108,7 +108,6 @@
     "electricbatonscore":"#7ca3fd",
     "energypowerful":"#b47ffd",
     "fastcharge":"#73fde2",
-    "houguoyu":"#fddafd",
     "deadlyrhythm": "#fddafd",
     "periodicpulsation": "#eabeff",
     "elysiamagic": "#eabeff",
@@ -184,8 +183,10 @@
     "auto_health_inject": "#a22318",
 
     "deep_diving": "#8ea299",
-    "long_time_shape": "#8ea299"
-
+    "long_time_shape": "#8ea299",
+    "treading_the_waves": "#43c4ff",
+    "left_dragon": "#103cff",
+    "never_end_waves": "#79c5ff"
   },
   "harvest_tier.solidarytinker": {
     "momo": "#ffc9ff",

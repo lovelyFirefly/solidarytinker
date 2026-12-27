@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:modifier_salvage",
+  "level": 1,
+  "modifier": "solidarytinker:never_end_waves",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

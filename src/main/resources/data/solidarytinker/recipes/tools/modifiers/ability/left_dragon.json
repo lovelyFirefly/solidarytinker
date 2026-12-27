@@ -1,0 +1,33 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item":"tinkers_ingenuity:ocean_alloy_ingot",
+      "amount_needed": 12
+    },
+    {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    {
+      "item": "botania:water_rod"
+    },
+    {
+      "tag": "iceandfire:scales/sea_serpent",
+      "amount_needed": 8
+    },
+    {
+      "tag": "iceandfire:scales/sea_serpent",
+      "amount_needed": 8
+    }
+  ],
+  "level": 1,
+  "result": "solidarytinker:left_dragon",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+
+}

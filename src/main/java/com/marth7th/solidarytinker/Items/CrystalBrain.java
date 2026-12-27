@@ -65,8 +65,8 @@ public class CrystalBrain extends Item {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         var color1 = 0xff2f21;
         var color2 = 0x4cc1ff;
-        var com1 = Component.literal("高度结晶化的脑子,其中还掺杂着一些碎骨,像是被什么东西侵蚀了一样").withStyle(style -> style.withColor(color1));
-        var com2 = Component.literal("使用后为全身的装备增加可改进经验,但是会损失一段时间最大血量").withStyle(style -> style.withColor(color2));
+        var com1 = Component.translatable("text.solidarytinker.crystalbrain.a_heavily_crystallized_brain").withStyle(style -> style.withColor(color1));
+        var com2 = Component.translatable("text.solidarytinker.crystalbrain.use_to_grant_upgrade").withStyle(style -> style.withColor(color2));
         pTooltipComponents.add(com1);
         pTooltipComponents.add(com2);
     }

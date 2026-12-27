@@ -74,11 +74,6 @@ public class STChannel {
                 .encoder(MikaSwordSyncPacket::ToByte)
                 .consumerMainThread(MikaSwordSyncPacket::handle)
                 .add();
-        net.messageBuilder(ADTinkerStationSelectionPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
-                .decoder(ADTinkerStationSelectionPacket::new)
-                .encoder(ADTinkerStationSelectionPacket::encode)
-                .consumerMainThread(ADTinkerStationSelectionPacket::handle)
-                .add();
         net.messageBuilder(WaltzInjectMagicPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
                 .decoder(WaltzInjectMagicPacket::new)
                 .encoder(WaltzInjectMagicPacket::ToByte)
@@ -93,6 +88,12 @@ public class STChannel {
                 .decoder(ClientBoundCustomDamageNumberMessage::new)
                 .encoder(ClientBoundCustomDamageNumberMessage::ToByte)
                 .consumerMainThread(ClientBoundCustomDamageNumberMessage::handle)
+                .add();
+        //感知刺剑（视线锁定 + X 键斩击）
+        net.messageBuilder(PerceptionWaltzPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(PerceptionWaltzPacket::new)
+                .encoder(PerceptionWaltzPacket::ToByte)
+                .consumerMainThread(PerceptionWaltzPacket::handle)
                 .add();
         net.messageBuilder(SyncBeamPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
                 .decoder(SyncBeamPacket::new)

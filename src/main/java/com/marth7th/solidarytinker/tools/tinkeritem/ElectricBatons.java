@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.tools.tinkeritem;
 
+import com.hoshino.cti.Modifier.genre.elemental.radiance.InteractFinishHook;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.TinkerCuriosModifier;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
@@ -67,13 +68,13 @@ public class ElectricBatons extends ModifiableItem {
             builder.add(ToolStats.ATTACK_SPEED);
         }
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                "连锁间距",
-                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE).intValue()) + "格", color, 20, 20, false));
+                Component.translatable("text.solidarytinker.electricbatons.chain_range").getString(),
+                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.DETECTION_RANGE).intValue()) + Component.translatable("text.solidarytinker.electricbatons.blocks").getString(), color, 20, 20, false));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                "连锁数量",
-                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.TARGET_AMOUNT).intValue()) + "位", color, 20, 20, false));
+                Component.translatable("text.solidarytinker.electricbatons.chain_targets").getString(),
+                ":" + String.format("%d", tool.getStats().get(SolidarytinkerToolstats.TARGET_AMOUNT).intValue()) + Component.translatable("text.solidarytinker.electricbatons.targets").getString(), color, 20, 20, false));
         builder.add(DynamicComponentUtil.scrollColorfulText.getColorfulText(
-                "当前能量存储",
+                Component.translatable("text.solidarytinker.electricbatons.stored_energy").getString(),
                 ":" + getEnergyStorage(tool) + "/" + getMaxEnergyStorage(tool), color, 20, 20, false));
         builder.addAllFreeSlots();
         for (ModifierEntry entry : tool.getModifierList()) {
@@ -99,22 +100,15 @@ public class ElectricBatons extends ModifiableItem {
         float amount = tool.getStats().get(SolidarytinkerToolstats.TARGET_AMOUNT);
         int powerfulAttackLevel = ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.ENERGY_POWER_FUL_STATIC_MODIFIER.getId());
         boolean elsy = ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.HVE_STATIC_MODIFIER.getId())>0;
-        boolean houGuoYu = ModifierUtil.getModifierLevel(stack, SolidarytinkerModifiers.HOU_GUO_YU_STATIC_MODIFIER.getId())>0;
 
         int coolingDownTick = persistentData.getInt(COOLING);
         if (coolingDownTick > 0) {
-            if(houGuoYu){
-                level.playSound(null, player.getOnPos(), SolidarytinkerSound.electric_cooldown.get(), SoundSource.AMBIENT, 1, 1);
-            }
-            playerIn.displayClientMessage(Component.literal("还在冷却,冷却时长为" + coolingDownTick + "秒").withStyle(style -> style.withColor(0xe8a6fd)), true);
+            playerIn.displayClientMessage(Component.translatable("text.solidarytinker.electricbatons.cooldown_remaining", coolingDownTick).withStyle(style -> style.withColor(0xe8a6fd)), true);
             return InteractionResult.PASS;
         }
         int currentEnergy = getEnergyStorage(tool);
         if (currentEnergy < 50000) {
-            if(houGuoYu){
-                level.playSound(null, player.getOnPos(), SolidarytinkerSound.electric_not_full.get(), SoundSource.AMBIENT, 1, 1);
-            }
-            playerIn.displayClientMessage(Component.literal("电量不足以发动一次基础攻击").withStyle(style -> style.withColor(0xbdb2fd)), true);
+            playerIn.displayClientMessage(Component.translatable("text.solidarytinker.electricbatons.not_enough_energy_for").withStyle(style -> style.withColor(0xbdb2fd)), true);
             return InteractionResult.PASS;
         }
 
@@ -131,7 +125,8 @@ public class ElectricBatons extends ModifiableItem {
         costEnergy(tool, 50000);
 
         //主目标
-        ToolAttackUtil.attackEntity(tool, player, InteractionHand.MAIN_HAND, mob, () -> 1, false);
+        InteractFinishHook.beforeFinishAll(tool, player);
+        boolean attacked = ToolAttackUtil.attackEntity(tool, player, hand, mob, () -> 1, false);
         int currentCost = Math.round(getMaxEnergyStorage(tool) * 0.3f);
         if(elsy){
             currentCost=currentCost * 2;
@@ -150,13 +145,17 @@ public class ElectricBatons extends ModifiableItem {
             if (nextMob == null) break;
             if (nextMob instanceof TamableAnimal) continue;
             if (nextMob instanceof Villager) continue;
-            ToolAttackUtil.attackEntity(tool, player, InteractionHand.MAIN_HAND, nextMob, () -> 1, false);
+            ToolAttackUtil.attackEntity(tool, player, hand, nextMob, () ->1, false);
             if (powerfulAttackLevel > 0) {
                 runPowerfulAttack(nextMob, player, powerfulAttackLevel, i + 2,currentCost,elsy);
             }
             drawParticleBeam(currentTarget, nextMob, random, level);
             currentTarget = nextMob;
             hasBeenAttackedMob.add(nextMob);
+        }
+        // 整轮攻击结算完毕，且主目标确实吃到了这次攻击时，才向词条派发一次收尾
+        if (attacked) {
+            InteractFinishHook.afterFinishAll(tool, player);
         }
         return InteractionResult.SUCCESS;
     }

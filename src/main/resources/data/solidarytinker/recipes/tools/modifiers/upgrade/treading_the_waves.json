@@ -1,0 +1,34 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "iceandfire:shiny_scales"
+    },
+    {
+      "item": "aquamirae:esca"
+    },
+    {
+      "item": "iceandfire:shiny_scales"
+    },
+    {
+      "item": "tinkerscalibration:witherium_ingot",
+      "amount_needed": 2
+    },
+    {
+      "item": "tinkerscalibration:witherium_ingot",
+      "amount_needed": 2
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "solidarytinker:treading_the_waves",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "item": "solidarytinker:soulge"
+  }
+}

@@ -68,9 +68,7 @@ public abstract class LivingEntityMixin extends Entity implements LocateSoulgeKi
     }
     @Inject(method = "knockback",at =@At("HEAD"), cancellable = true)
     private void prevent(double pStrength, double pX, double pZ, CallbackInfo ci){
-//        if(solidarytinker$lastSoulgeHurtPlayer!=null){
             ci.cancel();
-//        }
     }
     @Unique
     @Override

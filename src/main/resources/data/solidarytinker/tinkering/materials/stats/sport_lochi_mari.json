@@ -4,7 +4,7 @@
     "tconstruct:handle": {
       "durability": 0.5,
       "mining_speed": 0.6,
-      "melee_speed": 0.8,
+      "melee_speed": 1.25,
       "melee_damage": 0.75
     },
     "tconstruct:head": {
@@ -56,7 +56,7 @@
       "energy_capability": 4000000
     },
     "solidarytinker:perception_core": {
-      "max_level": 65,
+      "max_level": 75,
       "perception_count": 32,
       "perception_cooldown": 5
     }

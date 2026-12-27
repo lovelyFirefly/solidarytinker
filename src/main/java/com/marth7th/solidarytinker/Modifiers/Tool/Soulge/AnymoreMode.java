@@ -5,6 +5,7 @@ import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeFuel;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
+import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -55,7 +56,10 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
 
         var attackFrequency=Math.max(tool.getStats().get(SolidarytinkerToolstats.ATTACK_FREQUENCY),1);
         float finalDamageMultiple=(float)attackSpeed/(20f/attackFrequency);
-        if (!SoulgeHelper.isSingleMode(tool)) return damage * finalDamageMultiple;
+        if (!SoulgeHelper.isTorrentMode(tool)) damage*=finalDamageMultiple;
+        if(!SoulgeHelper.isSingleMode(tool))return damage;
+
+        if(context.getLivingTarget() instanceof TargetDummyEntity)return damage;
 
         int tmpTick = getTemperatureRiseTick(tool);
 

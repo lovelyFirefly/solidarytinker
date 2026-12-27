@@ -41,8 +41,8 @@ public class RemoveRadition extends BattleModifier {
 
     Random random = new Random();
     String[] array = {
-            "每次清除都会消耗我50耐久喵",
-            "注意不要再乱挖管道了喵",
+            "text.solidarytinker.removeradition.each_cleanup_costs_me",
+            "text.solidarytinker.removeradition.please_stop_breaking_pipes",
     };
 
     @Override
@@ -63,12 +63,12 @@ public class RemoveRadition extends BattleModifier {
                 }
                 ToolDamageUtil.damageAnimated(tool, 50, entity);
                 if(entity.level.isClientSide()){
-                    player.sendSystemMessage(Component.literal(array[randomIndex]));
+                    player.sendSystemMessage(Component.translatable(array[randomIndex]));
                 }
             }
         } else {
             if(entity.level.isClientSide()){
-                entity.sendSystemMessage(Component.literal("没有力气再去清除了，先恢复点耐久吧"));
+                entity.sendSystemMessage(Component.translatable("text.solidarytinker.removeradition.i_m_too_tired"));
             }
         }
     }

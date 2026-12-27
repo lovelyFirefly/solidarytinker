@@ -47,6 +47,9 @@ public class MagicShield extends Modifier implements ModifyDamageModifierHook, O
             if (damageSource.isBypassMagic()) {
                 currentAmount *= 2;
             }
+            if(damageSource.isMagic()){
+                currentAmount*=0.4f;
+            }
             if (currentAmount > lastAmount) {
                 setShieldAmount(tool, 0);
             } else {
@@ -106,6 +109,6 @@ public class MagicShield extends Modifier implements ModifyDamageModifierHook, O
         if (player == null) return;
         float amount = getShieldAmount(iToolStackView);
         var stringAmount = String.format("%.2f", amount);
-        list.add(Component.literal("魔力护盾剩余量:" + stringAmount).withStyle(style -> style.withColor(0xd682ff)));
+        list.add(Component.translatable("text.solidarytinker.magicshield.magic_shield_remaining", stringAmount).withStyle(style -> style.withColor(0xd682ff)));
     }
 }

@@ -83,7 +83,7 @@ public class ModifierSubEvent {
             }
             data.remove(ToolDataNBTCache.INJECT_COUNT);
             if(player.level.isClientSide){
-                player.sendSystemMessage(Component.literal("已重置该刺剑的全部属性"));
+                player.sendSystemMessage(Component.translatable("text.solidarytinker.modifiersubevent.all_stats_on_this"));
             }
             event.setCanceled(true);
         }

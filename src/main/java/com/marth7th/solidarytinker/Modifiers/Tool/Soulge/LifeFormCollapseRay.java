@@ -37,7 +37,8 @@ public class LifeFormCollapseRay extends NoLevelsModifier implements MeleeDamage
         if(!(tool.getItem() instanceof SoulGe))return damage;
 
         boolean mode= SoulgeHelper.isSmogMode(tool);
-        if(!mode)return damage;
+        boolean single= SoulgeHelper.isSingleMode(tool);
+        if(!mode&&!single)return damage;
 
         float killSca=tool.getStats().get(SolidarytinkerToolstats.KILLTHRESHOLD);
         var finalScale=1+(killSca * 2);
@@ -75,6 +76,6 @@ public class LifeFormCollapseRay extends NoLevelsModifier implements MeleeDamage
         boolean mode= SoulgeHelper.isSmogMode(tool);
         if(!mode)return;
         var currentChargePoint=getPoint(tool);
-        tooltip.add(Component.literal("黑雾蓄能百分比"+":"+currentChargePoint+"%").withStyle(style -> style.withColor(0x34bc9a)));
+        tooltip.add(Component.translatable("text.solidarytinker.lifeformcollapseray.black_mist_charge", currentChargePoint).withStyle(style -> style.withColor(0x34bc9a)));
     }
 }

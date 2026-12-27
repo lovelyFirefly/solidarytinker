@@ -7,13 +7,11 @@ import com.marth7th.solidarytinker.client.KeyBinding;
 import com.marth7th.solidarytinker.client.Model.PlayerShieldLayer;
 import com.marth7th.solidarytinker.client.Model.ShieldModel;
 import com.marth7th.solidarytinker.client.Particle.ParticleProvider.MikaStarExplosionParticleProvider;
+import com.marth7th.solidarytinker.client.Particle.FireworkTextParticle;
 import com.marth7th.solidarytinker.client.Particle.ParticleType.ExtraDummyParticle;
 import com.marth7th.solidarytinker.client.Particle.ParticleType.MikaStarParticleProvider;
-import com.marth7th.solidarytinker.entity.AdvancedTinkerStationScreen;
-import com.marth7th.solidarytinker.register.SolidarytinkerMenu;
 import com.marth7th.solidarytinker.register.SolidarytinkerModelLayers;
 import com.marth7th.solidarytinker.register.SolidarytinkerParticle;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +22,6 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class BusClientEvent {
@@ -32,6 +29,7 @@ public class BusClientEvent {
     public static void onKeyRegister(RegisterKeyMappingsEvent event) {
         event.register(KeyBinding.DIGGING_SPEED_KEY);
         event.register(KeyBinding.WEAPON_CONFIG);
+        event.register(KeyBinding.PERCEPTION_WALTZ);
     }
 
     @SubscribeEvent
@@ -47,6 +45,7 @@ public class BusClientEvent {
         event.register(SolidarytinkerParticle.MIKA_STAR2.get(), MikaStarParticleProvider::new);
         event.register(SolidarytinkerParticle.MIKA_STAR3.get(), MikaStarParticleProvider::new);
         event.register(SolidarytinkerParticle.EXTRA_DUMMY_PARTICLE.get(), ExtraDummyParticle.Factory::new);
+        event.register(SolidarytinkerParticle.FIREWORK_TEXT.get(), FireworkTextParticle.Provider::new);
     }
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -63,11 +62,5 @@ public class BusClientEvent {
         if (renderer instanceof PlayerRenderer pl) {
             pl.addLayer(new PlayerShieldLayer<>(pl, event.getEntityModels()));
         }
-    }
-    @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            MenuScreens.register(SolidarytinkerMenu.advancedTinkerStationContainer.get(), AdvancedTinkerStationScreen::new);
-        });
     }
 }

@@ -19,7 +19,7 @@ public class OverloadBurn extends NoLevelsModifier implements ValidateModifierHo
     @Override
     public @Nullable Component validate(IToolStackView tool, ModifierEntry modifier) {
         if(!(tool.getModifierLevel(SolidarytinkerModifiers.EXTRA_BURN_STATIC_MODIFIER.getId())>0)){
-            return Component.literal("需要加力燃烧作为前置");
+            return Component.translatable("text.solidarytinker.overloadburn.requires_afterburner");
         }else return null;
     }
 }

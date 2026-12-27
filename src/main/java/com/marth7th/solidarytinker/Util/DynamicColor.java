@@ -13,6 +13,8 @@ public enum DynamicColor {
 
     MAGIC_ICE(Type.BREATH, new int[]{0x99b1ff}, 60, 1000, 0.3f),
 
+    LEFT_DRAGON(Type.BREATH, new int[]{0x226fff}, 60, 1000, 0.6f),
+
     HOSHINO_REMIX(Type.REMIX, new int[]{0xffea95, 0xffaaff, 0x55c4ff}, 30, 20, 60, 1000, 0.35f);
 
     public enum Type {

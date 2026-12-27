@@ -1,35 +1,55 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Soulge;
 
+import net.minecraft.network.chat.Component;
 
+
+import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class SoulgeHelper {
-    /**
-     * 当前魂戈主模式。
-     * <p>0 = 多头, 1 = 单头, 2 = 奔流。</p>
-     * <p>为了兼容旧存档（旧版只有 is_single_mode 布尔值），当 mode 标签不存在或为 0 时
-     * 会回退读取旧布尔值。</p>
-     */
+
     public static int getMode(IToolStackView tool) {
         int mode = tool.getPersistentData().getInt(SoulGe.SOULGE_MODE);
-        if (mode == SoulGe.MODE_SINGLE) {
-            return SoulGe.MODE_SINGLE;
+        if (mode != SoulGe.MODE_SINGLE && mode != SoulGe.MODE_TORRENT) {
+            mode = tool.getPersistentData().getBoolean(SoulGe.IS_SINGLE_MODE) ? SoulGe.MODE_SINGLE : SoulGe.MODE_MULTIPLE;
         }
-        if (mode == SoulGe.MODE_TORRENT) {
-            return SoulGe.MODE_TORRENT;
+        // 词条被移除后不再允许停留在对应模式，读取时也回退到多头
+        if (mode != SoulGe.MODE_MULTIPLE && !isModeUnlocked(tool, mode)) {
+            return SoulGe.MODE_MULTIPLE;
         }
-        return tool.getPersistentData().getBoolean(SoulGe.IS_SINGLE_MODE) ? SoulGe.MODE_SINGLE : SoulGe.MODE_MULTIPLE;
+        return mode;
+    }
+
+    /**
+     * 词条被移除后，如果当前保存的模式已经没有对应词条，则重置为默认的多头模式
+     * (由 ModifierRemovalHook 触发，只在真正移除词条时执行一次)
+     *
+     * @return 是否发生了重置
+     */
+    public static boolean resetModeIfLocked(IToolStackView tool) {
+        int stored = switch (tool.getPersistentData().getInt(SoulGe.SOULGE_MODE)) {
+            case SoulGe.MODE_SINGLE -> SoulGe.MODE_SINGLE;
+            case SoulGe.MODE_TORRENT -> SoulGe.MODE_TORRENT;
+            default -> tool.getPersistentData().getBoolean(SoulGe.IS_SINGLE_MODE) ? SoulGe.MODE_SINGLE : SoulGe.MODE_MULTIPLE;
+        };
+        if (stored == SoulGe.MODE_MULTIPLE || isModeUnlocked(tool, stored)) {
+            return false;
+        }
+        setMode(tool, SoulGe.MODE_MULTIPLE);
+        return true;
     }
 
     public static void setMode(IToolStackView tool, int mode) {
         int clamped = Math.max(SoulGe.MODE_MULTIPLE, Math.min(SoulGe.MODE_TORRENT, mode));
         tool.getPersistentData().putInt(SoulGe.SOULGE_MODE, clamped);
-        // 同步旧标签，保证旧版逻辑（以及旧存档）仍然一致
         tool.getPersistentData().putBoolean(SoulGe.IS_SINGLE_MODE, clamped == SoulGe.MODE_SINGLE);
     }
 
     public static boolean isSingleMode(IToolStackView tool) {
         return getMode(tool) == SoulGe.MODE_SINGLE;
+    }
+    public static boolean isMultipleMode(IToolStackView tool) {
+        return getMode(tool) == SoulGe.MODE_MULTIPLE;
     }
 
     public static boolean isTorrentMode(IToolStackView tool) {
@@ -38,9 +58,41 @@ public class SoulgeHelper {
 
     public static String getModeName(IToolStackView tool) {
         return switch (getMode(tool)) {
-            case SoulGe.MODE_SINGLE -> "单头";
-            case SoulGe.MODE_TORRENT -> "奔流";
-            default -> "多头";
+            case SoulGe.MODE_SINGLE -> Component.translatable("text.solidarytinker.soulgehelper.single").getString();
+            case SoulGe.MODE_TORRENT -> Component.translatable("text.solidarytinker.soulgehelper.torrent").getString();
+            default -> Component.translatable("text.solidarytinker.soulgehelper.multi").getString();
+        };
+    }
+
+    /**
+     * 单头模式解锁条件: 炼狱核心
+     */
+    public static boolean hasSingleModeUnlock(IToolStackView tool) {
+        return tool.getModifierLevel(SolidarytinkerModifiers.INFERNO_CORE_STATIC_MODIFIER.getId()) > 0;
+    }
+
+    /**
+     * 黑雾(生命形态瓦解射线)解锁条件
+     */
+    public static boolean hasSmogUnlock(IToolStackView tool) {
+        return tool.getModifierLevel(SolidarytinkerModifiers.LIFE_FORM_COLLAPSE_RAY_STATIC_MODIFIER.getId()) > 0;
+    }
+
+    /**
+     * 奔流(涌流)模式解锁条件: 左龙
+     */
+    public static boolean hasTorrentUnlock(IToolStackView tool) {
+        return tool.getModifierLevel(SolidarytinkerModifiers.LEFT_DRAGON_STATIC_MODIFIER.getId()) > 0;
+    }
+
+    /**
+     * 该模式当前是否可选(多头始终可选)
+     */
+    public static boolean isModeUnlocked(IToolStackView tool, int mode) {
+        return switch (mode) {
+            case SoulGe.MODE_SINGLE -> hasSingleModeUnlock(tool);
+            case SoulGe.MODE_TORRENT -> hasTorrentUnlock(tool);
+            default -> true;
         };
     }
 

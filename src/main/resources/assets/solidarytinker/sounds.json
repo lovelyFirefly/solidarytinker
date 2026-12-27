@@ -9,26 +9,6 @@
       }
     ]
   },
-  "electric_cooldown": {
-    "category": "voice",
-    "subtitle": "subtitles.solidarytinker.electric_cooldown",
-    "sounds": [
-      {
-        "name": "solidarytinker:electric_cooldown",
-        "stream": "true"
-      }
-    ]
-  },
-  "electric_not_full": {
-    "category": "voice",
-    "subtitle": "subtitles.solidarytinker.electric_not_full",
-    "sounds": [
-      {
-        "name": "solidarytinker:electric_not_full",
-        "stream": "true"
-      }
-    ]
-  },
   "beam_up": {
     "category": "voice",
     "subtitle": "subtitles.solidarytinker.beam_up",
@@ -95,16 +75,6 @@
     "sounds": [
       {
         "name": "solidarytinker:full_charged",
-        "stream": "true"
-      }
-    ]
-  },
-  "ice": {
-    "category": "voice",
-    "subtitle": "subtitles.solidarytinker.ice",
-    "sounds": [
-      {
-        "name": "solidarytinker:ice",
         "stream": "true"
       }
     ]

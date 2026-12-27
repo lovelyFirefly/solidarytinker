@@ -246,8 +246,7 @@ public final class AbsorptionDebug {
                 .append(" 已启用=").append(enabled);
         LOG.info(sb.toString());
         LOG.info(buildEffects(player));
-        player.sendSystemMessage(Component.literal("吸收=" + fmt(player.getAbsorptionAmount())
-                + " (详情见 logs/latest.log)"));
+        player.sendSystemMessage(Component.translatable("text.solidarytinker.debug.absorption", fmt(player.getAbsorptionAmount())));
     }
 
     /**
@@ -267,8 +266,7 @@ public final class AbsorptionDebug {
         String text = sb.toString();
         LOG.info(text);
         if (player != null) {
-            player.sendSystemMessage(Component.literal("吸收变化累计 " + totalEvents + " 次，"
-                    + SIGNATURES.size() + " 个签名，详情见 logs/latest.log"));
+            player.sendSystemMessage(Component.translatable("text.solidarytinker.debug.summary", totalEvents, SIGNATURES.size()));
         }
     }
 

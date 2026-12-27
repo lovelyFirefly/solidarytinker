@@ -67,9 +67,9 @@ public class DeepDiving extends Modifier implements ModifyDamageModifierHook, On
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         var waitSecond=tool.getPersistentData().getInt(charge);
         if(waitSecond==0){
-            tooltip.add(Component.literal("电场防护就绪").withStyle(style -> style.withColor(this.getColor())));
+            tooltip.add(Component.translatable("text.solidarytinker.deepdiving.electric_field_ready").withStyle(style -> style.withColor(this.getColor())));
         }else {
-            tooltip.add(Component.literal("电场防护CD："+waitSecond).withStyle(style -> style.withColor(this.getColor())));
+            tooltip.add(Component.translatable("text.solidarytinker.deepdiving.electric_field_cooldown", waitSecond).withStyle(style -> style.withColor(this.getColor())));
         }
     }
 

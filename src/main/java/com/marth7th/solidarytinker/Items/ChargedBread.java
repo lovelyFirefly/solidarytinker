@@ -40,21 +40,21 @@ public class ChargedBread extends Item {
 
     @Override
     public Component getName(ItemStack pStack) {
-        return DynamicComponentUtil.scrollColorfulText.getColorfulText("充能™面包",null,new int[]{0xd7d4ff,0xe0fff8,0xf785ff},20,30,false);
+        return DynamicComponentUtil.scrollColorfulText.getColorfulText(Component.translatable("text.solidarytinker.chargedbread.charged_bread").getString(),null,new int[]{0xd7d4ff,0xe0fff8,0xf785ff},20,30,false);
     }
 
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         if (pLevel != null && pLevel.isClientSide) {
             if (Screen.hasAltDown()) {
-                pTooltipComponents.add(Component.literal("吃完恢复30%最大生命,给予20%最大生命的伤害吸收,并且清除所有的负面和中性药水效果,并且额外附赠超长力量效果和中等时长抗性提升").withStyle(style -> style.withColor(0xbdb8ff)));
-                pTooltipComponents.add(Component.literal("懒得拢了,自己拖到进度条末尾,都差球不多").withStyle(style -> style.withColor(0xfbf948)));
-                pTooltipComponents.add(Component.literal("哦对了,吃完会变顺,还会给8分钱").withStyle(style -> style.withColor(0xfbf948)));
-                pTooltipComponents.add(Component.literal("一定不好,说不定还不会复活").withStyle(style -> style.withColor(0xfbf948)));
+                pTooltipComponents.add(Component.translatable("text.solidarytinker.chargedbread.restores_30_of_max").withStyle(style -> style.withColor(0xbdb8ff)));
+                pTooltipComponents.add(Component.translatable("text.solidarytinker.chargedbread.too_lazy_to_finish").withStyle(style -> style.withColor(0xfbf948)));
+                pTooltipComponents.add(Component.translatable("text.solidarytinker.chargedbread.oh_and_it_makes").withStyle(style -> style.withColor(0xfbf948)));
+                pTooltipComponents.add(Component.translatable("text.solidarytinker.chargedbread.definitely_bad_might_not").withStyle(style -> style.withColor(0xfbf948)));
             } else pTooltipComponents.addAll(
-                    List.of(Component.literal("一块被充能过的面包,蕴含强大的能量,吃完撑的要死,这么高的能量摄入甚至会为你带来一些特殊效果").withStyle(style -> style.withColor(0xbdb8ff)),
-                            Component.literal("CTI二群的点子").withStyle(style -> style.withColor(0x70ffef)),
-                            Component.literal("按下Alt查看彩蛋").withStyle(style -> style.withColor(0xfaff97)))
+                    List.of(Component.translatable("text.solidarytinker.chargedbread.a_supercharged_loaf_packed").withStyle(style -> style.withColor(0xbdb8ff)),
+                            Component.translatable("text.solidarytinker.chargedbread.idea_from_cti_group").withStyle(style -> style.withColor(0x70ffef)),
+                            Component.translatable("text.solidarytinker.chargedbread.hold_alt_for_an").withStyle(style -> style.withColor(0xfaff97)))
                     );
         }
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);

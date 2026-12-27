@@ -1,11 +1,9 @@
 package com.marth7th.solidarytinker.event.common;
 
-import com.hoshino.cti.util.method.GetModifierLevel;
 import com.marth7th.solidarytinker.debug.AbsorptionDebug;
 import com.marth7th.solidarytinker.register.SolidarytinkerItem;
 import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.marth7th.solidarytinker.Util.Method.SearchTools;
-import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -46,14 +44,14 @@ public class MariEvent {
         Item miracle = SearchTools.findItem("l2hostility:miracle_ingot");
         if (stack.is(lifeEssence)) {
             if (offHandItem.isEmpty() || !offHandItem.is(miracle)) {
-                player.sendSystemMessage(Component.literal("还需要在副手携带一个奇迹锭").withStyle(style -> style.withColor(0x99ffb6)));
+                player.sendSystemMessage(Component.translatable("text.solidarytinker.marievent.hold_a_miracle_ingot").withStyle(style -> style.withColor(0x99ffb6)));
                 return;
             }
             if (target instanceof Cat cat) {
                 if (cat.getCatVariant() == CatVariant.RED) {
                     BlockPos pos = cat.blockPosition();
                     if (cat.hasEffect(MobEffects.WEAKNESS)) {
-                        player.sendSystemMessage(Component.literal("它现在太虚弱了,等会再来吧").withStyle(style -> style.withColor(0x99ffb6)));
+                        player.sendSystemMessage(Component.translatable("text.solidarytinker.marievent.it_s_too_weak").withStyle(style -> style.withColor(0x99ffb6)));
                         return;
                     }
                     BlockPos firstLayerCenter = pos.below();
@@ -75,17 +73,11 @@ public class MariEvent {
                             serverLevel.addFreshEntity(ingotEntity);
                             serverLevel.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0f, 1.0f);
                             serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, cat.getX(), cat.getY() + 0.5, cat.getZ(), 20, 0.5, 0.5, 0.5, 0.1);
-                            if(ModifierLevel.getTotalArmorModifierlevel(player, SolidarytinkerModifiers.LITTLE_CAT_STATIC_MODIFIER.getId())>0){
-                                if(serverLevel.random.nextFloat()>0.7f){
-                                    ItemEntity paintEntity = new ItemEntity(level, cat.getX(), cat.getY(), cat.getZ(), new ItemStack(SolidarytinkerItem.mari_Painting.get()));
-                                    serverLevel.addFreshEntity(paintEntity);
-                                }
-                            }
                         } else {
                             serverLevel.sendParticles(ParticleTypes.SMOKE, cat.getX(), cat.getY() + 0.5, cat.getZ(), 15, 0.3, 0.3, 0.3, 0.05);
                             int displayChance = Math.round(successChance * 100);
                             cat.hurt(DamageSource.MAGIC,3);
-                            player.sendSystemMessage(Component.literal("喵呜...失败了(当前成功率: " + displayChance + "%), 尝试在更下方几层像信标一样垫更多的生命块呢？").withStyle(style -> style.withColor(0x99ffb6)));
+                            player.sendSystemMessage(Component.translatable("text.solidarytinker.marievent.meow_failed_success_chance", displayChance).withStyle(style -> style.withColor(0x99ffb6)));
                         }
                         event.setCanceled(true);
                         event.setCancellationResult(InteractionResult.SUCCESS);

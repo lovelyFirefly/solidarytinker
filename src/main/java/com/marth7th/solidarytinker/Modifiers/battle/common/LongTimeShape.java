@@ -68,9 +68,9 @@ public class LongTimeShape extends Modifier implements ModifierRemovalHook , Mel
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player, List<Component> tooltip, TooltipKey tooltipKey, TooltipFlag tooltipFlag) {
         var process=getShape(tool);
         if(process<100){
-            tooltip.add(Component.literal("塑造度:"+process+ "%").withStyle(style -> style.withColor(this.getColor())));
+            tooltip.add(Component.translatable("text.solidarytinker.longtimeshape.shaping_progress", process).withStyle(style -> style.withColor(this.getColor())));
         }
-        else tooltip.add(Component.literal("工具已定型！").withStyle(style -> style.withColor(this.getColor())));
-        tooltip.add(Component.literal("塑形额外伤害:"+getExtraDamage(tool)).withStyle(style -> style.withColor(this.getColor())));
+        else tooltip.add(Component.translatable("text.solidarytinker.longtimeshape.tool_fully_shaped").withStyle(style -> style.withColor(this.getColor())));
+        tooltip.add(Component.translatable("text.solidarytinker.longtimeshape.bonus_damage_from_shaping", getExtraDamage(tool)).withStyle(style -> style.withColor(this.getColor())));
     }
 }

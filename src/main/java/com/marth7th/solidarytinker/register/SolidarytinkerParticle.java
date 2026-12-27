@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.register;
 
 import com.marth7th.solidarytinker.client.Particle.ParticleType.MikastarExplosionParticleType;
+import com.marth7th.solidarytinker.client.Particle.ParticleType.FireworkTextParticleOption;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleType;
@@ -22,6 +23,13 @@ public class SolidarytinkerParticle {
                 @Override
                 public @NotNull Codec<MikastarExplosionParticleType> codec() {
                     return MikastarExplosionParticleType.codec(this);
+                }
+            });
+    public static final RegistryObject<ParticleType<FireworkTextParticleOption>> FIREWORK_TEXT =
+            PARTICLES.register("firework_text", () -> new ParticleType<>(false, FireworkTextParticleOption.DESERIALIZER) {
+                @Override
+                public @NotNull Codec<FireworkTextParticleOption> codec() {
+                    return FireworkTextParticleOption.CODEC;
                 }
             });
     public static void register(IEventBus bus) {

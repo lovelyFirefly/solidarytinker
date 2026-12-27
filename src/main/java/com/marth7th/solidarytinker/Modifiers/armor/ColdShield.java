@@ -37,7 +37,7 @@ public class ColdShield extends Modifier implements InventoryTickModifierHook, M
 
     @Override
     public @NotNull Component getDisplayName(IToolStackView tool, ModifierEntry entry) {
-        return  Component.translatable(getTranslationKey()).append(Component.literal("  霜盾次数:"+getShieldCount(tool))).withStyle(style -> style.withColor(getTextColor()));
+        return  Component.translatable(getTranslationKey()).append(Component.translatable("text.solidarytinker.coldshield.frost_shield_charges", getShieldCount(tool))).withStyle(style -> style.withColor(getTextColor()));
     }
 
     @Override
@@ -48,7 +48,7 @@ public class ColdShield extends Modifier implements InventoryTickModifierHook, M
                 int currentShields = getShieldCount(tool);
                 if (currentShields < 2 * modifier.getLevel()) {
                     setShieldCount(tool, Math.min(2*modifier.getLevel(),getShieldCount(tool)+2));
-                    world.playSound(null, player.getX(), player.getY(), player.getZ(), SolidarytinkerSound.ice.get(), SoundSource.PLAYERS, 0.3F, 1.0F);
+                    world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.STONE_PLACE, SoundSource.PLAYERS, 0.3F, 1.0F);
                 }
             }
         }

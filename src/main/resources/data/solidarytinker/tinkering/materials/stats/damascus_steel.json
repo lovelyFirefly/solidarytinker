@@ -80,6 +80,12 @@
       "max_level": 15,
       "perception_count": 6,
       "perception_cooldown": 9
+    },
+    "solidarytinker:soulge_heart": {
+      "detection_range": 25,
+      "exert_times": 10,
+      "attack_frequency": 7,
+      "kill_threshold": 0.12
     }
   }
 }

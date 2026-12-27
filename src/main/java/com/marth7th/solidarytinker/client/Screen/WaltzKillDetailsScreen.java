@@ -21,7 +21,7 @@ public class WaltzKillDetailsScreen extends Screen {
     private final Screen lastScreen;
 
     public WaltzKillDetailsScreen(ItemStack stack, CompoundTag killsTag, Screen lastScreen) {
-        super(Component.literal("刺剑击杀详情"));
+        super(Component.translatable("text.solidarytinker.waltzkilldetailsscreen.rapier_kill_details"));
         this.stack = stack;
         this.killsTag = killsTag;
         this.lastScreen = lastScreen;

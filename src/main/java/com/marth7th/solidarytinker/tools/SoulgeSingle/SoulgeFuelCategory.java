@@ -62,7 +62,7 @@ public class SoulgeFuelCategory implements IRecipeCategory<SoulgeFuelRecipe> {
         int color = 0xFFad8e6e;
         if (recipe.scale() >= 3.0f) color = 0xFF3be1fa;
         else if (recipe.scale() >= 2.0f) color = 0xFFe16c18;
-        String text = "燃烧倍率: x" + recipe.scale();
+        String text = Component.translatable("text.solidarytinker.soulgefuelcategory.burn_multiplier_x").getString() + recipe.scale();
         minecraft.font.draw(stack, text, 30, 8, color);
     }
 }

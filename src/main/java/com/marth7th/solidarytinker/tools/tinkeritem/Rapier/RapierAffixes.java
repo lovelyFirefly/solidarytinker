@@ -9,14 +9,14 @@ import java.util.Map;
 
 @Getter
 public enum RapierAffixes {
-    a(ToolDataNBTCache.extra_p,0.03f,0.07f,"追加攻击概率",true,30,1f),
-    b(ToolDataNBTCache.extra_d,0.12f,0.3f,"追加攻击伤害额外比例",true,23,1000000f),
-    c(ToolDataNBTCache.statDamage1,6f,12f,"面板攻击",false,30,2048f),
-    d(ToolDataNBTCache.statDamage2,0.1f,0.2f,"面板攻击比例",true,20,20f),
-    e(ToolDataNBTCache.vp,0.02f,0.04f,"生命恢复比例",true,14,0.08f),
-    f(ToolDataNBTCache.damage1,20,40,"伤害增加",false,32,1000000f),
-    g(ToolDataNBTCache.damage2,0.08f,0.16f,"百分比伤害加成",true,20,1000000f),
-    h(ToolDataNBTCache.instantkill,0.035f,0.08f,"斩杀线",true,14,0.3f);
+    a(ToolDataNBTCache.extra_p,0.03f,0.07f,"text.solidarytinker.rapieraffixes.extra_attack_chance",true,30,1f),
+    b(ToolDataNBTCache.extra_d,0.12f,0.3f,"text.solidarytinker.rapieraffixes.extra_attack_damage_multiplier",true,23,1000000f),
+    c(ToolDataNBTCache.statDamage1,6f,12f,"text.solidarytinker.rapieraffixes.base_attack_damage",false,30,2048f),
+    d(ToolDataNBTCache.statDamage2,0.1f,0.2f,"text.solidarytinker.rapieraffixes.base_attack_multiplier",true,20,20f),
+    e(ToolDataNBTCache.vp,0.02f,0.04f,"text.solidarytinker.rapieraffixes.health_recovery_rate",true,14,0.08f),
+    f(ToolDataNBTCache.damage1,20,40,"text.solidarytinker.rapieraffixes.flat_damage_bonus",false,32,1000000f),
+    g(ToolDataNBTCache.damage2,0.08f,0.16f,"text.solidarytinker.rapieraffixes.percentage_damage_bonus",true,20,1000000f),
+    h(ToolDataNBTCache.instantkill,0.035f,0.08f,"text.solidarytinker.rapieraffixes.execution_threshold",true,14,0.3f);
     private final ResourceLocation location;
     private final float max;
     private final float min;

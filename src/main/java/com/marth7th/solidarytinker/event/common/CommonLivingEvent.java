@@ -45,6 +45,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.modifiers.hook.build.ValidateModifierHook;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
@@ -321,7 +322,7 @@ public class CommonLivingEvent {
                 if (stagnationCD > 0) continue;
                 event.setCanceled(true);
                 serverPlayer.setHealth(1);
-                AbsoluteJustice.setHoshinoStagnationWaitTime(view, 369);
+                AbsoluteJustice.setHoshinoStagnationWaitTime(view, 120);
                 AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, 20);
                 break;
             }

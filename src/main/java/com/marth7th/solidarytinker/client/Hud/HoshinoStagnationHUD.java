@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.client.Hud;
 
+import net.minecraft.network.chat.Component;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import lombok.Getter;
 import lombok.Setter;
@@ -40,7 +42,7 @@ public class HoshinoStagnationHUD {
             int minutes = remainingStagnationTime / 60;
             int seconds = remainingStagnationTime % 60;
             String remainFormattedTime = String.format("%02d:%02d",minutes, seconds);
-            String remainFormatText = "凝滞持续时长: " + remainFormattedTime;
+            String remainFormatText = Component.translatable("text.solidarytinker.hoshinostagnationhud.stasis_remaining").getString() + remainFormattedTime;
             fontRenderer.drawShadow(poseStack, remainFormatText, x+20, yBottom, 0xf0b0ff);
         }
 
@@ -67,7 +69,7 @@ public class HoshinoStagnationHUD {
         int minutes = cd / 60;
         int seconds = cd % 60;
         String WaitFormattedTime = String.format("%02d:%02d", minutes, seconds);
-        String WaitFormatText = "凝滞冷却时间: " + WaitFormattedTime;
+        String WaitFormatText = Component.translatable("text.solidarytinker.hoshinostagnationhud.stasis_cooldown").getString() + WaitFormattedTime;
         fontRenderer.drawShadow(poseStack, WaitFormatText, x+20, y, 0xffa98c);
         minecraft.getItemRenderer().renderAndDecorateItem(stack, x, y-5, 0);
     }

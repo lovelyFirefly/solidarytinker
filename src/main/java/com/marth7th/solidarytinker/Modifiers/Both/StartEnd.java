@@ -88,9 +88,9 @@ public class StartEnd extends Modifier implements BlockBreakModifierHook , Melee
         var data=tool.getPersistentData();
         int LZattack=data.getInt(LZXT);
         int energy=data.getInt(LZ_ENERGY);
-        tooltip.add(Component.literal("律者能量:"+energy).withStyle(style -> style.withColor(0xeabeff)));
+        tooltip.add(Component.translatable("text.solidarytinker.startend.herrscher_energy", energy).withStyle(style -> style.withColor(0xeabeff)));
         if(LZattack>0){
-            tooltip.add(Component.literal("剩余律者攻击次数:"+LZattack).withStyle(style -> style.withColor(0xeabeff)));
+            tooltip.add(Component.translatable("text.solidarytinker.startend.herrscher_attacks_left", LZattack).withStyle(style -> style.withColor(0xeabeff)));
         }
     }
 }

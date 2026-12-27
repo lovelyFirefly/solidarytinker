@@ -23,6 +23,7 @@ import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 public class WaltzMainScreen extends Screen {
     private final ItemStack stack;
     private final CompoundTag killsTag;
+    private boolean upgradeFailed;
     private Component feedbackMessage = Component.empty();
     private Component affixDetailMessage = Component.empty();
     private int feedbackTimer = 0;
@@ -31,7 +32,7 @@ public class WaltzMainScreen extends Screen {
     private final int maxChance;
 
     public WaltzMainScreen(ItemStack stack, CompoundTag killsTag) {
-        super(Component.literal("刺剑配置界面"));
+        super(Component.translatable("text.solidarytinker.waltzmainscreen.rapier_settings"));
         this.stack = stack;
         this.killsTag = killsTag;
         var toolStack = ToolStack.from(stack);
@@ -47,16 +48,16 @@ public class WaltzMainScreen extends Screen {
     }
 
     private Component getButtonText() {
-        String baseText = "强化次数 (" + this.currentInjects + "/" + this.maxChance + ")";
+        String baseText = Component.translatable("text.solidarytinker.waltzmainscreen.upgrades").getString() + this.currentInjects + "/" + this.maxChance + ")";
         if (this.currentInjects >= this.maxChance) {
-            return Component.literal(baseText + " [已达到上限]");
+            return Component.literal(baseText + Component.translatable("text.solidarytinker.waltzmainscreen.maxed_out").getString());
         }
         RapierInjectConsume nextTier = RapierInjectConsume.getByLevel(this.currentInjects + 1);
         if (nextTier != null) {
             Item item = ForgeRegistries.ITEMS.getValue(nextTier.getItemLocation());
             if (item != null && item != Items.AIR) {
                 String itemName = item.getDescription().getString();
-                return Component.literal(baseText + " [消耗: " + nextTier.getCost() + "x " + itemName + "]");
+                return Component.literal(baseText + Component.translatable("text.solidarytinker.waltzmainscreen.cost").getString() + nextTier.getCost() + "x " + itemName + "]");
             }
         }
         return Component.literal(baseText);
@@ -64,16 +65,17 @@ public class WaltzMainScreen extends Screen {
 
     public void receiveResult(ResourceLocation key, float val) {
         if (key.toString().equals("solidarytinker:failed_no_items")) {
-            this.feedbackMessage = Component.literal("强化失败!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD);
+            this.upgradeFailed = true;
+            this.feedbackMessage = Component.translatable("text.solidarytinker.waltzmainscreen.upgrade_failed").withStyle(ChatFormatting.RED, ChatFormatting.BOLD);
             RapierInjectConsume nextTier = RapierInjectConsume.getByLevel(this.currentInjects + 1);
 
             if (nextTier != null) {
-                this.affixDetailMessage = Component.literal("需要 ")
+                this.affixDetailMessage = Component.translatable("text.solidarytinker.waltzmainscreen.requires")
                         .append(Component.literal(String.valueOf(nextTier.getCost())).withStyle(ChatFormatting.YELLOW))
-                        .append("个 ")
+                        .append(Component.translatable("text.solidarytinker.waltzmainscreen.unit").getString())
                         .append(getItemDisplayName(nextTier.getItemLocation()).copy().withStyle(ChatFormatting.AQUA));
             } else {
-                this.affixDetailMessage = Component.literal("未知的材料消耗配置").withStyle(ChatFormatting.GRAY);
+                this.affixDetailMessage = Component.translatable("text.solidarytinker.waltzmainscreen.unknown_material_cost").withStyle(ChatFormatting.GRAY);
             }
 
             this.feedbackTimer = 60;
@@ -91,10 +93,11 @@ public class WaltzMainScreen extends Screen {
         }
 
         RapierAffixes config = RapierAffixes.getByLocation(key);
-        String displayName = config != null ? config.getBack() : key.getPath();
+        String displayName = config != null ? Component.translatable(config.getBack()).getString() : key.getPath();
         String formattedValue = config != null ? config.formatValue(val) : String.format("%.2f", val);
 
-        this.feedbackMessage = Component.literal(" 强化成功 !").withStyle(style -> style.withColor(0xc1ffc6).withBold(true));
+        this.upgradeFailed = false;
+        this.feedbackMessage = Component.translatable("text.solidarytinker.waltzmainscreen.upgrade_successful").withStyle(style -> style.withColor(0xc1ffc6).withBold(true));
         this.affixDetailMessage = Component.literal(displayName).withStyle(style -> style.withColor(0xC5DCFF))
                 .append(Component.literal(" +" + formattedValue).withStyle(style -> style.withColor(0xBBFF90)));
         this.feedbackTimer = 60;
@@ -127,7 +130,7 @@ public class WaltzMainScreen extends Screen {
 
         this.addRenderableWidget(new Button(
                 centerX - (buttonWidth / 2), centerY - 10, buttonWidth, buttonHeight,
-                Component.literal("查看击杀记录"),
+                Component.translatable("text.solidarytinker.waltzmainscreen.kill_history"),
                 (button) -> {
                     if (this.minecraft != null) {
                         this.minecraft.setScreen(new WaltzKillDetailsScreen(this.stack, this.killsTag, this));
@@ -136,7 +139,7 @@ public class WaltzMainScreen extends Screen {
         ));
         this.addRenderableWidget(new Button(
                 centerX - (buttonWidth / 2), centerY + 20, buttonWidth, buttonHeight,
-                Component.literal("关闭"),
+                Component.translatable("text.solidarytinker.waltzmainscreen.close"),
                 (button) -> this.onClose()
         ));
     }
@@ -159,7 +162,7 @@ public class WaltzMainScreen extends Screen {
             drawCenteredString(poseStack, this.font, feedbackMessage, this.width / 2, this.height / 2 - 80, baseColor);
             drawCenteredString(poseStack, this.font, affixDetailMessage, this.width / 2, this.height / 2 - 65, baseColor);
 
-            if (feedbackMessage.getString().contains("失败")) {
+            if (upgradeFailed) {
                 RapierInjectConsume nextTier = RapierInjectConsume.getByLevel(this.currentInjects + 1);
 
                 if (nextTier != null && this.minecraft != null) {

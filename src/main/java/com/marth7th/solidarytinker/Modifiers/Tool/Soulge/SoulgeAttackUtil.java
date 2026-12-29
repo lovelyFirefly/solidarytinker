@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulgeHelper;
 import net.minecraft.core.particles.ParticleTypes;
@@ -201,7 +203,7 @@ public class SoulgeAttackUtil {
         if (!target.isAttackable() || target.skipAttackInteraction(attacker)) {
             return false;
         }
-        boolean hit = target.hurt(source, damage);
+        boolean hit = DamageSourceUtil.hurtWithLevel(target, source, damage);
         if (hit) {
             tool.getHook(ToolHooks.MELEE_HIT).afterMeleeHit(tool, context, damage);
         }

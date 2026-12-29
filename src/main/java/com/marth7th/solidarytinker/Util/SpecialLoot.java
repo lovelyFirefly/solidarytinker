@@ -3,6 +3,7 @@ package com.marth7th.solidarytinker.Util;
 import com.github.alexthe666.iceandfire.entity.EntityFireDragon;
 import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
 import com.github.alexthe666.iceandfire.entity.EntityLightningDragon;
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.hoshino.cti.util.EntityUtil;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.DragonRewardCategory;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
@@ -17,7 +18,7 @@ import net.minecraft.world.level.Level;
 public class SpecialLoot {
     public static void runSpecialKill(LivingEntity target, Player attacker){
         var level=attacker.level;
-        var source=DamageSource.playerAttack(attacker);
+        var source = DamageSourceUtil.copyWithDamageLevel(DamageSource.playerAttack(attacker), DamageSourceUtil.UNMITIGATED_LEVEL);
         target.invulnerableTime=0;
         if(attacker.isCrouching()){
             if(target instanceof EntityIceDragon){
@@ -37,7 +38,7 @@ public class SpecialLoot {
         if(target instanceof TargetDummyEntity)return;
         if(target.isDeadOrDying())return;
         if(!target.isAlive())return;
-        EntityUtil.constantKill(target,DamageSource.playerAttack(attacker));
+        EntityUtil.constantKill(target, source);
     }
     public static void generateLoot(Level level, BlockPos pos, DragonRewardCategory category,DamageSource source,LivingEntity target){
         target.die(source);

@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.MobType;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
@@ -26,8 +28,9 @@ public class Liberation extends NoLevelsModifier implements MeleeDamageModifierH
             boolean shouldKill=attacker.getRandom().nextInt(10)>6;
             if(shouldKill){
                 target.invulnerableTime=0;
-                target.hurt(DamageSource.playerAttack(attacker).bypassArmor().bypassMagic().bypassInvul(),1000000);
-                target.die(DamageSource.playerAttack(attacker));
+                var source = DamageSourceUtil.copyWithDamageLevel(DamageSource.playerAttack(attacker).bypassArmor().bypassMagic().bypassInvul(), DamageSourceUtil.UNMITIGATED_LEVEL);
+                DamageSourceUtil.hurtWithLevel(target, source, 1000000);
+                target.die(source);
                 return damage;
             }
         }

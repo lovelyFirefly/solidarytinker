@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.event.common;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.client.Cache.MikaStarRegistry;
 import com.marth7th.solidarytinker.client.Particle.ParticleType.MikastarExplosionParticleType;
 import com.marth7th.solidarytinker.register.SolidarytinkerParticle;
@@ -47,10 +49,10 @@ public class MikaStarManager {
         DamageSource source = (attacker instanceof Player player) ? STDamageSource.mikaSword(player) : DamageSource.MAGIC;
         source.bypassInvul().bypassArmor().bypassMagic();
 
-        target.hurt(source,context.baseDamage);
+        DamageSourceUtil.hurtWithLevel(target, source,context.baseDamage);
         var otherTarget=target.level.getEntitiesOfClass(Mob.class,target.getBoundingBox().inflate(4),p->!(p instanceof TamableAnimal tamableAnimal)||tamableAnimal.isTame());
         for(Mob mob:otherTarget){
-            mob.hurt(source,context.getBaseDamage() * 0.5f);
+            DamageSourceUtil.hurtWithLevel(mob, source,context.getBaseDamage() * 0.5f);
         }
 
         target.level.playSound(null, target.getX(), target.getY(), target.getZ(), SolidarytinkerSound.mika_star_explosion.get(), SoundSource.AMBIENT, 1.0F, 1.0F);

@@ -1,6 +1,8 @@
 package com.marth7th.solidarytinker.event.common;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.hoshino.cti.util.EntityUtil;
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.Modifiers.armor.AbsoluteJustice;
 import com.marth7th.solidarytinker.Modifiers.armor.Collapse;
 import com.marth7th.solidarytinker.Modifiers.armor.TacticsProtect;
@@ -26,15 +28,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import com.marth7th.solidarytinker.Modifiers.armor.Clean;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.item.ItemEntity;
+import com.marth7th.solidarytinker.mixins.Invoker.EntityDataAccessor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
@@ -47,6 +48,7 @@ import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.modifiers.hook.build.ValidateModifierHook;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
+import slimeknights.tconstruct.library.tools.item.armor.ModifiableArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.ArrayList;
@@ -115,89 +117,67 @@ public class CommonLivingEvent {
         }
     }
 
-    private static boolean isBypass(DamageSource source) {
-        return source.isBypassArmor() || source.isBypassMagic();
-    }
-
-    private static float amountShouldCost(Player player, LivingDamageEvent event) {
-        if (isBypass(event.getSource())) {
-            return Math.max(player.getMaxHealth() * 0.3F, 4);
-        }
-        return Math.max(player.getMaxHealth() * 0.15F, 2);
-    }
-
     @SubscribeEvent
     public static void TICurioEvents(LivingDamageEvent event) {
-        if (isLoadedIngenuity) {
-            if (event.getEntity() instanceof Player player) {
-                List<ItemStack> curio = ToolUtils.Curios.getStacks(player);
-                float OriginallyDamage = event.getAmount();
-                for (ItemStack curios : curio) {
-                    if (ModifierUtil.getModifierLevel(curios, TinkerCuriosModifier.ANGELPROTECT_STATIC_MODIFIER.getId()) > 0) {
-                        if ((event.getSource().getEntity() instanceof Player player1 && player != player1) || event.getAmount() > player.getMaxHealth() * 100) {
-                            return;
-                        }
-                        float FinalAmount = amountShouldCost(player, event);
-                        if (OriginallyDamage > player.getMaxHealth()) {
-                            event.setAmount(FinalAmount * 2);
-                        } else if (OriginallyDamage > player.getMaxHealth() * 0.5F) {
-                            event.setAmount(FinalAmount);
-                        }
-                    }
-                }
-            }
-        }
-    }
+        if (!isLoadedIngenuity || !(event.getEntity() instanceof Player player)) return;
+        float amount = event.getAmount();
+        float health = player.getMaxHealth();
+        if (amount <= health * 0.5F || amount > health * 100F) return;
+        if (event.getSource().getEntity() instanceof Player attacker && attacker != player) return;
 
-    @SubscribeEvent
-    public static void oo(TickEvent.ServerTickEvent event) {
-        var level = event.getServer().getLevel(ServerLevel.OVERWORLD);
-        if (level != null) {
-            level.getAllEntities().forEach(
-                    entity -> {
-                        if (entity instanceof ItemEntity itemEntity) {
-                            if (itemEntity.getItem().is(SolidarytinkerItem.dwarf_ingot.get())) {
-                                if (itemEntity.getBlockStateOn().is(Blocks.WATER)) {
-                                    level.explode(null, entity.getX(), entity.getY(), entity.getZ(), 4, Explosion.BlockInteraction.NONE);
-                                }
-                            }
-                        }
-                    }
-            );
-        }
-    }
-
-    @SubscribeEvent
-    public static void soulGe(LivingEvent.LivingTickEvent event) {
-        var livingEntity = event.getEntity();
-        if (livingEntity instanceof Player) {
-            livingEntity.getPersistentData().remove("ready_to_die");
+        for (ItemStack ring : ToolUtils.Curios.getStacks(player)) {
+            if (ModifierUtil.getModifierLevel(ring, TinkerCuriosModifier.ANGELPROTECT_STATIC_MODIFIER.getId()) <= 0) continue;
+            float cap = Math.max(health * 0.15F, 2F);
+            event.setAmount(DefenseUtil.capDamage(event.getSource(), 2, amount, amount > health ? cap * 2F : cap));
             return;
         }
-        LivingEntity attacker = null;
-        var entityData = livingEntity.getPersistentData();
-        var dieTick = entityData.getInt("ready_to_die");
-        if (livingEntity instanceof LocateSoulgeKiller locateSoulgeKiller) {
-            attacker = locateSoulgeKiller.solidarytinker$getLastSoulgeHurtPlayer();
-        }
+    }
 
-        if (entityData.contains("ready_to_die")) {
-            entityData.putInt("ready_to_die", dieTick - 1);
-            switch (dieTick) {
-                case 0, 1 -> applyDamage(livingEntity, attacker, true);
-                case 2, 3, 4 -> applyDamage(livingEntity, attacker, livingEntity.isOnGround());
-                case 5 -> livingEntity.setDeltaMovement(new Vec3(0, -2.5, 0));
-            }
+    @SubscribeEvent
+    public static void livingTick(LivingEvent.LivingTickEvent event) {
+        LivingEntity entity = event.getEntity();
+        int tick = entity.tickCount;
+        if (entity instanceof ServerPlayer player && tick % 1200 == 0 && CrystalBrainHelper.hasBeenCost(player)) {
+            CrystalBrainHelper.removeData(player);
+        }
+        CompoundTag data = ((EntityDataAccessor) entity).solidarytinker$existingData();
+        if (data == null) return;
+        if (data.contains("ready_to_die")) {
+            if (entity instanceof Player) data.remove("ready_to_die");
+            else tickSoulGe(entity, data);
+        }
+        if (tick % 20 != 0) return;
+        if (tick % 200 == 0) decrement(data, "corrode_amount");
+        if (entity instanceof Mob) {
+            if (entity instanceof PathfinderMob) decrement(data, "fearfield");
+            decrement(data, "emp_cd");
         }
     }
 
-    private static void applyDamage(LivingEntity entity, LivingEntity attacker, boolean should) {
+    private static void decrement(CompoundTag data, String key) {
+        int value = data.getInt(key);
+        if (value > 0) data.putInt(key, value - 1);
+    }
+
+    private static void tickSoulGe(LivingEntity entity, CompoundTag data) {
+        int ticks = data.getInt("ready_to_die");
+        data.putInt("ready_to_die", ticks - 1);
+        if (ticks == 5) {
+            entity.setDeltaMovement(new Vec3(0, -2.5, 0));
+        } else if (ticks == 0 || ticks == 1 || (ticks >= 2 && ticks <= 4 && entity.isOnGround())) {
+            LivingEntity attacker = entity instanceof LocateSoulgeKiller killer
+                    ? killer.solidarytinker$getLastSoulgeHurtPlayer() : null;
+            applyDamage(entity, attacker);
+        }
+    }
+
+    private static void applyDamage(LivingEntity entity, LivingEntity attacker) {
         var data = entity.getPersistentData();
-        if (should && attacker instanceof Player player) {
-            EntityUtil.constantKill(entity, DamageSource.playerAttack(player));
+        if (attacker instanceof Player player) {
+            EntityUtil.constantKill(entity, DamageSourceUtil.copyWithDamageLevel(DamageSource.playerAttack(player), DamageSourceUtil.UNMITIGATED_LEVEL));
             data.remove("ready_to_die");
-        } else if (should) {
-            EntityUtil.constantKill(entity, STDamageSource.MercuryPoisoning);
+        } else {
+            EntityUtil.constantKill(entity, DamageSourceUtil.copyWithDamageLevel(STDamageSource.MercuryPoisoning, DamageSourceUtil.UNMITIGATED_LEVEL));
             data.remove("ready_to_die");
         }
     }
@@ -249,17 +229,6 @@ public class CommonLivingEvent {
         int count = entity.getPersistentData().getInt("corrode_amount");
         if (count > 0) {
             event.setAmount(event.getAmount() * (1 + count * 0.01f));
-        }
-    }
-
-    @SubscribeEvent
-    public static void corrodeTick(LivingEvent.LivingTickEvent event) {
-        var entity = event.getEntity();
-        if (entity.tickCount % 200 == 0) {
-            int count = entity.getPersistentData().getInt("corrode_amount");
-            if (count > 0) {
-                entity.getPersistentData().putInt("corrode_amount", count - 1);
-            }
         }
     }
 
@@ -331,30 +300,32 @@ public class CommonLivingEvent {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void MagicUraniumCurio(LivingHurtEvent event) {
-        if (isLoadedIngenuity) {
-            if (event.getEntity() instanceof Player player) {
-                List<ItemStack> curio = ToolUtils.Curios.getStacks(player);
-                float OriginallyDamage = event.getAmount();
-                for (ItemStack curios : curio) {
-                    if (ModifierUtil.getModifierLevel(curios, TinkerCuriosModifier.CleanCurio.getId()) > 0) {
-                        List<MobEffectInstance> BeneficialEffects = player.getActiveEffects().stream().toList();
-                        List<MobEffect> Beneficial = new ArrayList<>();
-                        for (int i = 0; i < BeneficialEffects.size(); i++) {
-                            MobEffect effect = BeneficialEffects.stream().toList().get(i).getEffect();
-                            if (effect.isBeneficial()) {
-                                Beneficial.add(effect);
-                            }
-                        }
-                        event.setAmount(OriginallyDamage * Math.max(1 - 0.06F * Beneficial.size(), 0.4F));
-                    }
-                }
+        if (!isLoadedIngenuity || !(event.getEntity() instanceof Player player)) return;
+        for (ItemStack ring : ToolUtils.Curios.getStacks(player)) {
+            if (ModifierUtil.getModifierLevel(ring, TinkerCuriosModifier.CleanCurio.getId()) > 0) {
+                event.setAmount(event.getAmount() * Clean.damageMultiplier(player, event.getSource()));
+                return;
             }
         }
     }
 
     @SubscribeEvent
-    public static void elysiaCurioTick(TickEvent.PlayerTickEvent event) {
-        if (event.player.tickCount % 1320 != 0) return;
+    public static void playerTick(TickEvent.PlayerTickEvent event) {
+        Player player = event.player;
+        int tick = player.tickCount;
+        // Pulsation originally runs on both phases and logical sides.
+        if (tick % 1320 == 0) elysiaCurioTick(event);
+        if (!event.side.isServer() || event.phase != TickEvent.Phase.END) return;
+        if (tick % 30 == 0) {
+            runPlayerShieldRecover(player);
+            if (tick % 120 == 0) runPlayerDwarfShieldRecover(player);
+        }
+        if (tick % 4 == 0 && player instanceof ServerPlayer serverPlayer) {
+            runPlayerStagnationUpdate(serverPlayer);
+        }
+    }
+
+    private static void elysiaCurioTick(TickEvent.PlayerTickEvent event) {
         if (!Solidarytinker.TI) return;
         var player = event.player;
         if (ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.PERIODIC_PULSATION_STATIC_MODIFIER.getId()) > 0) {
@@ -367,60 +338,48 @@ public class CommonLivingEvent {
 
     @SubscribeEvent
     public static void runSpecialBlock(LivingDamageEvent event) {
-        if (!(event.getEntity() instanceof Player player)) return;
-        var source = event.getSource();
-        var sourceID = source.getMsgId();
-        if (sourceID.equals("dementor") || sourceID.equals("dispell")) return;
+        if (!(event.getEntity() instanceof Player player) || event.getAmount() < 1F) return;
+        if (DefenseUtil.efficiency(event.getSource(), 6) <= 0F) return;
         var modifierID = SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId();
-        if (ModifierLevel.getTotalArmorModifierlevel(player, modifierID) > 0) {
-            int blockNumber = TacticsProtect.getTotalBlockNumber(player, modifierID);
-            if (blockNumber > 0 && event.getAmount() >= 1) {
-                event.setCanceled(true);
-                var armorList = player.getInventory().armor;
-                for (ItemStack armor : armorList) {
-                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                    var view = ToolStack.from(armor);
-                    //只消耗仍然带有该词条的护甲,替换部件后残留在 persistentData 里的层数不能继续当盾用
-                    if (view.getModifierLevel(modifierID) == 0) continue;
-                    int currentAmount = TacticsProtect.getBlockNumber(view);
-                    if (currentAmount > 0) {
-                        TacticsProtect.setBlockNumber(view, currentAmount - 1);
-                        return;
-                    }
-                }
-            }
+        for (ItemStack armor : player.getInventory().armor) {
+            if (!(armor.getItem() instanceof ModifiableArmorItem)) continue;
+            var view = ToolStack.from(armor);
+            if (view.getModifierLevel(modifierID) <= 0) continue;
+            int charges = TacticsProtect.getBlockNumber(view);
+            if (charges <= 0) continue;
+            TacticsProtect.setBlockNumber(view, charges - 1);
+            event.setCanceled(true);
+            return;
         }
     }
 
     @SubscribeEvent
     public static void runDwarfSpecialBlock(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        var source = event.getSource();
-        var sourceID = source.getMsgId();
-        if (sourceID.equals("dementor") || sourceID.equals("dispell")) return;
+        if (event.getAmount() < player.getMaxHealth() * 0.1F) return;
         var modifierID = SolidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId();
         int level = ModifierLevel.getTotalArmorModifierlevel(player, modifierID);
-        if (level > 0) {
-            int blockNumber = Collapse.getTotalBlockNumber(player, modifierID);
-            int max = level * 6;
-            int per = blockNumber / max;
-            if (blockNumber > 0 && event.getAmount() >= player.getMaxHealth() * 0.1f) {
-                event.setAmount(0);
-                player.level.playSound(null, player.getOnPos(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.AMBIENT, 1, per);
-                var armorList = player.getInventory().armor;
-                for (ItemStack armor : armorList) {
-                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                    var view = ToolStack.from(armor);
-                    //只消耗仍然带有该词条的护甲
-                    if (view.getModifierLevel(modifierID) == 0) continue;
-                    int currentAmount = Collapse.getBlockNumber(view);
-                    if (currentAmount > 0) {
-                        Collapse.setBlockNumber(view, currentAmount - 1);
-                        return;
-                    }
-                }
-            }
+        if (level <= 0) return;
+        float efficiency = DefenseUtil.efficiency(event.getSource(), 5);
+        if (efficiency <= 0F) return;
+        int blockNumber = Collapse.getTotalBlockNumber(player, modifierID);
+        if (blockNumber <= 0) return;
+
+        // 允许跨部位扣层，最后一层也能完全挡下本次伤害。
+        int remaining = Math.min(blockNumber, (int) Math.ceil(1F / efficiency));
+        for (ItemStack armor : player.getInventory().armor) {
+            if (!(armor.getItem() instanceof ModifiableArmorItem)) continue;
+            var view = ToolStack.from(armor);
+            if (view.getModifierLevel(modifierID) <= 0) continue;
+            int charges = Collapse.getBlockNumber(view);
+            if (charges <= 0) continue;
+            int spent = Math.min(remaining, charges);
+            Collapse.setBlockNumber(view, charges - spent);
+            remaining -= spent;
+            if (remaining == 0) break;
         }
+        event.setAmount(0F);
+        player.level.playSound(null, player.getOnPos(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.AMBIENT, 1, blockNumber / (level * 6F));
     }
 
     @SubscribeEvent
@@ -439,55 +398,43 @@ public class CommonLivingEvent {
         }
     }
 
-    @SubscribeEvent
-    public static void runPlayerShieldRecover(TickEvent.PlayerTickEvent event) {
-        var player = event.player;
-        if (event.side.isServer() && event.phase == TickEvent.Phase.END) {
-            if (player.tickCount % 30 == 0) {
-                var modifierID = SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId();
-                for (ItemStack armor : player.getInventory().armor) {
-                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                    var view = ToolStack.from(armor);
-                    int currentModifierLevel = view.getModifierLevel(modifierID);
-                    if (currentModifierLevel == 0) {
-                        //词条已被替换掉: 清掉残留层数, 避免换回星野部件时又冒出来
-                        if (TacticsProtect.getBlockNumber(view) > 0) {
-                            TacticsProtect.setBlockNumber(view, 0);
-                        }
-                        continue;
-                    }
-                    var currentBlockNumber = TacticsProtect.getBlockNumber(view);
-                    if (currentBlockNumber >= 15 * currentModifierLevel) continue;
-                    TacticsProtect.setBlockNumber(view, Math.min(currentBlockNumber + 1, 15 * currentModifierLevel));
-                    break;
+    private static void runPlayerShieldRecover(Player player) {
+        var modifierID = SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId();
+        for (ItemStack armor : player.getInventory().armor) {
+            if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
+            var view = ToolStack.from(armor);
+            int currentModifierLevel = view.getModifierLevel(modifierID);
+            if (currentModifierLevel == 0) {
+                //词条已被替换掉: 清掉残留层数, 避免换回星野部件时又冒出来
+                if (TacticsProtect.getBlockNumber(view) > 0) {
+                    TacticsProtect.setBlockNumber(view, 0);
                 }
+                continue;
             }
+            var currentBlockNumber = TacticsProtect.getBlockNumber(view);
+            if (currentBlockNumber >= 15 * currentModifierLevel) continue;
+            TacticsProtect.setBlockNumber(view, Math.min(currentBlockNumber + 1, 15 * currentModifierLevel));
+            break;
         }
     }
 
-    @SubscribeEvent
-    public static void runPlayerDwarfShieldRecover(TickEvent.PlayerTickEvent event) {
-        var player = event.player;
-        if (event.side.isServer() && event.phase == TickEvent.Phase.END) {
-            if (player.tickCount % 120 == 0) {
-                var modifierID = SolidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId();
-                for (ItemStack armor : player.getInventory().armor) {
-                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                    var view = ToolStack.from(armor);
-                    int currentModifierLevel = view.getModifierLevel(modifierID);
-                    if (currentModifierLevel == 0) {
-                        //词条已被替换掉: 清掉残留层数
-                        if (Collapse.getBlockNumber(view) > 0) {
-                            Collapse.setBlockNumber(view, 0);
-                        }
-                        continue;
-                    }
-                    var currentBlockNumber = Collapse.getBlockNumber(view);
-                    if (currentBlockNumber >= 6 * currentModifierLevel) continue;
-                    Collapse.setBlockNumber(view, Math.min(currentBlockNumber + 1, 6 * currentModifierLevel));
-                    break;
+    private static void runPlayerDwarfShieldRecover(Player player) {
+        var modifierID = SolidarytinkerModifiers.COLLAPSE_STATIC_MODIFIER.getId();
+        for (ItemStack armor : player.getInventory().armor) {
+            if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
+            var view = ToolStack.from(armor);
+            int currentModifierLevel = view.getModifierLevel(modifierID);
+            if (currentModifierLevel == 0) {
+                //词条已被替换掉: 清掉残留层数
+                if (Collapse.getBlockNumber(view) > 0) {
+                    Collapse.setBlockNumber(view, 0);
                 }
+                continue;
             }
+            var currentBlockNumber = Collapse.getBlockNumber(view);
+            if (currentBlockNumber >= 6 * currentModifierLevel) continue;
+            Collapse.setBlockNumber(view, Math.min(currentBlockNumber + 1, 6 * currentModifierLevel));
+            break;
         }
     }
 
@@ -516,55 +463,50 @@ public class CommonLivingEvent {
             if (suffer instanceof Player player) {
                 int level = ModifierLevel.curioModifierLevel(player, TinkerCuriosModifier.OVER_LOAD_CURIO_STATIC_MODIFIER.getId());
                 var random = player.getRandom();
-                if (random.nextInt(100) > 78 && level > 0) {
+                if (level > 0 && random.nextInt(100) < 21) {
                     event.setCanceled(true);
                 }
             }
         }
     }
 
-    @SubscribeEvent
-    public static void runPlayerStagnationUpdate(TickEvent.PlayerTickEvent event) {
-        if (event.side.isClient() || event.phase != TickEvent.Phase.END) {
-            return;
+    private static void runPlayerStagnationUpdate(ServerPlayer serverPlayer) {
+        int tickCount = serverPlayer.tickCount;
+        if (tickCount % 20 == 0) {
+            int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
+            if (stagnationTime == 1) {
+                AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, 0);
+                serverPlayer.setHealth(serverPlayer.getMaxHealth());
+            } else if (stagnationTime > 0) {
+                AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, stagnationTime - 1);
+            }
         }
-        if (event.player instanceof ServerPlayer serverPlayer) {
-            int tickCount = serverPlayer.tickCount;
-            if (tickCount % 20 == 0) {
-                int stagnationTime = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
-                if (stagnationTime == 1) {
-                    AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, 0);
-                    serverPlayer.setHealth(serverPlayer.getMaxHealth());
-                } else if (stagnationTime > 0) {
-                    AbsoluteJustice.setHoshinoStagnationTime(serverPlayer, stagnationTime - 1);
+        if (tickCount % 80 == 0) {
+            var modifierID = SolidarytinkerModifiers.SAND_BLESS_STATIC_MODIFIER.getId();
+            if (ModifierLevel.getTotalArmorModifierlevel(serverPlayer, modifierID) > 0) {
+                float abAmount = serverPlayer.getAbsorptionAmount();
+                float maxHealth = serverPlayer.getMaxHealth();
+                if (abAmount < maxHealth * 2) {
+                    serverPlayer.setAbsorptionAmount(Math.min(maxHealth*2f, abAmount + maxHealth * 0.05f));
                 }
+                serverPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 1, false, false));
             }
-            if (tickCount % 40 == 0) {
-                var modifierID = SolidarytinkerModifiers.ABSOLUTEJUSTICE_STATIC_MODIFIER.getId();
-                if (ModifierLevel.getTotalArmorModifierlevel(serverPlayer, modifierID) > 0) {
-                    float abAmount = serverPlayer.getAbsorptionAmount();
-                    float maxHealth = serverPlayer.getMaxHealth();
-                    if (abAmount < maxHealth * 2) {
-                        serverPlayer.setAbsorptionAmount(Math.min(maxHealth*2f, abAmount + maxHealth * 0.04f));
-                    }
-                    serverPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 1, false, false));
-                }
-            }
+        }
 
-            if (tickCount % 4 == 0) {
-                int[] cdArray = new int[]{0, 0, 0, 0};
-                EquipmentSlot[] armorSlots = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-                for (int i = 0; i < armorSlots.length; i++) {
-                    var armor = serverPlayer.getItemBySlot(armorSlots[i]);
-                    if (armor.isEmpty() || !(armor.is(TinkerTags.Items.MODIFIABLE))) continue;
-                    var view = ToolStack.from(armor);
-                    cdArray[i] = AbsoluteJustice.getHoshinoStagnationWaitTime(view);
-                }
-                int currentStagnation = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
-                STChannel.SendToPlayer(new StagnationUpdatePacket(cdArray[0], cdArray[1], cdArray[2], cdArray[3], currentStagnation), serverPlayer);
-                STChannel.SendToPlayer(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer, SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId())), serverPlayer);
-            }
-        }
+        int head = cooldown(serverPlayer, EquipmentSlot.HEAD);
+        int chest = cooldown(serverPlayer, EquipmentSlot.CHEST);
+        int legs = cooldown(serverPlayer, EquipmentSlot.LEGS);
+        int feet = cooldown(serverPlayer, EquipmentSlot.FEET);
+        int currentStagnation = AbsoluteJustice.getHoshinoStagnationTime(serverPlayer);
+        STChannel.SendToPlayer(new StagnationUpdatePacket(head, chest, legs, feet, currentStagnation), serverPlayer);
+        STChannel.SendToPlayer(new NumberBlockChangePacket(TacticsProtect.getTotalBlockNumber(serverPlayer,
+                SolidarytinkerModifiers.TACTICSPROTECT_STATIC_MODIFIER.getId())), serverPlayer);
+    }
+
+    private static int cooldown(ServerPlayer player, EquipmentSlot slot) {
+        ItemStack armor = player.getItemBySlot(slot);
+        if (armor.isEmpty() || !armor.is(TinkerTags.Items.MODIFIABLE)) return 0;
+        return AbsoluteJustice.getHoshinoStagnationWaitTime(ToolStack.from(armor));
     }
 
     @SubscribeEvent
@@ -626,18 +568,6 @@ public class CommonLivingEvent {
     }
 
     @SubscribeEvent
-    public static void scareTick(LivingEvent.LivingTickEvent event) {
-        if (event.getEntity() instanceof PathfinderMob pathfinderMob) {
-            if (pathfinderMob.tickCount % 20 == 0) {
-                var tick = pathfinderMob.getPersistentData().getInt("fearfield");
-                if (tick > 0) {
-                    pathfinderMob.getPersistentData().putInt("fearfield", tick - 1);
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
     public static void afterKill(LivingDeathEvent event) {
         if (event.getSource().getEntity() instanceof Player player && ModifierLevel.equipHasModifierLevel(player, SolidarytinkerModifiers.DEEP_FEAR_STATIC_MODIFIER.getId())) {
             var entityList = player.level.getEntitiesOfClass(PathfinderMob.class, player.getBoundingBox().inflate(10));
@@ -649,7 +579,8 @@ public class CommonLivingEvent {
     public static void fearWeakEvent(LivingHurtEvent event) {
         if (event.getSource().getEntity() instanceof PathfinderMob mob) {
             if (mob.getPersistentData().getInt("fearfield") > 0) {
-                event.setAmount(event.getAmount() * 0.75f);
+                float reduction = 0.25F * DefenseUtil.efficiency(event.getSource(), 4);
+                event.setAmount(event.getAmount() * (1F - reduction));
             }
         }
     }
@@ -664,20 +595,4 @@ public class CommonLivingEvent {
         }
     }
 
-    @SubscribeEvent
-    public static void crystalBrainHandler(LivingEvent.LivingTickEvent event) {
-        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
-            if (serverPlayer.tickCount % 1200 == 0) {
-                if (CrystalBrainHelper.hasBeenCost(serverPlayer)) {
-                    CrystalBrainHelper.removeData(serverPlayer);
-                }
-            }
-        } else if (event.getEntity() instanceof Mob mob) {
-            if (mob.tickCount % 20 == 0) {
-                if (mob.getPersistentData().getInt("emp_cd") > 0) {
-                    mob.getPersistentData().putInt("emp_cd", mob.getPersistentData().getInt("emp_cd") - 1);
-                }
-            }
-        }
-    }
 }

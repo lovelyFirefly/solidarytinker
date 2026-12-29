@@ -1,8 +1,9 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.hoshino.cti.util.Damage.DamageReductionUtil;
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
-import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -32,6 +33,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.List;
 
 public class LightShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook , EquipmentChangeModifierHook {
+    private static final int SHIELD_LEVEL = 6;
     private static final ResourceLocation MARI_SHIELD_AMOUNT = Solidarytinker.getResource("mari_shield_amount");
     private static final ResourceLocation COMPACT_TIME = Solidarytinker.getResource("mari_ab_cooldown");
 
@@ -48,10 +50,8 @@ public class LightShield extends Modifier implements ModifyDamageModifierHook, O
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float amount, boolean isDirectDamage) {
         var living = equipmentContext.getEntity();
-        var sourceID=damageSource.getMsgId();
-        if(sourceID.equals("dementor")||sourceID.equals("dispell"))return amount;
-        var totalLevel= ModifierLevel.getTotalArmorModifierlevel(living,this.getId());
-        if(damageSource.isBypassInvul()&&totalLevel<9){
+        int damageLevel = DamageSourceUtil.getDamageLevel(damageSource);
+        if (DamageReductionUtil.getEfficiency(damageLevel, SHIELD_LEVEL) <= 0F) {
             return amount;
         }
         if (canProtect(tool)) {

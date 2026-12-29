@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.Both;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.Util.MathUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -52,12 +53,8 @@ public class CrystalResonance extends Modifier implements ToolStatsModifierHook 
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        float durability=tool.getStats().get(ToolStats.DURABILITY);
-        var blockScale=durability/500;
-        if(blockScale>300){
-            blockScale=300;
-        }
-        return Math.max(0,amount-blockScale * 1);
+        float block = Math.min(300F, tool.getStats().get(ToolStats.DURABILITY) / 500F);
+        return Math.max(0F, amount - block * DefenseUtil.efficiency(source, 5));
     }
 
     @Override

@@ -1,8 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.curios;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.Solidarytinker;
 import com.marth7th.solidarytinker.Util.DynamicColor;
-import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import com.xiaoyue.tinkers_ingenuity.content.library.context.CurioAttributeContext;
 import com.xiaoyue.tinkers_ingenuity.generic.XICModifier;
 import com.xiaoyue.tinkers_ingenuity.utils.ToolUtils;
@@ -22,7 +22,6 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import top.theillusivec4.curios.api.SlotContext;
 
-import java.util.List;
 import java.util.UUID;
 
 public class Natived extends XICModifier {
@@ -46,21 +45,19 @@ public class Natived extends XICModifier {
     }
 
     private void LivingDamageEvent(LivingDamageEvent event) {
-        if (event.getEntity() instanceof Player player) {
-            List<ItemStack> curio = ToolUtils.Curios.getStacks(player);
-            for (ItemStack curios : curio) {
-                if (ModifierUtil.getModifierLevel(curios, this.getId()) > 0) {
-                    if (event.getAmount() > player.getMaxHealth() * 0.26f) {
-                        event.setAmount(player.getMaxHealth() * 0.26F);
-                        if (ModifierLevel.getCurioModifierInstanceList(player, this.getId()).get(0) instanceof Natived natived) {
-                            if (natived.getInv(curios) == 80) {
-                                natived.setInv(0, curios);
-                                player.setInvulnerable(true);
-                            }
-                        }
-                    }
-                }
+        if (!(event.getEntity() instanceof Player player)) return;
+        float amount = event.getAmount();
+        float capped = DefenseUtil.capDamage(event.getSource(), 6, amount, player.getMaxHealth() * 0.16F);
+        if (capped >= amount) return;
+
+        for (ItemStack ring : ToolUtils.Curios.getStacks(player)) {
+            if (ModifierUtil.getModifierLevel(ring, getId()) <= 0) continue;
+            event.setAmount(capped);
+            if (getInv(ring) == 80) {
+                setInv(0, ring);
+                player.setInvulnerable(true);
             }
+            return;
         }
     }
 

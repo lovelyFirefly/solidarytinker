@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.Util.MathUtil;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -38,7 +39,7 @@ public class Witherium extends Modifier implements InventoryTickModifierHook, Mo
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         var entity=context.getEntity();
         if(entity.getHealth()/entity.getMaxHealth()<=0.5f){
-            return amount * 0.67f;
+            return amount * (1F - 0.33F * DefenseUtil.efficiency(source, 4));
         }
         return amount;
     }

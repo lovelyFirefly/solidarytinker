@@ -1,5 +1,9 @@
 package com.marth7th.solidarytinker.mixins;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+import net.minecraft.world.damagesource.DamageSource;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -40,6 +44,12 @@ import java.util.function.DoubleSupplier;
 
 @Mixin(value = ToolAttackUtil.class,priority = 10001,remap = false)
 public abstract class ToolAttackUtilMixin {
+    @Redirect(method = "dealDefaultDamage", remap = false,
+            at = @At(value = "INVOKE", remap = true,
+                    target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
+    private static boolean solidarytinker$hurtWithPiercing(Entity target, DamageSource source, float amount) {
+        return DamageSourceUtil.hurtWithLevel(target, source, amount);
+    }
 
 
     @Shadow

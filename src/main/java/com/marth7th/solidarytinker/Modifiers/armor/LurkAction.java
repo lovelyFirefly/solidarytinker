@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.hoshino.cti.util.Damage.DamageReductionUtil;
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import com.marth7th.solidarytinker.Util.MathUtil;
@@ -12,6 +14,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.armor.EquipmentChangeModifierHook;
@@ -25,6 +29,23 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.function.BiConsumer;
 
 public class LurkAction extends NoLevelsModifier implements InventoryTickModifierHook , EquipmentChangeModifierHook , AttributesModifierHook {
+    private static final int REDUCTION_LEVEL = 3;
+
+    public LurkAction() {
+        MinecraftForge.EVENT_BUS.addListener(this::onLivingHurt);
+    }
+
+    private void onLivingHurt(LivingHurtEvent event) {
+        if (event.getAmount() <= 0 || !event.getEntity().hasEffect(SolidarytinkerEffects.lurk.get())) return;
+
+        var source = event.getSource();
+        float efficiency = DamageReductionUtil.getEfficiency(DamageSourceUtil.getDamageLevel(source), REDUCTION_LEVEL);
+        if (efficiency <= 0F) return;
+
+        float reduction = source.isMagic() ? 0.5F : 0.35F;
+        event.setAmount(event.getAmount() * (1F - reduction * efficiency));
+    }
+
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK,ModifierHooks.EQUIPMENT_CHANGE,ModifierHooks.ATTRIBUTES);

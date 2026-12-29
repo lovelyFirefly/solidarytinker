@@ -10,10 +10,13 @@
     "CreeperGoalMixin",
     "DragonScaleDropMixin",
     "EntityMixin",
+    "ItemEntityMixin",
+    "Invoker.EntityDataAccessor",
     "LivingEntityMixin",
     "MobMixin",
     "ProjectileMixin",
     "ProjectileUtilMixin",
+    "ServerPlayerGameModeMixin",
     "TargetDummyEntityMixin",
     "TinkerCurioArrowFix",
     "ToolAttackUtilMixin",
@@ -21,7 +24,8 @@
     "Invoker.LivingEntityEffectAccessor"
   ],
   "client": [
-    "LightTextureMixin"
+    "LightTextureMixin",
+    "MultiPlayerGameModeMixin"
   ],
   "server": [
   ],

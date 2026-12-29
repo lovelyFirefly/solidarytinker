@@ -10,12 +10,13 @@ import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
-import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -82,49 +83,53 @@ public class ModifierLevel {
         return ModifierLevel.getTotalArmorModifierlevel(entity, modifierId) > 0 || ModifierLevel.handsHaveModifierLevel(entity, modifierId);
     }
 
+    // Never keep a player alive through their capability. Logical client and server
+    // use different threads. Read live slots and modifier NBT even within one tick.
+    private static final ThreadLocal<WeakHashMap<Player, WeakReference<LazyOptional<ICuriosItemHandler>>>> CURIO_HANDLERS =
+            ThreadLocal.withInitial(WeakHashMap::new);
+
+    private static ICuriosItemHandler curios(Player player) {
+        var cache = CURIO_HANDLERS.get();
+        var reference = cache.get(player);
+        var capability = reference == null ? null : reference.get();
+        if (capability == null || !capability.isPresent()) {
+            capability = CuriosApi.getCuriosHelper().getCuriosHandler(player);
+            if (!capability.isPresent()) return null;
+            cache.put(player, new WeakReference<>(capability));
+        }
+        return capability.resolve().orElse(null);
+    }
+
     public static List<Modifier> getCurioModifierInstanceList(Player player, ModifierId modifier) {
-        List<ItemStack> list = new ArrayList<>();
-        LazyOptional<ICuriosItemHandler> handler = CuriosApi.getCuriosHelper().getCuriosHandler(player);
-        if (handler.resolve().isPresent()) {
-            for (ICurioStacksHandler curios : handler.resolve().get().getCurios().values()) {
-                for (int i = 0; i < curios.getSlots(); ++i) {
-                    ItemStack stack = curios.getStacks().getStackInSlot(i);
-                    if (!stack.isEmpty() && stack.is(TinkerTags.Items.MODIFIABLE)) {
-                        list.add(stack);
-                    }
+        List<Modifier> modifiers = new ArrayList<>();
+        var handler = curios(player);
+        if (handler == null) return modifiers;
+        for (ICurioStacksHandler slot : handler.getCurios().values()) {
+            var stacks = slot.getStacks();
+            for (int i = 0; i < slot.getSlots(); i++) {
+                ItemStack stack = stacks.getStackInSlot(i);
+                if (!stack.isEmpty() && stack.is(TinkerTags.Items.MODIFIABLE)) {
+                    modifiers.add(ToolStack.from(stack).getModifier(modifier).getModifier());
                 }
             }
         }
-        List<Modifier> modifierList = new ArrayList<>();
-        for (ItemStack curio : list) {
-            IToolStackView view = ToolStack.from(curio);
-            Modifier ModifierInstance = view.getModifier(modifier).getModifier();
-            modifierList.add(ModifierInstance);
-        }
-        return modifierList;
+        return modifiers;
     }
 
     public static int curioModifierLevel(LivingEntity entity, ModifierId modifierId) {
-        if (entity != null) {
-            if (entity instanceof Player) {
-                List<ItemStack> list = new ArrayList<>();
-                LazyOptional<ICuriosItemHandler> handler = CuriosApi.getCuriosHelper().getCuriosHandler(entity);
-                if (handler.resolve().isPresent()) {
-                    for (ICurioStacksHandler curios : handler.resolve().get().getCurios().values()) {
-                        for (int i = 0; i < curios.getSlots(); ++i) {
-                            ItemStack stack = curios.getStacks().getStackInSlot(i);
-                            if (!stack.isEmpty() && stack.is(TIItems.TINKER_RING.get())) {
-                                list.add(stack);
-                            }
-                        }
-                    }
-                }
-                for (ItemStack curios : list) {
-                    return ModifierUtil.getModifierLevel(curios, modifierId);
+        if (!(entity instanceof Player player)) return 0;
+        var handler = curios(player);
+        if (handler == null) return 0;
+        for (ICurioStacksHandler slot : handler.getCurios().values()) {
+            var stacks = slot.getStacks();
+            for (int i = 0; i < slot.getSlots(); i++) {
+                ItemStack stack = stacks.getStackInSlot(i);
+                // Only the first ring counts, including when its level is zero.
+                if (!stack.isEmpty() && stack.is(TIItems.TINKER_RING.get())) {
+                    return ModifierUtil.getModifierLevel(stack, modifierId);
                 }
             }
         }
         return 0;
     }
-
 }

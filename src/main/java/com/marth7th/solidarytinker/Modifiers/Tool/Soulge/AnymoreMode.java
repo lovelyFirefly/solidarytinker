@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.Tool.Soulge;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
 import com.marth7th.solidarytinker.tools.tinkeritem.Soulge.SoulGe;
@@ -97,7 +99,7 @@ public class AnymoreMode extends NoLevelsModifier implements MeleeDamageModifier
                 hasEnoughFluid = true;
             }
             if (isMagic) {
-                mob.hurt(DamageSource.indirectMagic(player, player), damage * 0.25f);
+                DamageSourceUtil.hurtWithLevel(mob, DamageSource.indirectMagic(player, player), damage * 0.25f);
             }
             if (hasCorrectFluid && hasEnoughFluid) {
                 fluidStack.shrink(10 * overloadFuelScale);

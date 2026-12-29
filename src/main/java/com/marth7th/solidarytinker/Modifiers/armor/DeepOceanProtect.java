@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import org.jetbrains.annotations.NotNull;
@@ -28,8 +29,6 @@ public class DeepOceanProtect extends NoLevelsModifier implements DamageBlockMod
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, @NotNull ModifierEntry modifier, EquipmentContext context, @NotNull EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        var currentHealth=context.getEntity().getMaxHealth();
-        var sign=currentHealth * 0.1f;
-        return Math.min(amount, sign);
+        return DefenseUtil.capDamage(source, 6, amount, context.getEntity().getMaxHealth() * 0.1F);
     }
 }

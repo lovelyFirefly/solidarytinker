@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -37,16 +38,10 @@ public class DeepDiving extends Modifier implements ModifyDamageModifierHook, On
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        var entity = context.getEntity();
-        var level = modifier.getLevel();
-        if (level > 3) {
-            level = 3;
-        }
-        var costPer = level * 0.18f;
-        if (entity.isInWater()) {
-            costPer = 0.4f;
-        }
-        return amount * costPer;
+        int level = DefenseUtil.combinedLevel(context, slotType, this);
+        if (level == 0) return amount;
+        float reduction = context.getEntity().isInWater() ? 0.4F : Math.min(level, 3) * 0.18F;
+        return amount * (1F - reduction * DefenseUtil.efficiency(source, 3));
     }
 
     @Override

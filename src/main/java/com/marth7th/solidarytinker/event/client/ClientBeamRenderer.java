@@ -246,25 +246,29 @@ public class ClientBeamRenderer {
         Vec3 perp1 = normDir.cross(up).normalize();
         Vec3 perp2 = normDir.cross(perp1).normalize();
 
-        double radius = 0.02;
-        int sides = 6;
+        renderTube(buffer, matrix, start, end, perp1, perp2, 0.02, BEAM, r, g, b, alpha);
+    }
 
-        for (int i = 0; i < sides; i++) {
-            double angle1 = (i / (double) sides) * Math.PI * 2;
-            double angle2 = ((i + 1) / (double) sides) * Math.PI * 2;
+    private static final Circle BEAM = new Circle(6);
+    private static final Circle CORE = new Circle(16);
+    private static final Circle OUTER = new Circle(24);
+    private static final Circle DISK = new Circle(32);
 
-            Vec3 offset1 = perp1.scale(Math.cos(angle1) * radius).add(perp2.scale(Math.sin(angle1) * radius));
-            Vec3 offset2 = perp1.scale(Math.cos(angle2) * radius).add(perp2.scale(Math.sin(angle2) * radius));
+    private static final class Circle {
+        private final double[] cos, sin;
 
-            Vec3 p1 = start.add(offset1);
-            Vec3 p2 = start.add(offset2);
-            Vec3 p3 = end.add(offset2);
-            Vec3 p4 = end.add(offset1);
+        Circle(int sides) {
+            cos = new double[sides + 1];
+            sin = new double[sides + 1];
+            for (int i = 0; i <= sides; i++) {
+                double angle = (i / (double) sides) * Math.PI * 2;
+                cos[i] = Math.cos(angle);
+                sin[i] = Math.sin(angle);
+            }
+        }
 
-            buffer.vertex(matrix, (float) p1.x, (float) p1.y, (float) p1.z).color(r, g, b, alpha).endVertex();
-            buffer.vertex(matrix, (float) p2.x, (float) p2.y, (float) p2.z).color(r, g, b, alpha).endVertex();
-            buffer.vertex(matrix, (float) p3.x, (float) p3.y, (float) p3.z).color(r, g, b, alpha).endVertex();
-            buffer.vertex(matrix, (float) p4.x, (float) p4.y, (float) p4.z).color(r, g, b, alpha).endVertex();
+        Vec3 offset(int i, Vec3 x, Vec3 y, double radius) {
+            return x.scale(cos[i] * radius).add(y.scale(sin[i] * radius));
         }
     }
 
@@ -282,9 +286,9 @@ public class ClientBeamRenderer {
         Vec3 perp2 = normDir.cross(perp1).normalize();
 
         // 外层：半透明水体，营造有体积的柱状观感
-        renderTube(buffer, matrix, start, end, normDir, perp1, perp2, TORRENT_RADIUS, 24, r, g, b, (int) (alpha * 0.35F));
+        renderTube(buffer, matrix, start, end, perp1, perp2, TORRENT_RADIUS, OUTER, r, g, b, (int) (alpha * 0.35F));
         // 中层：更亮的水流
-        renderTube(buffer, matrix, start, end, normDir, perp1, perp2, TORRENT_RADIUS * 0.62D, 16,
+        renderTube(buffer, matrix, start, end, perp1, perp2, TORRENT_RADIUS * 0.62D, CORE,
                 Math.min(255, r + 40), Math.min(255, g + 40), Math.min(255, b + 40), (int) (alpha * 0.45F));
 
         // 旋转角度随时间推进，持续释放时整根柱子会转起来
@@ -297,19 +301,17 @@ public class ClientBeamRenderer {
         renderLaunchDisk(buffer, matrix, start, perp1, perp2, r, g, b, alpha, time);
     }
 
-    private static void renderTube(VertexConsumer buffer, Matrix4f matrix, Vec3 start, Vec3 end, Vec3 normDir, Vec3 perp1, Vec3 perp2,
-                                   double radius, int sides, int r, int g, int b, int alpha) {
-        for (int i = 0; i < sides; i++) {
-            double angle1 = (i / (double) sides) * Math.PI * 2;
-            double angle2 = ((i + 1) / (double) sides) * Math.PI * 2;
-
-            Vec3 offset1 = perp1.scale(Math.cos(angle1) * radius).add(perp2.scale(Math.sin(angle1) * radius));
-            Vec3 offset2 = perp1.scale(Math.cos(angle2) * radius).add(perp2.scale(Math.sin(angle2) * radius));
-
-            Vec3 p1 = start.add(offset1);
-            Vec3 p2 = start.add(offset2);
-            Vec3 p3 = end.add(offset2);
-            Vec3 p4 = end.add(offset1);
+    private static void renderTube(VertexConsumer buffer, Matrix4f matrix, Vec3 start, Vec3 end, Vec3 perp1, Vec3 perp2,
+                                   double radius, Circle circle, int r, int g, int b, int alpha) {
+        Vec3 offset = circle.offset(0, perp1, perp2, radius);
+        Vec3 p2 = start.add(offset);
+        Vec3 p3 = end.add(offset);
+        for (int i = 1; i < circle.cos.length; i++) {
+            Vec3 p1 = p2;
+            Vec3 p4 = p3;
+            offset = circle.offset(i, perp1, perp2, radius);
+            p2 = start.add(offset);
+            p3 = end.add(offset);
 
             buffer.vertex(matrix, (float) p1.x, (float) p1.y, (float) p1.z).color(r, g, b, alpha).endVertex();
             buffer.vertex(matrix, (float) p2.x, (float) p2.y, (float) p2.z).color(r, g, b, alpha).endVertex();
@@ -327,25 +329,21 @@ public class ClientBeamRenderer {
         double twists = 2.0D * Math.PI * 2.0D;
         double ribbonHalfWidth = 0.12D;
 
-        for (int i = 0; i < segments; i++) {
-            double t1 = i / (double) segments;
-            double t2 = (i + 1) / (double) segments;
-
-            double a1 = spin + t1 * twists;
-            double a2 = spin + t2 * twists;
-
-            Vec3 c1 = start.add(normDir.scale(length * t1));
-            Vec3 c2 = start.add(normDir.scale(length * t2));
-
-            Vec3 radial1 = perp1.scale(Math.cos(a1)).add(perp2.scale(Math.sin(a1)));
-            Vec3 radial2 = perp1.scale(Math.cos(a2)).add(perp2.scale(Math.sin(a2)));
-            Vec3 tangent1 = perp1.scale(-Math.sin(a1)).add(perp2.scale(Math.cos(a1)));
-            Vec3 tangent2 = perp1.scale(-Math.sin(a2)).add(perp2.scale(Math.cos(a2)));
-
-            Vec3 p1 = c1.add(radial1.scale(radius)).subtract(tangent1.scale(ribbonHalfWidth));
-            Vec3 p2 = c1.add(radial1.scale(radius)).add(tangent1.scale(ribbonHalfWidth));
-            Vec3 p3 = c2.add(radial2.scale(radius)).add(tangent2.scale(ribbonHalfWidth));
-            Vec3 p4 = c2.add(radial2.scale(radius)).subtract(tangent2.scale(ribbonHalfWidth));
+        Vec3 p3 = null, p4 = null;
+        for (int i = 0; i <= segments; i++) {
+            double t = i / (double) segments;
+            double angle = spin + t * twists;
+            double cos = Math.cos(angle), sin = Math.sin(angle);
+            Vec3 center = start.add(normDir.scale(length * t));
+            Vec3 radial = perp1.scale(cos).add(perp2.scale(sin));
+            Vec3 tangent = perp1.scale(-sin).add(perp2.scale(cos));
+            Vec3 middle = center.add(radial.scale(radius));
+            Vec3 half = tangent.scale(ribbonHalfWidth);
+            Vec3 p1 = p4, p2 = p3;
+            p3 = middle.add(half);
+            p4 = middle.subtract(half);
+            if (i == 0) continue;
+            double t1 = (i - 1) / (double) segments;
 
             // 柱体两端稍微收窄，避免生硬的切面
             int a1Color = (int) (alpha * Math.min(1.0D, Math.min(t1, 1.0D - t1) * 6.0D + 0.35D));
@@ -369,8 +367,8 @@ public class ClientBeamRenderer {
         double patternSpin = -((time % 60000L) / 1000.0D) * 6.0D;
 
         // 盘面：靠近圆心更淡，外圈略亮一点，看起来像一层薄水膜
-        renderDiskRing(buffer, matrix, center, perp1, perp2, 0.0D, diskRadius * 0.86D, 32, r, g, b, (int) (alpha * 0.12F));
-        renderDiskRing(buffer, matrix, center, perp1, perp2, diskRadius * 0.86D, diskRadius, 32, r, g, b, (int) (alpha * 0.22F));
+        renderDiskRing(buffer, matrix, center, perp1, perp2, 0.0D, diskRadius * 0.86D, r, g, b, (int) (alpha * 0.12F));
+        renderDiskRing(buffer, matrix, center, perp1, perp2, diskRadius * 0.86D, diskRadius, r, g, b, (int) (alpha * 0.22F));
 
         int patternR = Math.min(255, r + 70);
         int patternG = Math.min(255, g + 55);
@@ -403,18 +401,17 @@ public class ClientBeamRenderer {
     }
 
     private static void renderDiskRing(VertexConsumer buffer, Matrix4f matrix, Vec3 center, Vec3 perp1, Vec3 perp2,
-                                       double innerRadius, double outerRadius, int sides,
+                                       double innerRadius, double outerRadius,
                                        int r, int g, int b, int alpha) {
-        for (int i = 0; i < sides; i++) {
-            double angle1 = (i / (double) sides) * Math.PI * 2.0D;
-            double angle2 = ((i + 1) / (double) sides) * Math.PI * 2.0D;
-            Vec3 dir1 = perp1.scale(Math.cos(angle1)).add(perp2.scale(Math.sin(angle1)));
-            Vec3 dir2 = perp1.scale(Math.cos(angle2)).add(perp2.scale(Math.sin(angle2)));
-
-            Vec3 p1 = center.add(dir1.scale(innerRadius));
-            Vec3 p2 = center.add(dir2.scale(innerRadius));
-            Vec3 p3 = center.add(dir2.scale(outerRadius));
-            Vec3 p4 = center.add(dir1.scale(outerRadius));
+        Vec3 dir = DISK.offset(0, perp1, perp2, 1);
+        Vec3 p2 = center.add(dir.scale(innerRadius));
+        Vec3 p3 = center.add(dir.scale(outerRadius));
+        for (int i = 1; i < DISK.cos.length; i++) {
+            Vec3 p1 = p2;
+            Vec3 p4 = p3;
+            dir = DISK.offset(i, perp1, perp2, 1);
+            p2 = center.add(dir.scale(innerRadius));
+            p3 = center.add(dir.scale(outerRadius));
 
             buffer.vertex(matrix, (float) p1.x, (float) p1.y, (float) p1.z).color(r, g, b, alpha).endVertex();
             buffer.vertex(matrix, (float) p2.x, (float) p2.y, (float) p2.z).color(r, g, b, alpha).endVertex();

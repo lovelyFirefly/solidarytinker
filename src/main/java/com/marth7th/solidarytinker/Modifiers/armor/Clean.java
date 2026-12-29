@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.Util.Method.ModifierLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -22,10 +23,6 @@ import slimeknights.tconstruct.library.module.ModuleHookMap;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-
 public class Clean extends NoLevelsModifier implements InventoryTickModifierHook, ModifyDamageModifierHook {
     public Clean() {
         MinecraftForge.EVENT_BUS.addListener(this::WhenEffectRemove);
@@ -38,49 +35,48 @@ public class Clean extends NoLevelsModifier implements InventoryTickModifierHook
     }
 
     @Override
-    public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity, int index, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
+    public void onInventoryTick(IToolStackView tool, ModifierEntry modifier, Level world, LivingEntity entity, int slotIndex, boolean isSelected, boolean isCorrectSlot, ItemStack stack) {
         if (!isCorrectSlot) return;
-        Collection<MobEffectInstance> harmeffect = entity.getActiveEffects();
-        for (int i = 0; i < harmeffect.size(); i++) {
-            MobEffectInstance effect = harmeffect.stream().toList().get(i);
-            MobEffect mobEffect = effect.getEffect();
-            if (mobEffect.getCategory() != MobEffectCategory.BENEFICIAL) {
-                entity.removeEffect(mobEffect);
-            }
+        var effects = entity.getActiveEffects();
+        if (effects.isEmpty()) return;
+        var iterator = effects.iterator();
+        int index = 0;
+        while (iterator.hasNext()) {
+            MobEffect effect = iterator.next().getEffect();
+            index++;
+            if (effect.getCategory() == MobEffectCategory.BENEFICIAL) continue;
+            entity.removeEffect(effect);
+            if (index >= effects.size()) return;
+            iterator = effects.iterator();
+            for (int i = 0; i < index; i++) iterator.next();
         }
     }
 
-
     public void MobEffectEvent(MobEffectEvent.Applicable event) {
-        if (event.getEntity() != null && event.getEntity() instanceof LivingEntity) {
-            if (ModifierLevel.equipHasModifierLevel(event.getEntity(), SolidarytinkerModifiers.CLEAN_STATIC_MODIFIER.getId())) {
-                if (!event.getEffectInstance().getEffect().isBeneficial())
-                    event.setResult(Event.Result.DENY);
-            }
+        if (event.getEntity() == null || event.getEffectInstance().getEffect().isBeneficial()) return;
+        if (ModifierLevel.equipHasModifierLevel(event.getEntity(), SolidarytinkerModifiers.CLEAN_STATIC_MODIFIER.getId())) {
+            event.setResult(Event.Result.DENY);
         }
     }
 
     public void WhenEffectRemove(MobEffectEvent.Remove event) {
+        var instance = event.getEffectInstance();
+        if (instance == null || !instance.getEffect().isBeneficial()) return;
         if (ModifierLevel.equipHasModifierLevel(event.getEntity(), this.getId())) {
-            if (event.getEffectInstance() != null) {
-                if (event.getEffectInstance().getEffect().isBeneficial()) {
-                    event.setCanceled(true);
-                }
-            }
+            event.setCanceled(true);
         }
+    }
+
+    public static float damageMultiplier(LivingEntity entity, DamageSource source) {
+        int count = 0;
+        for (MobEffectInstance instance : entity.getActiveEffects()) {
+            if (instance.getEffect().isBeneficial()) count++;
+        }
+        return 1F - Math.min(0.4F, 0.06F * count * DefenseUtil.efficiency(source, 4));
     }
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        var entity = context.getEntity();
-        List<MobEffectInstance> BeneficialEffects = entity.getActiveEffects().stream().toList();
-        List<MobEffect> Beneficial = new ArrayList<>();
-        for (int i = 0; i < BeneficialEffects.size(); i++) {
-            MobEffect effect = BeneficialEffects.stream().toList().get(i).getEffect();
-            if (effect.isBeneficial()) {
-                Beneficial.add(effect);
-            }
-        }
-        return amount * Math.max(1 - 0.06F * Beneficial.size(), 0.4F);
+        return amount * damageMultiplier(context.getEntity(), source);
     }
 }

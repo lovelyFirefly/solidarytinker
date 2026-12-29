@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -20,18 +21,10 @@ public class ExperienceProtect extends Modifier implements ModifyDamageModifierH
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        float Block = 0.8f;
-        int level=modifier.getLevel();
-        var entity=context.getEntity();
-        if(!(entity instanceof Player player))return amount;
-        int a = player.experienceLevel;
-        float blockAmount=Math.min(a * Block * level, 200);
-        if(a>0){
-            if(source.isBypassMagic()||source.isBypassArmor()){
-                return Math.max(amount - blockAmount/2, 0);
-            }
-            else return Math.max(amount-blockAmount,0);
-        }
-        return amount;
+        if (!(context.getEntity() instanceof Player player) || player.experienceLevel <= 0) return amount;
+        int level = DefenseUtil.combinedLevel(context, slotType, this);
+        if (level == 0) return amount;
+        float block = player.experienceLevel * 0.08F * level * DefenseUtil.efficiency(source, 5);
+        return Math.max(0F, amount - Math.min(500F, block));
     }
 }

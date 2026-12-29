@@ -1,6 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.c2h6s.etshtinker.Modifiers.modifiers.etshmodifierfluxed;
 import com.marth7th.solidarytinker.extend.superclass.FluxModifier;
 import com.marth7th.solidarytinker.register.SolidarytinkerToolstats;
@@ -31,11 +32,10 @@ public class FluxArmor extends FluxModifier {
 
     public void LivingDamageEvent(LivingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            var source=event.getSource();
-            var sourceID=source.getMsgId();
-            if(sourceID.equals("dementor")||sourceID.equals("dispell"))return;
             float originalDamage = event.getAmount();
             if (originalDamage <= 0) return;
+            float reduction = 0.55F * DefenseUtil.efficiency(event.getSource(), 5);
+            if (reduction <= 0F) return;
             float originalMultiple = 1;
             float actuallyMultiple = 1;
             List<ToolStack> correctArmor = new ArrayList<>();
@@ -51,19 +51,14 @@ public class FluxArmor extends FluxModifier {
             if (correctArmor.isEmpty()) return;
             int armorCount = correctArmor.size();
             for (int i = 0; i < armorCount; i++) {
-                originalMultiple *= 0.45f;
+                originalMultiple *= 1F - reduction;
             }
             float absorbDamage = originalDamage * (1 - originalMultiple);
             int shouldCostFlux = (int) (absorbDamage / armorCount * 4000f);
             for (ToolStack tool:correctArmor) {
-                var currentStorage=FluxStorage.getEnergyStored(tool);
-                if (currentStorage>= shouldCostFlux) {
-                    actuallyMultiple*=0.45f;
-                }
-                else {
-                    actuallyMultiple*=0.725f;
-                }
-                FluxStorage.removeEnergy(tool,shouldCostFlux,false,false);
+                boolean enough = FluxStorage.getEnergyStored(tool) >= shouldCostFlux;
+                actuallyMultiple *= 1F - (enough ? reduction : reduction * 0.5F);
+                FluxStorage.removeEnergy(tool, shouldCostFlux, false, false);
             }
             event.setAmount(originalDamage * actuallyMultiple);
         }

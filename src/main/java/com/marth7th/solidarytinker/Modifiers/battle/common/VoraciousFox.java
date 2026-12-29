@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +25,7 @@ public class VoraciousFox extends BattleModifier {
         if (context.getAttacker() instanceof Player player) {
             int a = RANDOM.nextInt(10 * modifier.getLevel());
             context.getTarget().invulnerableTime = 0;
-            context.getTarget().hurt(DamageSource.MAGIC, player.getMaxHealth() * a / 100);
+            DamageSourceUtil.hurtWithLevel(context.getTarget(), DamageSource.MAGIC, player.getMaxHealth() * a / 100);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.EntityDamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -25,21 +26,27 @@ public class TrinityWitch extends Modifier implements ModifyDamageModifierHook,D
 
     @Override
     public boolean isDamageBlocked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount) {
-        return source instanceof EntityDamageSource entityDamageSource && entityDamageSource.isThorns();
+        return source instanceof EntityDamageSource hit && hit.isThorns()
+                && DefenseUtil.efficiency(source, 5) == 1F;
     }
 
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        if(source.isMagic()){
-            EntityDamageSource entityDamageSource=new EntityDamageSource("mika_reflect",context.getEntity());
-            entityDamageSource.setThorns();
-            entityDamageSource.bypassArmor().bypassMagic();
-            var attacker=source.getEntity();
-            if(attacker!=null){
-                attacker.hurt(entityDamageSource,amount * 2f);
-            }
+        boolean thorns = source instanceof EntityDamageSource hit && hit.isThorns();
+        if (!thorns && !source.isMagic()) return amount;
+        if (amount <= 0F || DefenseUtil.combinedLevel(context, slotType, this) == 0) return amount;
+
+        float efficiency = DefenseUtil.efficiency(source, 5);
+        if (thorns) return amount * (1F - efficiency);
+
+        var attacker = source.getEntity();
+        if (attacker != null) {
+            EntityDamageSource reflected = new EntityDamageSource("mika_reflect", context.getEntity());
+            reflected.setThorns();
+            reflected.bypassArmor().bypassMagic();
+            attacker.hurt(reflected, amount * 2F);
         }
-        return amount;
+        return amount * (1F - 0.9F * efficiency);
     }
 }

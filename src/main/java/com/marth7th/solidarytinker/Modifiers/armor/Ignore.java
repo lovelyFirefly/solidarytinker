@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,7 +35,7 @@ public class Ignore extends NoLevelsModifier implements ModifyDamageModifierHook
         if(!(attacker instanceof LivingEntity living))return amount;
         boolean hasArmor = StreamSupport.stream(living.getArmorSlots().spliterator(), false).anyMatch(stack -> !stack.isEmpty());
         if (!hasArmor) {
-            return amount * 0.7f;
+            return amount * (1F - 0.3F * DefenseUtil.efficiency(source, 3));
         }
         return amount;
     }

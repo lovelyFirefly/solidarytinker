@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
+import com.hoshino.cti.util.Damage.DamageReductionUtil;
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.marth7th.solidarytinker.Solidarytinker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +30,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import java.util.List;
 
 public class MagicShield extends Modifier implements ModifyDamageModifierHook, OnAttackedModifierHook, InventoryTickModifierHook, TooltipModifierHook {
+    private static final int SHIELD_LEVEL = 4;
     private static final ResourceLocation LLK_SHIELD_AMOUNT = Solidarytinker.getResource("llk_shield_amount");
     private static final ResourceLocation COMPACT_TIME = Solidarytinker.getResource("llk_ab_cooldown");
 
@@ -38,27 +41,22 @@ public class MagicShield extends Modifier implements ModifyDamageModifierHook, O
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float amount, boolean isDirectDamage) {
-        var living = equipmentContext.getEntity();
-        var sourceID=damageSource.getMsgId();
-        if(sourceID.equals("dementor")||sourceID.equals("dispell"))return amount;
-        if (canProtect(tool)) {
-            float lastAmount = getShieldAmount(tool);
-            float currentAmount = amount;
-            if (damageSource.isBypassMagic()) {
-                currentAmount *= 2;
-            }
-            if(damageSource.isMagic()){
-                currentAmount*=0.4f;
-            }
-            if (currentAmount > lastAmount) {
-                setShieldAmount(tool, 0);
-            } else {
-                setShieldAmount(tool, lastAmount - currentAmount);
-                living.level.playSound(null, living.getOnPos(), SoundEvents.ITEM_BREAK, SoundSource.AMBIENT, 1, 1.5f);
-            }
-            return 0;
+        float shield = getShieldAmount(tool);
+        if (shield <= 0 || amount <= 0) return amount;
+
+        int damageLevel = DamageSourceUtil.getDamageLevel(damageSource);
+        float efficiency = DamageReductionUtil.getEfficiency(damageLevel, SHIELD_LEVEL);
+        if (efficiency <= 0F) return amount;
+
+        // 穿透只增加盾量消耗，破盾的这一击仍然完全吸收。
+        float absorption = damageSource.isMagic() ? 2.5F : 1F;
+        float cost = amount / (absorption * efficiency);
+        setShieldAmount(tool, Math.max(0F, shield - cost));
+        if (cost >= shield) {
+            var living = equipmentContext.getEntity();
+            living.level.playSound(null, living.getOnPos(), SoundEvents.ITEM_BREAK, SoundSource.AMBIENT, 1, 1.5f);
         }
-        return amount;
+        return 0F;
     }
 
     @Override
@@ -98,10 +96,6 @@ public class MagicShield extends Modifier implements ModifyDamageModifierHook, O
 
     private void setShieldAmount(IToolStackView view, float amount) {
         view.getPersistentData().putFloat(LLK_SHIELD_AMOUNT, amount);
-    }
-
-    private boolean canProtect(IToolStackView view) {
-        return getShieldAmount(view) > 0;
     }
 
     @Override

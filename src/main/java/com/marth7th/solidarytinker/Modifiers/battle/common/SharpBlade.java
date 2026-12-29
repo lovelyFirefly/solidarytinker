@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,7 +30,7 @@ public class SharpBlade extends Modifier implements MeleeHitModifierHook {
         }
         if(target.hasEffect(SolidarytinkerEffects.blade.get())){
             target.invulnerableTime=0;
-            target.hurt(DamageSource.indirectMagic(attacker,attacker),attacker.getMaxHealth() * 0.4f * modifierLevel);
+            DamageSourceUtil.hurtWithLevel(target, DamageSource.indirectMagic(attacker,attacker),attacker.getMaxHealth() * 0.4f * modifierLevel);
         }
     }
 }

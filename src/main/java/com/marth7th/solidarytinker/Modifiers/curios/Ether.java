@@ -17,7 +17,6 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import top.theillusivec4.curios.api.SlotContext;
 
-import java.util.List;
 
 public class Ether extends XICModifier {
     {
@@ -33,13 +32,12 @@ public class Ether extends XICModifier {
         if (event.getEntity() instanceof Player player) {
             if (player.tickCount % 20 != 0) return;
             if (ModifierLevel.curioModifierLevel(player, this.getId()) > 0) {
-                List<MobEffect> toRemove = player.getActiveEffects().stream()
-                        .map(MobEffectInstance::getEffect)
-                        .filter(effect -> effect.getCategory() == MobEffectCategory.HARMFUL)
-                        .toList();
-                for (MobEffect effect : toRemove) {
-                    player.removeEffect(effect);
-                    break;
+                for (MobEffectInstance instance : player.getActiveEffects()) {
+                    MobEffect effect = instance.getEffect();
+                    if (effect.getCategory() == MobEffectCategory.HARMFUL) {
+                        player.removeEffect(effect);
+                        break;
+                    }
                 }
                 if (!player.getAbilities().mayfly && !player.getAbilities().flying && !player.isCreative() && !player.isSpectator()){
                     if(!player.getPersistentData().contains("ether_can_fly")){

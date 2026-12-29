@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.hidden;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +27,7 @@ public class nos extends BattleModifier {
         LivingEntity target = context.getLivingTarget();
         LivingEntity attacker = context.getAttacker();
         if (target != null) {
-            target.hurt(STDamageSource.tinker(attacker), 114514);
+            DamageSourceUtil.hurtWithLevel(target, STDamageSource.tinker(attacker), 114514);
         }
     }
 }

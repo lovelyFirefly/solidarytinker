@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem.Rapier;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.SolidarytinkerModifiers;
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
@@ -151,7 +153,7 @@ public class WaltzSession {
         mob.invulnerableTime = 0;
         ToolAttackUtil.attackEntity(tool, player,InteractionHand.MAIN_HAND, mob,()->1,false);
         if (attackCount%4==0) {
-            mob.hurt(STDamageSource.rapier(player), Math.min(player.getMaxHealth(), mob.getMaxHealth() * 0.025f));
+            DamageSourceUtil.hurtWithLevel(mob, STDamageSource.rapier(player), Math.min(player.getMaxHealth(), mob.getMaxHealth() * 0.025f));
             level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, mob.getX(), mob.getY() + mob.getBbHeight(), mob.getZ(), 40, 0.25, 0.5, 0.25, 0.25);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.AMBIENT, 1.0f, 1.0f);

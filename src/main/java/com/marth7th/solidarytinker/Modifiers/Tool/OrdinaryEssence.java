@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.github.alexthe666.iceandfire.entity.EntityDragonBase;
 import com.github.alexthe666.iceandfire.entity.EntityFireDragon;
 import com.github.alexthe666.iceandfire.entity.EntityIceDragon;
@@ -70,7 +72,7 @@ public class OrdinaryEssence extends NoLevelsModifier implements MeleeHitModifie
             float seed = randomSource.nextFloat();
             if (extra_p > 0 && seed < extra_p&&context.isFullyCharged()) {
                 target.invulnerableTime = 0;
-                target.hurt(STDamageSource.extraRapier(attacker), extraFinalD);
+                DamageSourceUtil.hurtWithLevel(target, STDamageSource.extraRapier(attacker), extraFinalD);
                 if (attacker.level instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(ParticleTypes.FIREWORK, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 15, 0.25, 0.5, 0.25, 0.25);
                 }

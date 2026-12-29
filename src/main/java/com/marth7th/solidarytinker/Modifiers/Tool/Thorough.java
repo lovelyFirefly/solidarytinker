@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.Tool;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.marth7th.solidarytinker.shelf.damagesource.STDamageSource;
 import com.marth7th.solidarytinker.tools.tinkeritem.Rapier.ToolDataNBTCache;
 import net.minecraft.world.entity.EntityType;
@@ -31,7 +33,7 @@ public class Thorough extends NoLevelsModifier implements MeleeDamageModifierHoo
 
         if(currentCount>=500){
             target.invulnerableTime=0;
-            target.hurt(STDamageSource.tinker(attacker),target.getMaxHealth() * 0.08f);
+            DamageSourceUtil.hurtWithLevel(target, STDamageSource.tinker(attacker),target.getMaxHealth() * 0.08f);
         }
         return damage * (1+damageMultiple);
     }

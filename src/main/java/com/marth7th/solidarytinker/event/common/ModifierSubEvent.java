@@ -94,7 +94,7 @@ public class ModifierSubEvent {
         int currentLoot=event.getLootingLevel();
         if(source!=null&&source.getEntity() instanceof Player player){
             var bhaLevel=ModifierLevel.curioModifierLevel(player,new ModifierId("solidarytinker:bha"));
-            if(ModifierLevel.curioModifierLevel(player,new ModifierId("solidarytinker:bha"))>0){
+            if (bhaLevel > 0) {
                 currentLoot+=bhaLevel * 5;
             }
             event.setLootingLevel(currentLoot);

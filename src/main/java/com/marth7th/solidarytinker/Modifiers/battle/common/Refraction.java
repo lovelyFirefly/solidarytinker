@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -42,7 +44,7 @@ public class Refraction extends Modifier implements MeleeHitModifierHook {
             var currentMob=entityList.get(i);
             if(currentMob==mob)continue;
             float scale=2.5f * modifierLevel/size;
-            currentMob.hurt(DamageSource.indirectMagic(attacker,attacker),damageDealt * scale);
+            DamageSourceUtil.hurtWithLevel(currentMob, DamageSource.indirectMagic(attacker,attacker),damageDealt * scale);
             if(attacker.getLevel() instanceof ServerLevel serverLevel){
                 drawParticleBeam(mob,currentMob,random,serverLevel);
             }

@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -28,7 +29,7 @@ public class ImmersedInSin extends NoLevelsModifier implements ModifyDamageModif
         if(level instanceof ServerLevel serverLevel){
             if(serverLevel.dimension().equals(Level.NETHER)){
                 living.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,200,4));
-                return amount * 0.75f;
+                return amount * (1F - 0.25F * DefenseUtil.efficiency(source, 4));
             }
             else if(serverLevel.dimensionTypeId().location().equals(new ResourceLocation("aether:the_aether"))){
                 amount*=1.25f;

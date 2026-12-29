@@ -14,7 +14,7 @@ import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.eventbus.api.Event;
 import slimeknights.tconstruct.library.tools.helper.ModifierUtil;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public class CleanCurio extends XICModifier {
     {
@@ -23,28 +23,28 @@ public class CleanCurio extends XICModifier {
     }
 
     private void onPlayerTick(LivingEvent.LivingTickEvent event) {
-        if (event.getEntity() instanceof Player player) {
-            if (ModifierLevel.curioModifierLevel(player, this.getId()) > 0) {
-                List<MobEffect> toRemove = player.getActiveEffects().stream()
-                        .map(MobEffectInstance::getEffect)
-                        .filter(effect -> effect.getCategory() == MobEffectCategory.HARMFUL)
-                        .toList();
-                for (MobEffect effect : toRemove) {
-                    player.removeEffect(effect);
-                }
+        if (!(event.getEntity() instanceof Player player) || player.getActiveEffects().isEmpty()) return;
+        // Removal can mutate the effect map and invoke other mods. Snapshot harmful effects only.
+        ArrayList<MobEffect> harmful = null;
+        for (MobEffectInstance instance : player.getActiveEffects()) {
+            MobEffect effect = instance.getEffect();
+            if (effect.getCategory() != MobEffectCategory.HARMFUL) continue;
+            if (harmful == null) {
+                if (ModifierLevel.curioModifierLevel(player, getId()) <= 0) return;
+                harmful = new ArrayList<>();
             }
+            harmful.add(effect);
         }
+        if (harmful != null) for (MobEffect effect : harmful) player.removeEffect(effect);
     }
 
     private void AddMobEffect(MobEffectEvent.Applicable event) {
-        if (event.getEntity() instanceof Player player) {
-            List<ItemStack> curio = ToolUtils.Curios.getStacks(player);
-            for (ItemStack curios : curio) {
-                if (ModifierUtil.getModifierLevel(curios, this.getId()) > 0 && !event.getEffectInstance().getEffect().isBeneficial()) {
-                    event.setResult(Event.Result.DENY);
-                }
+        if (!(event.getEntity() instanceof Player player) || event.getEffectInstance().getEffect().isBeneficial()) return;
+        for (ItemStack stack : ToolUtils.Curios.getStacks(player)) {
+            if (ModifierUtil.getModifierLevel(stack, getId()) > 0) {
+                event.setResult(Event.Result.DENY);
+                return;
             }
         }
     }
-
 }

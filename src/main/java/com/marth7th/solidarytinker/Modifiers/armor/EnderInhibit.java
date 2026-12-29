@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.marth7th.solidarytinker.Util.Method.DefenseUtil;
 import com.marth7th.solidarytinker.register.SolidarytinkerEffects;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -22,12 +23,13 @@ public class EnderInhibit extends Modifier implements ModifyDamageModifierHook {
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
+        float efficiency = DefenseUtil.efficiency(source, 2);
         var enemy = source.getEntity();
         if (enemy instanceof EnderMan enderMan) {
             enderMan.addEffect(new MobEffectInstance(SolidarytinkerEffects.blade.get(),1000,10));
             int level = modifier.getLevel();
-            return (amount * Math.max(0.1F, 1 - 0.3F * level));
+            return amount * (1F - Math.min(0.9F, 0.3F * level) * efficiency);
         }
-        return amount * 0.9f;
+        return amount * (1F - 0.1F * efficiency);
     }
 }

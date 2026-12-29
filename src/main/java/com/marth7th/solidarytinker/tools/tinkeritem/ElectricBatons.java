@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.tools.tinkeritem;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import com.hoshino.cti.Modifier.genre.elemental.radiance.InteractFinishHook;
 import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import com.marth7th.solidarytinker.register.TinkerCuriosModifier;
@@ -226,7 +228,7 @@ public class ElectricBatons extends ModifiableItem {
         float totalDamage = extraDamage * scale;
         DamageSource powerAttack = new EntityDamageSource("power_attack", attacker).bypassArmor();
         entity.invulnerableTime = 0;
-        entity.hurt(powerAttack, totalDamage);
+        DamageSourceUtil.hurtWithLevel(entity, powerAttack, totalDamage);
     }
 
     @Override

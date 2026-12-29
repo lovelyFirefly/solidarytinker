@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.biomancy;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 
 import com.marth7th.solidarytinker.Util.Method.SearchTools;
 import net.minecraft.world.damagesource.DamageSource;
@@ -34,7 +36,7 @@ public class Corrode extends Modifier implements MeleeHitModifierHook, Projectil
         if (context.getLivingTarget() != null && context.getPlayerAttacker() != null) {
             addCorrode(context.getLivingTarget(), modifier.getLevel());
             context.getLivingTarget().invulnerableTime=0;
-            context.getLivingTarget().hurt(DamageSource.explosion(context.getPlayerAttacker()), 1);
+            DamageSourceUtil.hurtWithLevel(context.getLivingTarget(), DamageSource.explosion(context.getPlayerAttacker()), 1);
         }
     }
 

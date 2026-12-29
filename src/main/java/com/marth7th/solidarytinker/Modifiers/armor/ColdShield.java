@@ -1,7 +1,8 @@
 package com.marth7th.solidarytinker.Modifiers.armor;
 
+import com.hoshino.cti.util.Damage.DamageReductionUtil;
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.marth7th.solidarytinker.Solidarytinker;
-import com.marth7th.solidarytinker.register.SolidarytinkerSound;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -23,6 +24,7 @@ import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class ColdShield extends Modifier implements InventoryTickModifierHook, ModifyDamageModifierHook {
+    private static final int SHIELD_LEVEL = 4;
     public static final ResourceLocation ICE_SHIELD_COUNT = Solidarytinker.getResource("ice_shield_count");
 
     @Override
@@ -64,17 +66,18 @@ public class ColdShield extends Modifier implements InventoryTickModifierHook, M
 
     @Override
     public float modifyDamageTaken(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        LivingEntity entity = context.getEntity();
-        Level world = entity.level;
-        var sourceID=source.getMsgId();
-        if(sourceID.equals("dementor")||sourceID.equals("dispell"))return amount;
-
         int shields = getShieldCount(tool);
         if (amount <= 0 || shields <= 0) {
             return amount;
         }
+        float efficiency = DamageReductionUtil.getEfficiency(DamageSourceUtil.getDamageLevel(source), SHIELD_LEVEL);
+        if (efficiency <= 0F) return amount;
+
+        LivingEntity entity = context.getEntity();
+        Level world = entity.level;
         if (amount > entity.getMaxHealth() * 0.2f) {
-            setShieldCount(tool, shields - 1);
+            int cost = (int) Math.ceil(1F / efficiency);
+            setShieldCount(tool, Math.max(0, shields - cost));
 
             if (!world.isClientSide) {
                 world.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);

@@ -1,5 +1,7 @@
 package com.marth7th.solidarytinker.Modifiers.battle.mme;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
+
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -40,7 +42,7 @@ public class Detective extends Modifier implements MeleeDamageModifierHook, Inve
         if(target == null||!context.isFullyCharged())return;
         var source= DamageSource.indirectMagic(attacker,attacker);
         target.invulnerableTime=0;
-        target.hurt(source,attacker.getMaxHealth() * 0.4f * modifier.getLevel());
+        DamageSourceUtil.hurtWithLevel(target, source,attacker.getMaxHealth() * 0.4f * modifier.getLevel());
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.marth7th.solidarytinker.Modifiers.battle.common;
 
+import com.hoshino.cti.util.Damage.DamageSourceUtil;
 import com.hoshino.cti.util.EntityUtil;
 import com.marth7th.solidarytinker.extend.superclass.BattleModifier;
 import net.mehvahdjukaar.dummmmmmy.common.TargetDummyEntity;
@@ -27,7 +28,7 @@ public class Crushing extends BattleModifier {
         if (entity instanceof Player player) {
             if (target != null && player.getMaxHealth() > target.getHealth()) {
                 if (target instanceof TargetDummyEntity) return;
-                EntityUtil.constantKill(target, DamageSource.playerAttack(player));
+                EntityUtil.constantKill(target, DamageSourceUtil.copyWithDamageLevel(DamageSource.playerAttack(player), DamageSourceUtil.UNMITIGATED_LEVEL));
             }
         }
     }
@@ -38,7 +39,7 @@ public class Crushing extends BattleModifier {
             if (attacker.getMaxHealth() > target.getHealth()) {
                 target.invulnerableTime = 0;
                 if (target instanceof TargetDummyEntity) return;
-                EntityUtil.constantKill(target, DamageSource.playerAttack(player));
+                EntityUtil.constantKill(target, DamageSourceUtil.copyWithDamageLevel(DamageSource.playerAttack(player), DamageSourceUtil.UNMITIGATED_LEVEL));
             }
         }
     }
